@@ -43,6 +43,7 @@ ul { padding: 0; list-style: none; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
+main:focus { outline: none; }
 html.is-locked { overflow: hidden; }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -195,9 +196,10 @@ html.is-locked { overflow: hidden; }
   position: absolute; inset: 0;
   background: linear-gradient(to top, rgba(17,18,20,.92) 0%, rgba(17,18,20,.55) 40%, rgba(17,18,20,.25) 70%, rgba(17,18,20,.45) 100%);
 }
-.hero .corners { --c-off: 24px; --c-len: clamp(28px, 4vw, 48px); z-index: 2; }
+/* cadre : 24px des bords, le haut démarre sous la barre de navigation */
+.hero .corners { inset: calc(var(--header-h) + 8px) 24px 24px; --c-len: clamp(28px, 4vw, 48px); z-index: 2; }
 .hero__rec {
-  position: absolute; z-index: 2; top: calc(var(--header-h) + 20px); left: calc(24px + clamp(16px, 3vw, 28px));
+  position: absolute; z-index: 2; top: calc(var(--header-h) + 8px + clamp(18px, 2.5vw, 26px)); left: calc(24px + clamp(18px, 3vw, 30px));
   display: flex; align-items: center; gap: 10px;
   font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: .8125rem; letter-spacing: .08em;
   color: var(--text-2);
@@ -299,6 +301,7 @@ html.is-locked { overflow: hidden; }
   font-size: clamp(1.25rem, 2.3vw, 1.875rem); font-weight: 700; line-height: 1.1; letter-spacing: -.015em;
 }
 .card__title .rec-dot { opacity: 0; transform: scale(.4); transition: opacity .3s var(--ease), transform .3s var(--ease); }
+.card__meta, .card__role { display: block; }
 .card__meta { margin-top: 6px; color: var(--text-2); font-size: .9375rem; }
 .card__role {
   margin-top: 8px; color: var(--accent);
@@ -351,6 +354,7 @@ html.is-locked { overflow: hidden; }
 /* ==========================================================================
    À propos
    ========================================================================== */
+.about-section { border-top: 1px solid var(--line); }
 .about { display: grid; gap: clamp(32px, 6vw, 80px); align-items: center; }
 @media (min-width: 900px) { .about { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
 .about__photo { position: relative; aspect-ratio: 4 / 5; background: var(--surface); border: 1px solid var(--line); }

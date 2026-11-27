@@ -103,7 +103,7 @@ const T = {
       one: "projet",
       many: "projets"
     },
-    card: { watch: "lire la vidéo", insta: "Voir sur Instagram" },
+    card: { watch: "lire la vidéo", details: "voir la fiche", insta: "Voir sur Instagram" },
     modal: {
       label: "Lecteur vidéo",
       close: "Fermer",
@@ -170,7 +170,7 @@ const T = {
       one: "project",
       many: "projects"
     },
-    card: { watch: "play video", insta: "View on Instagram" },
+    card: { watch: "play video", details: "view details", insta: "View on Instagram" },
     modal: {
       label: "Video player",
       close: "Close",
@@ -192,7 +192,7 @@ const esc = (s) =>
   String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 const attrs = (o) =>
   Object.entries(o)
-    .filter(([, v]) => v !== undefined && v !== null && v !== false && v !== "")
+    .filter(([k, v]) => v !== undefined && v !== null && v !== false && (v !== "" || k === "alt"))
     .map(([k, v]) => (v === true ? ` ${k}` : ` ${k}="${esc(v)}"`))
     .join("");
 
@@ -247,6 +247,9 @@ function card(p, lang) {
   const role = p.role[lang] || p.role.fr;
   const meta = [p.client, p.year].filter(Boolean).join(" · ");
   const href = m.video || m.preview || p.insta || m.poster || "";
+  const playable = !!(m.video || m.preview);
+  // dans un <button>, seul du contenu « phrasing » est autorisé : on passe en <span>
+  const [H, P, D] = href ? ["h3", "p", "div"] : ["span", "span", "span"];
 
   const data = {
     "data-player": true,
@@ -270,15 +273,15 @@ function card(p, lang) {
   }
 
   const body = `
-        <div class="card__media">${inner}</div>
-        <div class="card__veil"></div>
-        <div class="card__cat">${esc(t.cats[p.cat] || p.cat)}</div>
-        <div class="card__body">
-          <h3 class="card__title"><span>${esc(title)}</span>${recDot}</h3>
-          <p class="card__meta">${esc(meta)}</p>
-          <p class="card__role">${esc(role)}</p>
-        </div>
-        ${corners()}<span class="visually-hidden">, ${esc(t.card.watch)}</span>`;
+        <${D} class="card__media">${inner}</${D}>
+        <${D} class="card__veil"></${D}>
+        <${D} class="card__cat">${esc(t.cats[p.cat] || p.cat)}</${D}>
+        <${D} class="card__body">
+          <${H} class="card__title"><span>${esc(title)}</span>${recDot}</${H}>
+          <${P} class="card__meta">${esc(meta)}</${P}>
+          <${P} class="card__role">${esc(role)}</${P}>
+        </${D}>
+        ${corners()}<span class="visually-hidden">, ${esc(playable ? t.card.watch : t.card.details)}</span>`;
 
   const hit = href
     ? `<a class="card__hit"${attrs({ href, ...data })}>${body}\n      </a>`
@@ -511,7 +514,7 @@ ${featured.map((p) => card(p, lang)).join("\n")}
   </div>
 </section>
 
-<section id="apropos" class="section section--alt" aria-labelledby="about-title">
+<section id="apropos" class="section about-section" aria-labelledby="about-title">
   <div class="container about">
     <figure class="about__photo">
       ${photoEl}
@@ -526,7 +529,7 @@ ${t.about.p.map((x) => `      <p>${esc(x)}</p>`).join("\n")}
   </div>
 </section>
 
-<section class="section" aria-labelledby="com-title">
+<section class="section section--alt" aria-labelledby="com-title">
   <div class="container">
     <div class="com">
       <p class="eyebrow">${esc(t.com.eyebrow)}</p>
@@ -537,7 +540,7 @@ ${t.about.p.map((x) => `      <p>${esc(x)}</p>`).join("\n")}
   </div>
 </section>
 
-<section id="contact" class="contact section--alt" aria-labelledby="contact-title">
+<section id="contact" class="contact" aria-labelledby="contact-title">
   <div class="container">
     <h2 id="contact-title" class="contact__title">${esc(t.contact.title)}</h2>
     <p class="contact__lead">${esc(t.contact.lead)}</p>

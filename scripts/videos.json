@@ -1,0 +1,24 @@
+{
+  "_aide": "Réglages par projet pour prepare_videos.py. Temps en secondes. preview_start = début de l'aperçu (8 s max), thumb_at = instant de la miniature, crop_y = cadrage vertical du recadrage 16/9 (0 = haut, 0.5 = centre, 1 = bas), preview_crf / full_crf = qualité (plus haut = plus léger). Les clés commençant par _ sont ignorées.",
+  "_defaults": {
+    "preview_start": 0,
+    "preview_duration": 8,
+    "thumb_at": 1,
+    "crop_y": 0.5,
+    "preview_crf": 28,
+    "full_crf": 23
+  },
+  "_showreel": {
+    "hero_start": 0,
+    "hero_duration": 18,
+    "thumb_at": 2
+  },
+  "kurzawa-phoenix": { "preview_start": 0, "thumb_at": 1 },
+  "nike-nfl": { "preview_start": 0, "thumb_at": 1 },
+  "mcdonalds-grimace": { "preview_start": 0, "thumb_at": 1 },
+  "flamby-elian-leboncoin": { "preview_start": 0, "thumb_at": 1 },
+  "sleeq-jhag": { "preview_start": 0, "thumb_at": 1 },
+  "asics-zalando": { "preview_start": 0, "thumb_at": 1 },
+  "inoxtag-echecs-2": { "preview_start": 0, "thumb_at": 1 },
+  "joyca-trouve-le-cadavre-2": { "preview_start": 0, "thumb_at": 1 }
+}

@@ -1,0 +1,15 @@
+# Fichiers bruts : jamais publiés
+_sources/
+
+# Dépendances / outils
+node_modules/
+__pycache__/
+*.pyc
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+.vscode/
+.idea/

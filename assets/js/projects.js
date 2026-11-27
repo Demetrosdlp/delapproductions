@@ -83,7 +83,7 @@
       cat: "PUB",
       title: { fr: "Asics x Zalando", en: "Asics x Zalando" },
       client: "Asics · Zalando",
-      prod: "",
+      prod: "Highsnobiety",
       role: { fr: "Directeur de production", en: "Line Producer" },
       year: 2026,
       featured: false,

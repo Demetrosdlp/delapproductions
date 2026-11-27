@@ -69,8 +69,9 @@
     reduceMotion.addEventListener("change", heroSync);
   }
 
-  /* ---------- Année du footer ---------- */
-  var y = doc.querySelector("[data-year]");
+  /* ---------- Année du footer ----------
+     (attribut dédié : data-year est aussi porté par les cartes projets) */
+  var y = doc.querySelector("[data-current-year]");
   if (y) y.textContent = new Date().getFullYear();
 
   /* ---------- Vignettes : aperçus qui s'animent ---------- */

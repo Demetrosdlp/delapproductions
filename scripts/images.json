@@ -1,0 +1,12 @@
+{
+  "_aide": "Réglages de prepare_images.py. focus_x / focus_y : position de la fenêtre de recadrage dans la photo (0 = gauche/haut, 0.5 = centre, 1 = droite/bas). Ex. pour remonter le cadrage : baisser focus_y.",
+  "matteo": {
+    "source": "_sources/photos/matteo",
+    "output": "assets/img/matteo",
+    "ratio": [4, 5],
+    "widths": [960, 480],
+    "focus_x": 0.5,
+    "focus_y": 0.28,
+    "max_kb": 200
+  }
+}

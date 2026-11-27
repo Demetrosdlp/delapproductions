@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""
+Prépare les images du site (Pillow requis : py -m pip install --user Pillow).
+
+Pour chaque entrée de /scripts/images.json (ex. « matteo ») :
+  source  _sources/photos/matteo.(jpg|jpeg|png|webp)
+  sortie  assets/img/matteo.webp (960x1200) + assets/img/matteo-480.webp (480x600)
+Recadrage au ratio demandé, fenêtre placée par focus_x / focus_y, WebP < max_kb.
+Si la source est absente : message, on passe (le site garde le placeholder).
+
+  py scripts/prepare_images.py            tout
+  py scripts/prepare_images.py matteo     une seule image
+  py scripts/prepare_images.py --no-build ne pas relancer le build
+"""
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CONFIG = ROOT / "scripts" / "images.json"
+EXTS = (".jpg", ".jpeg", ".png", ".webp")
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+try:
+    from PIL import Image, ImageOps
+except ImportError:
+    print("Pillow est requis :  py -m pip install --user Pillow")
+    sys.exit(1)
+
+
+def find_source(base: Path) -> Path | None:
+    for ext in EXTS:
+        for p in (base.with_suffix(ext), base.with_suffix(ext.upper())):
+            if p.exists():
+                return p
+    return None
+
+
+def crop(im: Image.Image, rw: int, rh: int, fx: float, fy: float) -> Image.Image:
+    w, h = im.size
+    target = rw / rh
+    if w / h > target:  # trop large : on coupe sur les côtés
+        cw, ch = round(h * target), h
+    else:               # trop haute : on coupe en haut/bas
+        cw, ch = w, round(w / target)
+    left = round((w - cw) * min(max(fx, 0), 1))
+    top = round((h - ch) * min(max(fy, 0), 1))
+    return im.crop((left, top, left + cw, top + ch))
+
+
+def save_webp(im: Image.Image, out: Path, max_kb: int) -> tuple[int, int]:
+    for q in (82, 78, 74, 70, 65, 60, 55, 50):
+        im.save(out, "WEBP", quality=q, method=6)
+        size = out.stat().st_size
+        if size <= max_kb * 1024:
+            break
+    return size, q
+
+
+def process(name: str, cfg: dict) -> bool:
+    src = find_source(ROOT / cfg["source"])
+    if not src:
+        print(f"[{name}] aucune source ({cfg['source']}.jpg/.png) : placeholder conservé")
+        return False
+    im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+    rw, rh = cfg.get("ratio", [4, 5])
+    c = crop(im, rw, rh, cfg.get("focus_x", 0.5), cfg.get("focus_y", 0.5))
+    print(f"[{name}] {src.name} {im.size[0]}x{im.size[1]} -> recadrage {c.size[0]}x{c.size[1]}")
+    if c.size[0] < max(cfg["widths"]):
+        print(f"    attention : source plus petite que {max(cfg['widths'])} px de large, image agrandie")
+    out_base = ROOT / cfg["output"]
+    out_base.parent.mkdir(parents=True, exist_ok=True)
+    for i, w in enumerate(sorted(cfg["widths"], reverse=True)):
+        h = round(w * rh / rw)
+        out = out_base.with_suffix(".webp") if i == 0 else out_base.with_name(f"{out_base.name}-{w}.webp")
+        size, q = save_webp(c.resize((w, h), Image.LANCZOS), out, cfg.get("max_kb", 200))
+        flag = "" if size <= cfg.get("max_kb", 200) * 1024 else "  ATTENTION : au-dessus de la limite"
+        print(f"    {out.relative_to(ROOT).as_posix():<32} {w}x{h}  {size // 1024} Ko (qualité {q}){flag}")
+    return True
+
+
+def main() -> None:
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
+    done = False
+    for name, c in cfg.items():
+        if name.startswith("_") or (args and name not in args):
+            continue
+        done = process(name, c) or done
+    if done and "--no-build" not in sys.argv:
+        node = shutil.which("node") or r"C:\Program Files\nodejs\node.exe"
+        if Path(node).exists() or shutil.which(node):
+            print("\nMise à jour des pages (build)…")
+            subprocess.run([node, str(ROOT / "scripts" / "build.mjs")], cwd=ROOT)
+
+
+if __name__ == "__main__":
+    main()

@@ -252,7 +252,16 @@ html.is-locked { overflow: hidden; }
   opacity: .6; transition: opacity .25s var(--ease);
 }
 .logos__item:hover { opacity: 1; }
-.logos__item img { height: 32px; width: auto; max-width: 140px; }
+.logos__item img { height: 30px; width: auto; }
+/* hauteur optique réglée logo par logo : logos larges plus bas, logos carrés limités */
+.logos__item--nike img { height: 28px; }
+.logos__item--nfl img { height: 36px; }
+.logos__item--mcdonalds img { height: 34px; }
+.logos__item--leboncoin img { height: 22px; }
+.logos__item--asics img { height: 28px; }
+.logos__item--zalando img { height: 23px; }
+.logos__item--kappa img { height: 25px; }
+.logos__item--warner img { height: 40px; }
 .logos__item span { font-weight: 500; font-size: 1.375rem; white-space: nowrap; letter-spacing: -.01em; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
@@ -308,13 +317,20 @@ html.is-locked { overflow: hidden; }
   font-size: .75rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
 }
 .card .corners { --c-off: 14px; --c-len: 26px; z-index: 3; opacity: 0; transform: scale(1.04); transition: opacity .35s var(--ease), transform .45s var(--ease); }
+/* icône Instagram : 20px dans une zone cliquable de 44px, logée dans le coin de cadrage.
+   Visible au survol sur ordinateur, toujours visible sur écran tactile. */
 .card__insta {
-  position: absolute; z-index: 4; right: 12px; top: 10px;
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
-  color: var(--text-2); font-size: .8125rem; font-weight: 500; text-decoration: none;
-  background: rgba(17,18,20,.72); border: 1px solid var(--line-strong);
+  position: absolute; z-index: 4; right: 18px; top: 18px;
+  display: grid; place-items: center; width: 44px; height: 44px;
+  color: var(--text); text-decoration: none;
+  transition: color .2s var(--ease), opacity .25s var(--ease);
 }
-.card__insta:hover { color: var(--accent); border-color: var(--accent); }
+.card__insta svg { width: 20px; height: 20px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.7)); }
+.card__insta:hover { color: var(--accent); }
+@media (hover: hover) and (pointer: fine) {
+  .card__insta { opacity: 0; }
+  .card:hover .card__insta, .card:focus-within .card__insta { opacity: 1; }
+}
 .card--empty .card__media { display: flex; align-items: center; justify-content: center; }
 
 .card:hover .card__media img, .card:hover .card__media video,
@@ -329,7 +345,7 @@ html.is-locked { overflow: hidden; }
   .card__meta { font-size: .8125rem; margin-top: 4px; }
   .card__role { margin-top: 4px; font-size: .6875rem; }
   .card__cat { top: 10px; left: 10px; }
-  .card__insta { right: 6px; top: 2px; font-size: .75rem; padding: 0 10px; }
+  .card__insta { right: 10px; top: 10px; }
   .card .corners { --c-off: 8px; --c-len: 18px; --c-w: 3px; }
 }
 

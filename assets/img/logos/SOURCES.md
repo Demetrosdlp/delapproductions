@@ -1,0 +1,25 @@
+# Logos du bandeau : sources et licences
+
+Tous les fichiers ont été normalisés par `scripts/normalize_logos.py` (sources brutes
+dans `_sources/logos/`, non publiées) : une seule couleur `#FFFFFF`, viewBox serré,
+transformations appliquées aux coordonnées, sans style ni script. Le dessin et les
+proportions d'origine ne sont pas modifiés.
+
+| Fichier | Source | Licence de la source |
+|---|---|---|
+| nike.svg | Simple Icons 16.38.1 (`icons/nike.svg`, paquet npm `simple-icons`) | CC0 1.0 |
+| mcdonalds.svg | Simple Icons 16.38.1 (`icons/mcdonalds.svg`) | CC0 1.0 |
+| nfl.svg | Wikimedia Commons, [File:NFL wordmark logo 2008.svg](https://commons.wikimedia.org/wiki/File:NFL_wordmark_logo_2008.svg) (wordmark de la NFL, sans le bouclier) | Domaine public |
+| leboncoin.svg | Wikimedia Commons, [File:Leboncoin Logo (2016).svg](https://commons.wikimedia.org/wiki/File:Leboncoin_Logo_(2016).svg) | Domaine public |
+| asics.svg | Wikimedia Commons, [File:Asics Logo.svg](https://commons.wikimedia.org/wiki/File:Asics_Logo.svg) | Domaine public |
+| zalando.svg | Wikimedia Commons, [File:Zalando Logo 2024.svg](https://commons.wikimedia.org/wiki/File:Zalando_Logo_2024.svg) (symbole + nom ; Simple Icons ne fournit que le symbole) | Domaine public |
+| kappa.svg | Wikimedia Commons, [File:Kappa logo.svg](https://commons.wikimedia.org/wiki/File:Kappa_logo.svg) | Domaine public |
+| warner.svg | Wikimedia Commons, [File:Warner Bros. (2019) logo.svg](https://commons.wikimedia.org/wiki/File:Warner_Bros._(2019)_logo.svg) (lettres WB conservées en réserve via un masque) | Domaine public |
+
+Non trouvés en SVG propre (le bandeau affiche le nom en texte) :
+- Juliette Has A Gun : aucun fichier sur Simple Icons ni Wikimedia Commons.
+- Louboutin : aucun fichier sur Simple Icons ni Wikimedia Commons.
+
+Rappel : « CC0 » / « domaine public » concerne le fichier (simplicité du dessin) ;
+les logos restent des marques déposées de leurs propriétaires. Ils sont utilisés ici
+uniquement pour citer des clients avec qui j'ai travaillé.

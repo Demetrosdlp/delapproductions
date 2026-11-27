@@ -152,7 +152,7 @@ const T = {
         eyebrow: "Also in comms & marketing",
         title: "Community management, content management, LinkedIn & X ghostwriting",
         text: "Five years of studies in digital communication, put to work for brands such as Brawks, UPSA and Nocciolata.",
-        cta: "Let's talk"
+        cta: "Talk about a comms project"
       },
       contact: {
         title: "Got a shoot coming up?",
@@ -223,6 +223,7 @@ function svgRatio(url) {
 const corners = (cls = "") => `<span class="corners${cls ? " " + cls : ""}" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`;
 const recDot = `<span class="rec-dot" aria-hidden="true"></span>`;
 const ICON_PLAY = `<svg viewBox="0 0 16 18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 0l16 9-16 9z"/></svg>`;
+const ICON_INSTA = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg>`;
 const ICON_CLOSE = `<svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path stroke="currentColor" stroke-width="2" d="M1 1l16 16M17 1L1 17"/></svg>`;
 
 const missing = new Set();
@@ -288,7 +289,7 @@ function card(p, lang) {
     : `<button type="button" class="card__hit"${attrs(data)}>${body}\n      </button>`;
 
   const insta = p.insta
-    ? `\n      <a class="card__insta" href="${esc(p.insta)}" target="_blank" rel="noopener">${esc(t.card.insta)}<span class="visually-hidden"> : ${esc(title)} ${esc(t.newTab)}</span></a>`
+    ? `\n      <a class="card__insta" href="${esc(p.insta)}" target="_blank" rel="noopener" aria-label="${esc(t.card.insta)} : ${esc(title)} ${esc(t.newTab)}" title="${esc(t.card.insta)}">${ICON_INSTA}</a>`
     : "";
 
   return `    <article class="card${inner ? "" : " card--empty"}" data-cat="${esc(p.cat)}">
@@ -330,7 +331,7 @@ function footer(lang) {
   <div class="container site-footer__inner">
     <p>${esc(t.footer[0])}</p>
     <p>${esc(t.footer[1])}</p>
-    <p>&copy; <span data-year>${YEAR}</span></p>
+    <p>&copy; <span data-current-year>${YEAR}</span></p>
   </div>
 </footer>`;
 }
@@ -473,7 +474,7 @@ function logos(lang) {
     const url = `/assets/img/logos/${slug}.svg`;
     if (exists(url)) {
       const r = svgRatio(url) || 3;
-      return `<li class="logos__item"><img${attrs({ src: url, alt: hidden ? "" : name, width: Math.round(32 * r), height: 32, loading: "lazy", decoding: "async" })}></li>`;
+      return `<li class="logos__item logos__item--${slug}"><img${attrs({ src: url, alt: hidden ? "" : name, width: Math.round(32 * r), height: 32, loading: "lazy", decoding: "async" })}></li>`;
     }
     if (!hidden) note(`${url}  (logo ${name})`);
     return `<li class="logos__item"><span>${esc(name)}</span></li>`;
@@ -494,8 +495,10 @@ function homePage(lang) {
   const photo = ifExists("/assets/img/matteo.webp");
   if (!photo) note("/assets/img/matteo.webp  (photo À propos, format 4/5)");
   const ps = photo ? webpSize(photo) || { w: 960, h: 1200 } : null;
+  const small = ifExists("/assets/img/matteo-480.webp");
+  const srcset = small ? `${small} 480w, ${photo} ${ps.w}w` : "";
   const photoEl = photo
-    ? `<img${attrs({ src: photo, alt: t.about.photoAlt, width: ps.w, height: ps.h, loading: "lazy", decoding: "async" })}>`
+    ? `<img${attrs({ src: photo, srcset, sizes: srcset ? "(min-width: 900px) 480px, calc(100vw - 40px)" : "", alt: t.about.photoAlt, width: ps.w, height: ps.h, loading: "lazy", decoding: "async" })}>`
     : `<span class="about__placeholder">${esc(t.about.photo)}</span>`;
 
   const body = `${hero(lang)}
@@ -628,7 +631,28 @@ ${urls.join("\n")}
 }
 
 /* ---------- Écriture ---------- */
+/* ---------- Contrôles (le build échoue si une page est incohérente) ---------- */
+function check(rel, html) {
+  if (!rel.endsWith(".html")) return;
+  const errors = [];
+  const cards = html.match(/<article class="card[\s\S]*?<\/article>/g) || [];
+  cards.forEach((c, i) => {
+    const id = (c.match(/data-title="([^"]*)"/) || [, `carte n°${i + 1}`])[1];
+    const m = c.match(/class="card__title"><span>([^<]*)<\/span>/);
+    if (!m || !m[1].trim()) errors.push(`carte sans titre (${id})`);
+    if (!/class="card__cat">[^<]+</.test(c)) errors.push(`carte sans catégorie (${id})`);
+  });
+  // l'année du footer est mise à jour en JS : son attribut doit être unique dans la page
+  const years = (html.match(/data-current-year/g) || []).length;
+  if (years !== 1) errors.push(`data-current-year présent ${years} fois (attendu : 1)`);
+  if (errors.length) {
+    console.error(`\nERREUR dans ${rel} :\n  - ${errors.join("\n  - ")}`);
+    process.exit(1);
+  }
+}
+
 function write(rel, content) {
+  check(rel, content);
   const f = path.join(ROOT, rel);
   fs.mkdirSync(path.dirname(f), { recursive: true });
   fs.writeFileSync(f, content);

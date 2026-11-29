@@ -17,7 +17,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://delapproductions.fr";
 // Période provisoire (adresse github.io) : aucune page indexée par les moteurs.
 // À passer à false au moment de la bascule sur delapproductions.fr.
-const NOINDEX_ALL = true;
+const NOINDEX_ALL = false;
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 const YEAR = new Date().getFullYear();
 

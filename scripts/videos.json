@@ -13,7 +13,8 @@
   "_showreel": {
     "hero_start": 0,
     "hero_duration": 18,
-    "thumb_at": 2
+    "thumb_at": 2,
+    "full_crf": 24
   },
   "kurzawa-phoenix": {
     "preview_start": 0,

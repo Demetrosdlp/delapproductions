@@ -8,7 +8,7 @@
     "hero : plans de la boucle du hero (numéros n), durée de chaque plan."
   ],
   "audio": {
-    "mode": "silence",
+    "mode": "musique",
     "musique": "",
     "fondu_fin": 1.5,
     "caler_sur_temps": true
@@ -17,14 +17,63 @@
   "fondu_fin": 0.8,
   "hero": {
     "plans": [
-      7,
-      9,
-      11,
-      19,
-      24,
-      30,
-      31,
-      36
+      {
+        "projet": "kurzawa-phoenix",
+        "effet": "plein",
+        "source": "_sources/projets/kurzawa-phoenix/videos/kurzawa-phoenix.mp4",
+        "debut": 1.56,
+        "duree": 0.8
+      },
+      {
+        "projet": "asics-zalando",
+        "effet": "plein",
+        "source": "_sources/projets/asics-zalando/videos/asics-zalando.mp4",
+        "debut": 8.44,
+        "duree": 2.0
+      },
+      {
+        "projet": "redbull-tour-de-rance",
+        "effet": "plein",
+        "source": "_sources/projets/redbull-tour-de-rance/videos/redbull-tour-de-rance.mov",
+        "debut": 14.59,
+        "duree": 1.2
+      },
+      {
+        "projet": "kurzawa-phoenix",
+        "effet": "plein",
+        "source": "_sources/projets/kurzawa-phoenix/videos/kurzawa-phoenix.mp4",
+        "debut": 28.13,
+        "duree": 2.2
+      },
+      {
+        "projet": "inoxtag-echecs-2",
+        "effet": "plein",
+        "source": "_sources/projets/inoxtag-echecs-2/videos/inoxtag-echecs-2.mov",
+        "debut": 0.5,
+        "duree": 1.6
+      },
+      {
+        "projet": "asics-zalando",
+        "effet": "plein",
+        "source": "_sources/projets/asics-zalando/videos/asics-zalando.mp4",
+        "debut": 45.23,
+        "duree": 1.8
+      },
+      {
+        "projet": "mcdonalds-grimace",
+        "effet": "recadrage",
+        "source": "_sources/projets/mcdonalds-grimace/videos/mcdonalds-grimace.mp4",
+        "debut": 26.71,
+        "duree": 2.4,
+        "crop_y": 0.4
+      },
+      {
+        "projet": "kurzawa-phoenix",
+        "effet": "plein",
+        "source": "_sources/projets/kurzawa-phoenix/videos/kurzawa-phoenix.mp4",
+        "debut": 33.01,
+        "duree": 2.5
+      }
     ],
     "duree_plan": 2.2,
     "fondu_boucle": 0.6
@@ -85,6 +134,10 @@
       "debut": 0,
       "fin": 2.0,
       "raison": "logo Juliette Has A Gun"
+    },
+    {
+      "projet": "sleeq-jhag",
+      "raison": "sous-titres incrustés sur tous les films"
     }
   ],
   "plans": [
@@ -96,34 +149,36 @@
     {"n": 6, "projet": "kurzawa-phoenix", "effet": "plein", "source": "_sources/projets/kurzawa-phoenix/videos/kurzawa-phoenix.mp4", "debut": 5.72, "duree": 1.6},
     {"n": 7, "projet": "asics-zalando", "effet": "plein", "source": "_sources/projets/asics-zalando/videos/asics-zalando.mp4", "debut": 8.44, "duree": 2.0},
     {"n": 8, "projet": "mcdonalds-grimace", "effet": "triptyque", "duree": 1.8, "sources": [{"source": "_sources/projets/mcdonalds-grimace/videos/mcdonalds-grimace.mp4", "debut": 17.4, "crop_y": 0.4}, {"source": "_sources/projets/mcdonalds-grimace/videos/mcdonalds-grimace.mp4", "debut": 5.08, "crop_y": 0.4}, {"source": "_sources/projets/mcdonalds-grimace/videos/mcdonalds-grimace.mp4", "debut": 14.9, "crop_y": 0.4}]},
-    {"n": 9, "projet": "redbull-tour-de-rance", "effet": "plein", "source": "_sources/projets/redbull-tour-de-rance/videos/redbull-tour-de-rance.mov", "debut": 26.74, "duree": 2.4},
+    {"n": 9, "projet": "redbull-tour-de-rance", "effet": "plein", "source": "_sources/projets/redbull-tour-de-rance/videos/redbull-tour-de-rance.mov", "debut": 21.5, "duree": 2.0},
     {"n": 10, "projet": "nike-nfl", "effet": "triptyque", "duree": 1.8, "sources": [{"source": "_sources/projets/nike-nfl/videos/nike-nfl.mp4", "debut": 12.93, "crop_y": 0.4}, {"source": "_sources/projets/nike-nfl/videos/nike-nfl.mp4", "debut": 10.43, "crop_y": 0.4}, {"source": "_sources/projets/nike-nfl/videos/nike-nfl.mp4", "debut": 2.93, "crop_y": 0.4}]},
     {"n": 11, "projet": "flamby-elian-leboncoin", "effet": "plein", "source": "_sources/projets/flamby-elian-leboncoin/videos/flamby-elian-leboncoin.mp4", "debut": 1.96, "duree": 1.8},
     {"n": 12, "projet": "inoxtag-echecs-2", "effet": "plein", "source": "_sources/projets/inoxtag-echecs-2/videos/inoxtag-echecs-2.mov", "debut": 17.0, "duree": 1.0},
-    {"n": 13, "projet": "psg", "effet": "plein", "source": "_sources/projets/psg/videos/psg.mp4", "debut": 3.8, "duree": 1.4},
+    {"n": 13, "projet": "psg", "effet": "plein", "source": "_sources/projets/psg/videos/psg.mp4", "debut": 0.2, "duree": 1.0},
     {"n": 14, "projet": "joyca-trouve-le-cadavre-2", "effet": "plein", "source": "_sources/projets/joyca-trouve-le-cadavre-2/videos/joyca-trouve-le-cadavre-2.mov", "debut": 30.62, "duree": 1.5},
-    {"n": 15, "projet": "vico-batzhair", "effet": "plein", "source": "_sources/projets/vico-batzhair/videos/vico-batzhair.mp4", "debut": 52.5, "duree": 1.6},
-    {"n": 16, "projet": "sleeq-jhag", "effet": "triptyque", "duree": 2.0, "sources": [{"source": "_sources/projets/sleeq-jhag/videos/sleeq-jhag.mp4", "debut": 6.32, "crop_y": 0.4}, {"source": "_sources/projets/sleeq-jhag/videos/sleeq-jhag-3.mp4", "debut": 3.44, "crop_y": 0.4}, {"source": "_sources/projets/sleeq-jhag/videos/sleeq-jhag-4.mp4", "debut": 14.48, "crop_y": 0.4}]},
+    {"n": 15, "projet": "asics-zalando", "effet": "plein", "source": "_sources/projets/asics-zalando/videos/asics-zalando.mp4", "debut": 19.8, "duree": 1.6},
+    {"n": 16, "projet": "kurzawa-phoenix", "effet": "plein", "source": "_sources/projets/kurzawa-phoenix/videos/kurzawa-phoenix.mp4", "debut": 42.5, "duree": 1.6},
     {"n": 17, "projet": "psg", "effet": "plein", "source": "_sources/projets/psg/videos/psg.mp4", "debut": 24.0, "duree": 1.2},
     {"n": 18, "projet": "domingo-popcorn", "effet": "triptyque", "duree": 2.4, "sources": [{"source": "_sources/projets/domingo-popcorn/videos/domingo-popcorn.mp4", "debut": 78.14, "crop_y": 0.4}, {"source": "_sources/projets/domingo-popcorn/videos/domingo-popcorn.mp4", "debut": 26.28, "crop_y": 0.4}, {"source": "_sources/projets/domingo-popcorn/videos/domingo-popcorn.mp4", "debut": 45.78, "crop_y": 0.4}]},
-    {"n": 19, "projet": "qui-est-avec-qui-charlie-haid", "effet": "plein", "source": "_sources/projets/qui-est-avec-qui-charlie-haid/videos/qui-est-avec-qui-charlie-haid.mp4", "debut": 648.46, "duree": 1.8},
-    {"n": 20, "projet": "vico-batzhair", "effet": "plein", "source": "_sources/projets/vico-batzhair/videos/vico-batzhair.mp4", "debut": 18.8, "duree": 1.0},
-    {"n": 21, "projet": "mcdonalds-grimace", "effet": "triptyque", "duree": 1.0, "sources": [{"source": "_sources/projets/mcdonalds-grimace/videos/mcdonalds-grimace.mp4", "debut": 7.43, "crop_y": 0.4}, {"source": "_sources/projets/mcdonalds-grimace/videos/mcdonalds-grimace.mp4", "debut": 13.29, "crop_y": 0.4}, {"source": "_sources/projets/mcdonalds-grimace/videos/mcdonalds-grimace.mp4", "debut": 37.05, "crop_y": 0.4}]},
-    {"n": 22, "projet": "joyca-trouve-le-cadavre-2", "effet": "plein", "source": "_sources/projets/joyca-trouve-le-cadavre-2/videos/joyca-trouve-le-cadavre-2.mov", "debut": 21.21, "duree": 1.5},
+    {"n": 19, "projet": "vico-batzhair", "effet": "plein", "source": "_sources/projets/vico-batzhair/videos/vico-batzhair.mp4", "debut": 18.8, "duree": 1.0},
+    {"n": 20, "projet": "mcdonalds-grimace", "effet": "triptyque", "duree": 1.0, "sources": [{"source": "_sources/projets/mcdonalds-grimace/videos/mcdonalds-grimace.mp4", "debut": 7.43, "crop_y": 0.4}, {"source": "_sources/projets/mcdonalds-grimace/videos/mcdonalds-grimace.mp4", "debut": 13.29, "crop_y": 0.4}, {"source": "_sources/projets/mcdonalds-grimace/videos/mcdonalds-grimace.mp4", "debut": 37.05, "crop_y": 0.4}]},
+    {"n": 21, "projet": "joyca-trouve-le-cadavre-2", "effet": "plein", "source": "_sources/projets/joyca-trouve-le-cadavre-2/videos/joyca-trouve-le-cadavre-2.mov", "debut": 21.21, "duree": 1.5},
+    {"n": 22, "projet": "asics-zalando", "effet": "plein", "source": "_sources/projets/asics-zalando/videos/asics-zalando.mp4", "debut": 14.3, "duree": 1.2},
     {"n": 23, "projet": "inoxtag-echecs-2", "effet": "plein", "source": "_sources/projets/inoxtag-echecs-2/videos/inoxtag-echecs-2.mov", "debut": 0.5, "duree": 1.6},
-    {"n": 24, "projet": "flamby-elian-leboncoin", "effet": "plein", "source": "_sources/projets/flamby-elian-leboncoin/videos/flamby-elian-leboncoin.mp4", "debut": 7.7, "duree": 2.0},
-    {"n": 25, "projet": "redbull-tour-de-rance", "effet": "plein", "source": "_sources/projets/redbull-tour-de-rance/videos/redbull-tour-de-rance.mov", "debut": 14.59, "duree": 1.2},
+    {"n": 24, "projet": "redbull-tour-de-rance", "effet": "plein", "source": "_sources/projets/redbull-tour-de-rance/videos/redbull-tour-de-rance.mov", "debut": 14.59, "duree": 1.2},
+    {"n": 25, "projet": "kurzawa-phoenix", "effet": "plein", "source": "_sources/projets/kurzawa-phoenix/videos/kurzawa-phoenix.mp4", "debut": 25.3, "duree": 1.8},
     {"n": 26, "projet": "asics-zalando", "effet": "plein", "source": "_sources/projets/asics-zalando/videos/asics-zalando.mp4", "debut": 30.0, "duree": 1.0},
     {"n": 27, "projet": "psg", "effet": "plein", "source": "_sources/projets/psg/videos/psg.mp4", "debut": 14.64, "duree": 1.4},
     {"n": 28, "projet": "asics-zalando", "effet": "plein", "source": "_sources/projets/asics-zalando/videos/asics-zalando.mp4", "debut": 45.23, "duree": 1.8},
-    {"n": 29, "projet": "sleeq-jhag", "effet": "triptyque", "duree": 1.8, "sources": [{"source": "_sources/projets/sleeq-jhag/videos/sleeq-jhag.mp4", "debut": 10.8, "crop_y": 0.4}, {"source": "_sources/projets/sleeq-jhag/videos/sleeq-jhag-2.mp4", "debut": 15.96, "crop_y": 0.4}, {"source": "_sources/projets/sleeq-jhag/videos/sleeq-jhag-2.mp4", "debut": 13.2, "crop_y": 0.4}]},
+    {"n": 29, "projet": "redbull-tour-de-rance", "effet": "plein", "source": "_sources/projets/redbull-tour-de-rance/videos/redbull-tour-de-rance.mov", "debut": 16.5, "duree": 1.8},
     {"n": 30, "projet": "kurzawa-phoenix", "effet": "plein", "source": "_sources/projets/kurzawa-phoenix/videos/kurzawa-phoenix.mp4", "debut": 28.13, "duree": 2.2},
     {"n": 31, "projet": "redbull-tour-de-rance", "effet": "plein", "source": "_sources/projets/redbull-tour-de-rance/videos/redbull-tour-de-rance.mov", "debut": 19.0, "duree": 2.0},
-    {"n": 32, "projet": "flamby-elian-leboncoin", "effet": "plein", "source": "_sources/projets/flamby-elian-leboncoin/videos/flamby-elian-leboncoin.mp4", "debut": 50.0, "duree": 1.2},
-    {"n": 33, "projet": "mcdonalds-grimace", "effet": "recadrage", "source": "_sources/projets/mcdonalds-grimace/videos/mcdonalds-grimace.mp4", "debut": 26.71, "duree": 2.4, "crop_y": 0.4},
-    {"n": 34, "projet": "inoxtag-echecs-2", "effet": "plein", "source": "_sources/projets/inoxtag-echecs-2/videos/inoxtag-echecs-2.mov", "debut": 22.0, "duree": 1.4},
-    {"n": 35, "projet": "joyca-trouve-le-cadavre-2", "effet": "plein", "source": "_sources/projets/joyca-trouve-le-cadavre-2/videos/joyca-trouve-le-cadavre-2.mov", "debut": 39.56, "duree": 1.8},
-    {"n": 36, "projet": "kurzawa-phoenix", "effet": "plein", "source": "_sources/projets/kurzawa-phoenix/videos/kurzawa-phoenix.mp4", "debut": 33.01, "duree": 2.5},
-    {"n": 37, "effet": "carton-fin", "duree": 3.0}
+    {"n": 32, "projet": "asics-zalando", "effet": "plein", "source": "_sources/projets/asics-zalando/videos/asics-zalando.mp4", "debut": 28.5, "duree": 1.0},
+    {"n": 33, "projet": "flamby-elian-leboncoin", "effet": "plein", "source": "_sources/projets/flamby-elian-leboncoin/videos/flamby-elian-leboncoin.mp4", "debut": 50.0, "duree": 1.2},
+    {"n": 34, "projet": "mcdonalds-grimace", "effet": "recadrage", "source": "_sources/projets/mcdonalds-grimace/videos/mcdonalds-grimace.mp4", "debut": 26.71, "duree": 2.4, "crop_y": 0.4},
+    {"n": 35, "projet": "inoxtag-echecs-2", "effet": "plein", "source": "_sources/projets/inoxtag-echecs-2/videos/inoxtag-echecs-2.mov", "debut": 22.0, "duree": 1.4},
+    {"n": 36, "projet": "redbull-tour-de-rance", "effet": "plein", "source": "_sources/projets/redbull-tour-de-rance/videos/redbull-tour-de-rance.mov", "debut": 25.2, "duree": 1.1},
+    {"n": 37, "projet": "joyca-trouve-le-cadavre-2", "effet": "plein", "source": "_sources/projets/joyca-trouve-le-cadavre-2/videos/joyca-trouve-le-cadavre-2.mov", "debut": 39.56, "duree": 1.8},
+    {"n": 38, "projet": "kurzawa-phoenix", "effet": "plein", "source": "_sources/projets/kurzawa-phoenix/videos/kurzawa-phoenix.mp4", "debut": 33.01, "duree": 2.5},
+    {"n": 39, "effet": "carton-fin", "duree": 3.0}
   ]
 }

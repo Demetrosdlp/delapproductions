@@ -654,7 +654,7 @@ def find_music(cfg) -> Path | None:
     return None
 
 
-def beats(music: Path) -> tuple[float, float, list[float]]:
+def beats(music: Path) -> tuple[float, float, list[float], list[float]]:
     """Tempo et temps (onsets d'énergie + autocorrélation), sans dépendance."""
     sr, hop = 11025, 256
     r = subprocess.run([FF, "-hide_banner", "-loglevel", "error", "-i", str(music), "-ac", "1", "-ar", str(sr),
@@ -699,14 +699,30 @@ def beats(music: Path) -> tuple[float, float, list[float]]:
     bpm = max(fine, key=lambda k: fine[k][0])
     period, phase = fr * 60 / bpm, fine[bpm][1]
     times = [(phase + k * period) / fr for k in range(int((n - phase) / period))]
-    return bpm, phase / fr, times
+    # temps forts (1er temps de chaque mesure de 4) : la position 0..3 où l'énergie des attaques est la plus forte
+    acc = [0.0] * 4
+    for k, t in enumerate(times):
+        i = int(round(t * fr))
+        acc[k % 4] += onset[i] if i < n else 0
+    k0 = max(range(4), key=lambda k: acc[k])
+    downbeats = times[k0::4]
+    return bpm, phase / fr, times, downbeats
 
 
-def snap_to_beats(plans: list[dict], times: list[float]) -> None:
-    """Recalage des durées : chaque coupe tombe sur le temps le plus proche (plans de 0,6 à 3 s)."""
+def snap_to_beats(plans: list[dict], times: list[float], downbeats: list[float] | None = None) -> None:
+    """Recalage des durées : chaque coupe tombe sur le temps le plus proche (plans de 0,6 à 3 s) ;
+    le carton titre démarre sur un temps fort (1er temps d'une mesure)."""
     t = 0.0
-    for p in plans:
+    for i, p in enumerate(plans):
         target = t + p["duree"]
+        before_title = i + 1 < len(plans) and plans[i + 1]["effet"] == "carton-titre"
+        if before_title and downbeats:
+            cands = [b for b in downbeats if 0.5 <= b - t <= 3.0]
+            if cands:
+                b = min(cands, key=lambda b: abs(b - target))
+                p["duree"] = round(b - t, 3)
+                t += p["duree"]
+                continue
         cands = [b for b in times if 0.6 <= b - t <= max(3.0, p["duree"] + 0.3)]
         if cands:
             b = min(cands, key=lambda b: abs(b - target))
@@ -748,13 +764,15 @@ def contact_sheet(plans: list[dict], clips: list[Path]) -> None:
 # --------------------------------------------------------------------------- boucle du hero
 def build_hero(cfg: dict, plans: list[dict], force: bool) -> None:
     h = cfg["hero"]
-    chosen = [p for p in plans if p["n"] in h.get("plans", [])] if h.get("plans") else []
+    # hero.plans : numéros de plans du showreel, ou plans explicites {projet, effet, source, debut, duree}
+    by_n = {p["n"]: p for p in plans}
+    chosen = [dict(x) if isinstance(x, dict) else by_n[x] for x in h.get("plans", []) if isinstance(x, dict) or x in by_n]
     if not chosen:
         # par défaut : les plans horizontaux pleins du corps, du plus long au plus court, 8 max
         chosen = [p for p in plans if p["effet"] == "plein"]
         chosen = sorted(chosen, key=lambda p: -p["duree"])[:8]
         chosen = sorted(chosen, key=lambda p: p["n"])
-        h["plans"] = [p["n"] for p in chosen]
+        h["plans"] = [{k: v for k, v in p.items() if k != "n"} for p in chosen]
     d = float(h.get("duree_plan", 2.2))
     xf = float(h.get("fondu_boucle", 0.6))
     hero_plans = []
@@ -791,24 +809,48 @@ def build_hero(cfg: dict, plans: list[dict], force: bool) -> None:
     run(["-i", str(seq), "-filter_complex", fc, "-map", "[v]", "-an", "-c:v", "libx264", "-preset", "veryfast",
          "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS), "-movflags", "+faststart", str(HERO)])
     seq.unlink(missing_ok=True)
-    print(f"  boucle du hero : {rel(HERO)} ({T - xf:.1f} s, plans {', '.join(str(p['n']) for p in chosen)})")
+    print(f"  boucle du hero : {rel(HERO)} ({T - xf:.1f} s : {', '.join(p.get('projet', '?') for p in chosen)})")
 
 
 # --------------------------------------------------------------------------- 2. montage
+def loudnorm_music(music: Path, start: float, T: float, fade_in: float, fade_out: float, out: Path) -> float:
+    """Extrait de la musique normalisé à -14 LUFS (deux passes loudnorm), fondus compris. Renvoie le LUFS mesuré."""
+    pre = f"atrim={start:.3f}:{start + T:.3f},asetpts=PTS-STARTPTS,afade=t=in:d={fade_in},afade=t=out:st={T - fade_out:.3f}:d={fade_out}"
+    r = subprocess.run([FF, "-hide_banner", "-nostats", "-i", str(music), "-af",
+                        pre + ",loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    m = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
+    ln = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
+          f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    run(["-i", str(music), "-af", pre + "," + ln + ",aresample=48000", "-ac", "2", "-c:a", "pcm_s16le", str(out)])
+    r2 = subprocess.run([FF, "-hide_banner", "-nostats", "-i", str(out), "-af", "ebur128", "-f", "null", "-"],
+                        capture_output=True, text=True, encoding="utf-8", errors="replace")
+    got = re.findall(r"I:\s+(-?[\d.]+) LUFS", r2.stderr)
+    return float(got[-1]) if got else float("nan")
+
+
 def cmd_build(only: list[int], force: bool, hero: bool) -> None:
     cfg = load_config()
-    plans = cfg["plans"]
-    for i, p in enumerate(plans, 1):
+    for i, p in enumerate(cfg["plans"], 1):
         p["n"] = i
+    # copie de travail : le recalage sur la musique ne modifie pas showreel.json
+    plans = json.loads(json.dumps(cfg["plans"]))
     mode = cfg["audio"].get("mode", "silence")
     music = find_music(cfg) if mode == "musique" else None
     if mode == "musique" and not music:
         print("audio.mode = musique mais aucun fichier dans _sources/music/ : montage en silence.")
         mode = "silence"
-    if music and cfg["audio"].get("caler_sur_temps", True):
-        bpm, first, times = beats(music)
-        print(f"Musique : {music.name} · {bpm:.1f} BPM · 1er temps à {first:.2f} s -> coupes recalées sur les temps")
-        snap_to_beats(plans, times)
+    music_start = 0.0
+    if music:
+        bpm, first, times, downbeats = beats(music)
+        # la musique démarre sur son premier temps fort (pas de silence ni de pré-attaque)
+        music_start = float(cfg["audio"].get("debut_musique", downbeats[0] if downbeats else first))
+        times = [t - music_start for t in times if t >= music_start]
+        downbeats = [t - music_start for t in downbeats if t >= music_start]
+        print(f"Musique : {music.name} · {bpm:.1f} BPM · départ à {music_start:.2f} s")
+        if cfg["audio"].get("caler_sur_temps", True):
+            snap_to_beats(plans, times, downbeats)
+            print("  coupes recalées sur les temps, carton titre sur un temps fort")
     with_audio = mode == "original"
     CLIPS.mkdir(parents=True, exist_ok=True)
     clips = []
@@ -832,9 +874,14 @@ def cmd_build(only: list[int], force: bool, hero: bool) -> None:
     fi, fo = float(cfg.get("fondu_debut", 0.4)), float(cfg.get("fondu_fin", 0.8))
     vf = f"fade=t=in:st=0:d={fi},fade=t=out:st={T - fo:.3f}:d={fo},format=yuv420p"
     afo = float(cfg["audio"].get("fondu_fin", 1.5))
+    if plans[-1]["effet"] == "carton-fin":
+        afo = max(afo, plans[-1]["duree"])  # fondu musical sur tout le carton de fin
     if music:
-        ain = ["-i", str(music)]
-        amap = ["-map", "1:a:0", "-af", f"atrim=0:{T:.3f},afade=t=in:d=0.05,afade=t=out:st={T - afo:.3f}:d={afo}"]
+        mix = WORK / "musique-normalisee.wav"
+        lufs = loudnorm_music(music, music_start, T, 0.05, afo, mix)
+        print(f"  musique normalisée : {lufs:.1f} LUFS (cible -14)")
+        ain = ["-i", str(mix)]
+        amap = ["-map", "1:a:0"]
     elif with_audio:
         ain, amap = [], ["-map", "0:a:0", "-af", f"afade=t=out:st={T - afo:.3f}:d={afo}"]
     else:

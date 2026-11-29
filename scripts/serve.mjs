@@ -18,13 +18,20 @@ const TYPES = {
   ".png": "image/png", ".mp4": "video/mp4", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8"
 };
 
+// Le site est aussi servi sous /delapproductions/ pour tester le mode « sous-dossier » GitHub Pages :
+//   http://localhost:8080/delapproductions/
+const SUBFOLDER = "/delapproductions";
+
 function resolve(urlPath) {
   let p = decodeURIComponent(urlPath.split("?")[0]);
+  if (p === SUBFOLDER) return { redirect: SUBFOLDER + "/" };
+  const prefix = p.startsWith(SUBFOLDER + "/") ? SUBFOLDER : "";
+  p = p.slice(prefix.length);
   const f = path.normalize(path.join(ROOT, p));
   if (!f.startsWith(ROOT) || /[\\/](_sources|\.git|scripts)([\\/]|$)/.test(f.slice(ROOT.length))) return null;
   if (fs.existsSync(f) && fs.statSync(f).isDirectory()) {
     const idx = path.join(f, "index.html");
-    return fs.existsSync(idx) ? { file: idx, redirect: !p.endsWith("/") ? p + "/" : null } : null;
+    return fs.existsSync(idx) ? { file: idx, redirect: !p.endsWith("/") ? prefix + p + "/" : null } : null;
   }
   return fs.existsSync(f) ? { file: f } : null;
 }
@@ -32,7 +39,7 @@ function resolve(urlPath) {
 http.createServer((req, res) => {
   const r = resolve(req.url);
   if (r && r.redirect) { res.writeHead(301, { Location: r.redirect }); return res.end(); }
-  const file = r ? r.file : path.join(ROOT, "404.html");
+  const file = r && r.file ? r.file : path.join(ROOT, "404.html");
   const status = r ? 200 : 404;
   const type = TYPES[path.extname(file).toLowerCase()] || "application/octet-stream";
   const size = fs.statSync(file).size;
@@ -47,5 +54,5 @@ http.createServer((req, res) => {
   if (req.method === "HEAD") return res.end();
   fs.createReadStream(file).pipe(res);
 }).listen(PORT, () => {
-  console.log(`Site local : http://localhost:${PORT}/   (Ctrl+C pour arrêter)`);
+  console.log(`Site local : http://localhost:${PORT}/   (sous-dossier : http://localhost:${PORT}${SUBFOLDER}/)   Ctrl+C pour arrêter`);
 });

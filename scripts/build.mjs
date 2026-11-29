@@ -35,10 +35,13 @@ const CONTACT = {
 };
 
 // Ordre d'affichage du bandeau ; fichier attendu : /assets/img/logos/<slug>.svg
+// Pour réactiver un logo : déposer le SVG dans _sources/logos/, lancer normalize_logos.py, décommenter.
 const LOGOS = [
   ["nike", "Nike"], ["nfl", "NFL"], ["mcdonalds", "McDonald's"], ["leboncoin", "Leboncoin"],
-  ["juliette-has-a-gun", "Juliette Has A Gun"], ["asics", "Asics"], ["zalando", "Zalando"],
-  ["louboutin", "Louboutin"], ["kappa", "Kappa"], ["warner", "Warner"]
+  // ["juliette-has-a-gun", "Juliette Has A Gun"],  // en attente d'un SVG
+  ["asics", "Asics"], ["zalando", "Zalando"],
+  // ["louboutin", "Louboutin"],                    // en attente d'un SVG
+  ["kappa", "Kappa"], ["warner", "Warner"]
 ];
 
 // Filtres de la page Projets. Pour ajouter les clips plus tard : ajouter "CLIP" ici.
@@ -651,8 +654,33 @@ function check(rel, html) {
   }
 }
 
+/* ---------- Chemins : racine (delapproductions.fr) ET sous-dossier (/delapproductions/) ----------
+   Les composants écrivent des chemins absolus « /assets/... » ; on les rend relatifs à la page
+   au moment de l'écriture, pour que le même site fonctionne à la racine d'un domaine comme dans
+   un sous-dossier GitHub Pages. La 404 (servie à n'importe quelle profondeur) reçoit une balise
+   <base> calculée au chargement. Les URL absolues https://delapproductions.fr (canonical, og,
+   sitemap) ne sont pas touchées. */
+const SUBFOLDER = "/delapproductions/";
+function relativize(rel, html) {
+  if (!rel.endsWith(".html")) return html;
+  const depth = rel.split("/").length - 1;
+  const is404 = rel === "404.html";
+  const up = is404 || depth === 0 ? "./" : "../".repeat(depth);
+  const fix = (u) => (u.startsWith("/") && !u.startsWith("//") ? up + u.slice(1) : u);
+  // href, src, poster et data-* (les data-* peuvent contenir une liste « /a|/b »)
+  html = html.replace(/(\s(?:href|src|poster|data-[a-z-]+)=")(\/[^"]*)"/g, (m, a, v) => a + v.split("|").map(fix).join("|") + '"');
+  // srcset : « /a.webp 800w, /b.webp 1920w »
+  html = html.replace(/(\ssrcset=")([^"]*)"/g, (m, a, v) => a + v.split(/,\s*/).map(fix).join(", ") + '"');
+  if (is404) {
+    const base = `<script>document.write('<base href="'+(location.pathname.indexOf("${SUBFOLDER}")===0?"${SUBFOLDER}":"/")+'">')</script>`;
+    html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  ' + base);
+  }
+  return html;
+}
+
 function write(rel, content) {
   check(rel, content);
+  content = relativize(rel, content);
   const f = path.join(ROOT, rel);
   fs.mkdirSync(path.dirname(f), { recursive: true });
   fs.writeFileSync(f, content);

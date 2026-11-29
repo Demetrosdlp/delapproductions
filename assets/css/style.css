@@ -248,7 +248,7 @@ html.is-locked { overflow: hidden; }
 .logos__list { display: flex; align-items: center; flex: none; }
 .logos__item {
   display: flex; align-items: center; justify-content: center;
-  height: 48px; padding: 0 clamp(24px, 3.5vw, 44px);
+  height: 56px; padding: 0 clamp(24px, 3.5vw, 44px);
   opacity: .6; transition: opacity .25s var(--ease);
 }
 .logos__item:hover { opacity: 1; }
@@ -261,7 +261,7 @@ html.is-locked { overflow: hidden; }
 .logos__item--asics img { height: 28px; }
 .logos__item--zalando img { height: 23px; }
 .logos__item--kappa img { height: 25px; }
-.logos__item--warner img { height: 40px; }
+.logos__item--warner img { height: 52px; } /* écusson étroit : même poids visuel que Nike/McDonald's */
 .logos__item span { font-weight: 500; font-size: 1.375rem; white-space: nowrap; letter-spacing: -.01em; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 

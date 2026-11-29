@@ -15,6 +15,9 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://delapproductions.fr";
+// Période provisoire (adresse github.io) : aucune page indexée par les moteurs.
+// À passer à false au moment de la bascule sur delapproductions.fr.
+const NOINDEX_ALL = true;
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 const YEAR = new Date().getFullYear();
 
@@ -467,7 +470,7 @@ function layout({ lang, page, title, desc, body, overlay = false, bodyClass = ""
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
-  <meta name="description" content="${esc(desc)}">${noindex ? '\n  <meta name="robots" content="noindex">' : ""}${canonical ? `\n  <link rel="canonical" href="${canonical}">` : ""}${alternates}
+  <meta name="description" content="${esc(desc)}">${noindex || NOINDEX_ALL ? '\n  <meta name="robots" content="noindex">' : ""}${canonical ? `\n  <link rel="canonical" href="${canonical}">` : ""}${alternates}
   <meta name="theme-color" content="#111214">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">

@@ -73,7 +73,7 @@
     <p>&copy; <span data-current-year>2026</span></p>
   </div>
 </footer>
-<dialog id="player" class="modal" aria-label="Lecteur vidéo">
+<dialog id="player" class="modal" aria-label="Lecteur vidéo" data-l-prev="Photo précédente" data-l-next="Photo suivante" data-l-photo="Photo" data-l-film="Film" data-l-back="Revenir à la vidéo">
   <button type="button" class="modal__close" aria-label="Fermer"><svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path stroke="currentColor" stroke-width="2" d="M1 1l16 16M17 1L1 17"/></svg></button>
   <div class="modal__stage">
     <div class="modal__viewer">
@@ -85,6 +85,14 @@
       <dl class="modal__meta"><div data-field="client"><dt>Client</dt><dd></dd></div><div data-field="prod"><dt>Production</dt><dd></dd></div><div data-field="role" class="is-role"><dt>Rôle</dt><dd></dd></div><div data-field="year"><dt>Année</dt><dd></dd></div></dl>
       <a class="modal__insta link-arrow" target="_blank" rel="noopener" hidden>Voir les crédits sur Instagram <span aria-hidden="true">→</span></a>
     </div>
+    <section class="modal__extra modal__films" hidden>
+      <h3 class="eyebrow">Films</h3>
+      <ul class="thumbs"></ul>
+    </section>
+    <section class="modal__extra modal__photos" hidden>
+      <h3 class="eyebrow">Photos</h3>
+      <ul class="thumbs"></ul>
+    </section>
   </div>
 </dialog>
 </body>

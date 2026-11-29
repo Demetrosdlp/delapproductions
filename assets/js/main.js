@@ -1,4 +1,4 @@
-/* Delap Productions — header, menu mobile, vidéos, filtres, fenêtre vidéo */
+/* Delap Productions — header, menu mobile, vidéos, filtres, fenêtre projet (vidéos + galerie) */
 (function () {
   "use strict";
 
@@ -157,7 +157,7 @@
     });
   }
 
-  /* ---------- Fenêtre vidéo ---------- */
+  /* ---------- Fenêtre projet : vidéo(s), galerie photos ---------- */
   var modal = doc.getElementById("player");
   if (!modal || typeof modal.showModal !== "function") return;
 
@@ -165,25 +165,154 @@
   var mTitle = modal.querySelector(".modal__title");
   var mInsta = modal.querySelector(".modal__insta");
   var mClose = modal.querySelector(".modal__close");
+  var mFilms = modal.querySelector(".modal__films");
+  var mPhotos = modal.querySelector(".modal__photos");
+  var L = modal.dataset;
   var fields = ["client", "prod", "role", "year"];
   var opener = null;
+  var state = null; // { videos, frames, photos, thumbs, poster, preview, vIndex, pIndex, mode }
+
+  var ICON_PREV = '<svg viewBox="0 0 12 20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M10 2L2 10l8 8"/></svg>';
+  var ICON_NEXT = '<svg viewBox="0 0 12 20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M2 2l8 8-8 8"/></svg>';
 
   function el(tag, attrs) {
     var n = doc.createElement(tag);
-    for (var k in attrs) if (attrs[k] !== undefined && attrs[k] !== null) n.setAttribute(k, attrs[k]);
+    for (var k in attrs) if (attrs[k] !== undefined && attrs[k] !== null && attrs[k] !== "") n.setAttribute(k, attrs[k]);
     return n;
+  }
+  function list(v) { return v ? v.split("|").filter(function (x) { return x; }) : []; }
+
+  function stopVideo() {
+    var mv = mMedia.querySelector("video");
+    if (mv) { mv.pause(); mv.removeAttribute("src"); mv.load(); }
+  }
+
+  /* --- lecteur vidéo --- */
+  function showVideo(i, autoplay) {
+    stopVideo();
+    state.mode = "video";
+    state.vIndex = i;
+    mMedia.innerHTML = "";
+    mMedia.className = "modal__media";
+    var v = el("video", { controls: "", playsinline: "", preload: "auto", poster: state.frames[i] || (i === 0 ? state.poster : "") });
+    v.src = state.videos[i];
+    mMedia.appendChild(v);
+    markCurrent(mFilms, i);
+    markCurrent(mPhotos, -1);
+    if (autoplay) safePlay(v);
+  }
+
+  /* --- galerie photos --- */
+  function showPhoto(i, focusNav) {
+    var n = state.photos.length;
+    i = (i + n) % n;
+    if (state.mode !== "gallery") {
+      stopVideo();
+      state.mode = "gallery";
+      mMedia.innerHTML = "";
+      mMedia.className = "modal__media modal__media--gallery";
+      var g = el("div", { class: "gallery" });
+      var img = el("img", { class: "gallery__img", alt: "", decoding: "async" });
+      g.appendChild(img);
+      if (n > 1) {
+        var prev = el("button", { type: "button", class: "gallery__nav gallery__nav--prev", "aria-label": L.lPrev });
+        var next = el("button", { type: "button", class: "gallery__nav gallery__nav--next", "aria-label": L.lNext });
+        prev.innerHTML = ICON_PREV;
+        next.innerHTML = ICON_NEXT;
+        prev.addEventListener("click", function () { showPhoto(state.pIndex - 1); });
+        next.addEventListener("click", function () { showPhoto(state.pIndex + 1); });
+        g.appendChild(prev);
+        g.appendChild(next);
+      }
+      var bar = el("div", { class: "gallery__bar" });
+      if (state.videos.length) {
+        var back = el("button", { type: "button", class: "gallery__back link-arrow" });
+        back.innerHTML = '<span aria-hidden="true">←</span> ' + L.lBack;
+        back.addEventListener("click", function () { showVideo(state.vIndex || 0, true); mClose.focus(); });
+        bar.appendChild(back);
+      }
+      bar.appendChild(el("p", { class: "gallery__count", "aria-live": "polite" }));
+      g.appendChild(bar);
+      swipe(g);
+      mMedia.appendChild(g);
+    }
+    state.pIndex = i;
+    var im = mMedia.querySelector(".gallery__img");
+    im.removeAttribute("srcset");
+    im.src = state.photos[i];
+    if (state.thumbs[i] && state.thumbs[i] !== state.photos[i]) {
+      im.srcset = state.thumbs[i] + " 800w, " + state.photos[i] + " 1920w";
+      im.sizes = "(min-width: 1000px) 1400px, 100vw";
+    }
+    im.alt = (state.title ? state.title + " — " : "") + L.lPhoto + " " + (i + 1) + " / " + n;
+    mMedia.querySelector(".gallery__count").textContent = (i + 1) + " / " + n;
+    markCurrent(mPhotos, i);
+    markCurrent(mFilms, -1);
+    // préchargement des voisines
+    [i + 1, i - 1].forEach(function (j) { var k = (j + n) % n; if (k !== i) (new Image()).src = state.photos[k]; });
+    if (focusNav) { var nb = mMedia.querySelector(".gallery__nav--next"); if (nb) nb.focus(); }
+  }
+
+  function swipe(node) {
+    var x0 = null, y0 = 0;
+    node.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    node.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) showPhoto(state.pIndex + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  }
+
+  /* --- vignettes sous la fenêtre (films / photos) --- */
+  function fillThumbs(section, srcs, label, onPick) {
+    var ul = section.querySelector(".thumbs");
+    ul.innerHTML = "";
+    section.hidden = !srcs.length;
+    srcs.forEach(function (src, i) {
+      var li = el("li");
+      var b = el("button", { type: "button", class: "thumbs__btn", "aria-label": label + " " + (i + 1) + " / " + srcs.length });
+      if (src) b.appendChild(el("img", { src: src, alt: "", loading: "lazy", decoding: "async" }));
+      else b.appendChild(el("span", { class: "thumbs__num" })).textContent = String(i + 1);
+      b.addEventListener("click", function () { onPick(i); });
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+  }
+  function markCurrent(section, i) {
+    if (section.hidden) return;
+    Array.prototype.forEach.call(section.querySelectorAll(".thumbs__btn"), function (b, j) {
+      if (j === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+    });
   }
 
   function openModal(data, from) {
     opener = from || doc.activeElement;
+    stopVideo();
     mMedia.innerHTML = "";
+    mMedia.className = "modal__media";
+    state = {
+      title: data.title || "",
+      videos: list(data.videos), frames: list(data.frames),
+      photos: list(data.photos), thumbs: list(data.thumbs),
+      poster: data.poster, vIndex: 0, pIndex: 0, mode: ""
+    };
+    if (!state.videos.length && data.video) state.videos = [data.video];
+    while (state.frames.length < state.videos.length) state.frames.push("");
 
-    if (data.video) {
-      var v = el("video", { controls: "", playsinline: "", autoplay: "", preload: "auto", poster: data.poster || null });
-      v.src = data.video;
-      mMedia.appendChild(v);
+    // films : liste seulement s'il y en a plusieurs ; photos : vignettes seulement s'il y a aussi une vidéo
+    fillThumbs(mFilms, state.videos.length > 1 ? state.frames : [], L.lFilm, function (i) { showVideo(i, true); });
+    fillThumbs(mPhotos, state.videos.length ? state.thumbs : [], L.lPhoto, function (i) {
+      showPhoto(i, true);
+      modal.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
+    });
+
+    if (state.videos.length) {
+      showVideo(0, false);
+    } else if (state.photos.length) {
+      showPhoto(0, false);
     } else if (data.preview) {
-      var pv = el("video", { controls: "", playsinline: "", autoplay: "", loop: "", muted: "", preload: "auto", poster: data.poster || null });
+      var pv = el("video", { controls: "", playsinline: "", loop: "", muted: "", preload: "auto", poster: data.poster });
       pv.muted = true;
       pv.src = data.preview;
       mMedia.appendChild(pv);
@@ -211,15 +340,16 @@
 
     html.classList.add("is-locked");
     modal.showModal();
+    modal.scrollTop = 0;
     mClose.focus();
     var mv = mMedia.querySelector("video");
     if (mv) safePlay(mv);
   }
 
   function teardown() {
-    var mv = mMedia.querySelector("video");
-    if (mv) { mv.pause(); mv.removeAttribute("src"); mv.load(); }
+    stopVideo();
     mMedia.innerHTML = "";
+    state = null;
     html.classList.remove("is-locked");
     if (opener && opener.focus) opener.focus();
     opener = null;
@@ -231,12 +361,19 @@
 
   modal.addEventListener("close", teardown);
   mClose.addEventListener("click", closeModal);
-  // clic à l'extérieur de la vidéo et des infos
+  // clic à l'extérieur des médias et des infos
   modal.addEventListener("click", function (e) {
     if (e.target === modal || e.target.classList.contains("modal__stage")) closeModal();
   });
-  // focus piégé (en plus de l'inertie native de <dialog>)
   modal.addEventListener("keydown", function (e) {
+    // galerie : flèches du clavier (sauf quand le focus est sur le lecteur vidéo)
+    if (state && state.mode === "gallery" && state.photos.length > 1 && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+      if (e.target.tagName === "VIDEO") return;
+      e.preventDefault();
+      showPhoto(state.pIndex + (e.key === "ArrowRight" ? 1 : -1));
+      return;
+    }
+    // focus piégé (en plus de l'inertie native de <dialog>)
     if (e.key !== "Tab") return;
     var f = Array.prototype.filter.call(
       modal.querySelectorAll('button, [href], video[controls], [tabindex]:not([tabindex="-1"])'),
@@ -250,8 +387,9 @@
 
   function dataFrom(node) {
     var d = node.dataset;
-    return { title: d.title, client: d.client, prod: d.prod, role: d.role, year: d.year,
-             insta: d.insta, poster: d.poster, preview: d.preview, video: d.video };
+    return { title: d.title, client: d.client, prod: d.prod, role: d.role, year: d.year, insta: d.insta,
+             poster: d.poster, preview: d.preview, video: d.video,
+             videos: d.videos, frames: d.frames, photos: d.photos, thumbs: d.thumbs };
   }
 
   doc.addEventListener("click", function (e) {

@@ -8,8 +8,15 @@ Pour chaque entrée de /scripts/images.json (ex. « matteo ») :
 Recadrage au ratio demandé, fenêtre placée par focus_x / focus_y, WebP < max_kb.
 Si la source est absente : message, on passe (le site garde le placeholder).
 
+Photos des projets (champ media.photos de assets/js/projects.js) :
+  source  _sources/projets/<id>/photos/<nom>.jpg
+  sortie  assets/img/projets/photos/<nom>.webp      grand côté 1920 px max, < 400 Ko
+          assets/img/projets/photos/<nom>-800.webp  grand côté 800 px (vignettes)
+  Orientation EXIF appliquée, puis TOUTES les métadonnées supprimées (EXIF, GPS, XMP).
+
   py scripts/prepare_images.py            tout
-  py scripts/prepare_images.py matteo     une seule image
+  py scripts/prepare_images.py matteo     une seule image (ou un id de projet)
+  py scripts/prepare_images.py --force    régénère même si c'est à jour
   py scripts/prepare_images.py --no-build ne pas relancer le build
 """
 from __future__ import annotations
@@ -85,6 +92,54 @@ def process(name: str, cfg: dict) -> bool:
     return True
 
 
+PHOTO_OUT = ROOT / "assets" / "img" / "projets" / "photos"
+PHOTO_SIZES = ((1920, 400, ""), (800, 120, "-800"))  # grand côté, poids max (Ko), suffixe
+
+
+def clean(im: Image.Image) -> Image.Image:
+    """Copie sans aucune métadonnée (EXIF, GPS, XMP, commentaires)."""
+    out = Image.new("RGB", im.size)
+    out.paste(im)
+    return out
+
+
+def project_photos(only: list[str], force: bool) -> bool:
+    node = shutil.which("node") or r"C:\Program Files\nodejs\node.exe"
+    r = subprocess.run([node, str(ROOT / "scripts" / "projects_json.mjs")], capture_output=True, text=True, encoding="utf-8")
+    if r.returncode != 0:
+        print("Lecture de projects.js impossible :\n" + r.stderr)
+        return False
+    Image.MAX_IMAGE_PIXELS = None
+    PHOTO_OUT.mkdir(parents=True, exist_ok=True)
+    done = False
+    for p in json.loads(r.stdout):
+        names = (p.get("media") or {}).get("photos") or []
+        if not names or (only and p["id"] not in only):
+            continue
+        print(f"[{p['id']}] {len(names)} photo(s)")
+        for nm in names:
+            src = find_source(ROOT / "_sources" / "projets" / p["id"] / "photos" / nm)
+            if not src:
+                print(f"    {nm} : source introuvable dans _sources/projets/{p['id']}/photos/")
+                continue
+            outs = [PHOTO_OUT / f"{nm}{suf}.webp" for _, _, suf in PHOTO_SIZES]
+            if not force and all(o.exists() and o.stat().st_mtime >= src.stat().st_mtime for o in outs):
+                continue
+            with Image.open(src) as raw:
+                raw.draft("RGB", (3840, 3840))  # décodage JPEG réduit pour les très grandes photos
+                im = clean(ImageOps.exif_transpose(raw).convert("RGB"))
+            line = []
+            for (side, kb, suf), out in zip(PHOTO_SIZES, outs):
+                c = im.copy()
+                c.thumbnail((side, side), Image.LANCZOS)
+                size, q = save_webp(c, out, kb)
+                flag = "" if size <= kb * 1024 else " (ATTENTION > limite)"
+                line.append(f"{c.size[0]}x{c.size[1]} {size // 1024} Ko{flag}")
+            print(f"    {nm:<28} " + " · ".join(line))
+            done = True
+    return done
+
+
 def main() -> None:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
@@ -93,6 +148,7 @@ def main() -> None:
         if name.startswith("_") or (args and name not in args):
             continue
         done = process(name, c) or done
+    done = project_photos(args, "--force" in sys.argv) or done
     if done and "--no-build" not in sys.argv:
         node = shutil.which("node") or r"C:\Program Files\nodejs\node.exe"
         if Path(node).exists() or shutil.which(node):

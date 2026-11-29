@@ -106,7 +106,7 @@ const T = {
       one: "projet",
       many: "projets"
     },
-    card: { watch: "lire la vidéo", details: "voir la fiche", insta: "Voir sur Instagram" },
+    card: { watch: "lire la vidéo", photos: "voir les photos", details: "voir la fiche", insta: "Voir sur Instagram" },
     modal: {
       label: "Lecteur vidéo",
       close: "Fermer",
@@ -114,7 +114,14 @@ const T = {
       prod: "Production",
       role: "Rôle",
       year: "Année",
-      insta: "Voir les crédits sur Instagram"
+      insta: "Voir les crédits sur Instagram",
+      photos: "Photos",
+      films: "Films",
+      film: "Film",
+      prev: "Photo précédente",
+      next: "Photo suivante",
+      photo: "Photo",
+      backToVideo: "Revenir à la vidéo"
     },
     showreelTitle: "Showreel — Matteo Delaportas",
     footer: ["Matteo Delaportas · Directeur de production freelance · Paris", "Delap Productions"],
@@ -173,7 +180,7 @@ const T = {
       one: "project",
       many: "projects"
     },
-    card: { watch: "play video", details: "view details", insta: "View on Instagram" },
+    card: { watch: "play video", photos: "view photos", details: "view details", insta: "View on Instagram" },
     modal: {
       label: "Video player",
       close: "Close",
@@ -181,7 +188,14 @@ const T = {
       prod: "Production",
       role: "Role",
       year: "Year",
-      insta: "See credits on Instagram"
+      insta: "See credits on Instagram",
+      photos: "Photos",
+      films: "Films",
+      film: "Film",
+      prev: "Previous photo",
+      next: "Next photo",
+      photo: "Photo",
+      backToVideo: "Back to the video"
     },
     showreelTitle: "Showreel — Matteo Delaportas",
     footer: ["Matteo Delaportas · Freelance line producer · Paris", "Delap Productions"],
@@ -236,11 +250,32 @@ const note = (what) => missing.add(what);
 function media(p) {
   const poster = ifExists(p.poster);
   const preview = ifExists(p.preview);
-  const video = ifExists(p.video);
   if (!poster) note(`${p.poster}  (miniature ${p.id})`);
   if (!preview) note(`${p.preview}  (aperçu ${p.id})`);
-  if (!video) note(`${p.video}  (vidéo complète ${p.id})`);
-  return { poster, preview, video, size: poster ? webpSize(poster) : null };
+  const m = p.media || {};
+  // vidéos : /assets/video/<nom>.mp4 + image d'attente au format d'origine
+  const videos = (m.videos || [])
+    .map((nm) => {
+      const src = ifExists(`/assets/video/${nm}.mp4`);
+      if (!src) note(`/assets/video/${nm}.mp4  (vidéo ${p.id})`);
+      return src ? { src, frame: ifExists(`/assets/img/projets/${nm}-frame.webp`) } : null;
+    })
+    .filter(Boolean);
+  if (!(m.videos || []).length && !(m.photos || []).length) {
+    const legacy = ifExists(p.video);
+    if (legacy) videos.push({ src: legacy, frame: "" });
+  }
+  // photos : 1920 px + 800 px
+  const photos = (m.photos || [])
+    .map((nm) => {
+      const big = ifExists(`/assets/img/projets/photos/${nm}.webp`);
+      if (!big) note(`/assets/img/projets/photos/${nm}.webp  (photo ${p.id})`);
+      const small = ifExists(`/assets/img/projets/photos/${nm}-800.webp`) || big;
+      return big ? { big, small } : null;
+    })
+    .filter(Boolean);
+  const video = videos.length ? videos[0].src : "";
+  return { poster, preview, video, videos, photos, size: poster ? webpSize(poster) : null };
 }
 
 /* ---------- Composants ---------- */
@@ -250,8 +285,8 @@ function card(p, lang) {
   const title = p.title[lang] || p.title.fr;
   const role = p.role[lang] || p.role.fr;
   const meta = [p.client, p.year].filter(Boolean).join(" · ");
-  const href = m.video || m.preview || p.insta || m.poster || "";
-  const playable = !!(m.video || m.preview);
+  const href = m.video || (m.photos[0] && m.photos[0].big) || m.preview || p.insta || m.poster || "";
+  const action = m.video ? t.card.watch : m.photos.length ? t.card.photos : m.preview ? t.card.watch : t.card.details;
   // dans un <button>, seul du contenu « phrasing » est autorisé : on passe en <span>
   const [H, P, D] = href ? ["h3", "p", "div"] : ["span", "span", "span"];
 
@@ -265,7 +300,11 @@ function card(p, lang) {
     "data-insta": p.insta,
     "data-poster": m.poster,
     "data-preview": m.preview,
-    "data-video": m.video
+    "data-video": m.video,
+    "data-videos": m.videos.map((v) => v.src).join("|"),
+    "data-frames": m.videos.map((v) => v.frame).join("|"),
+    "data-photos": m.photos.map((x) => x.big).join("|"),
+    "data-thumbs": m.photos.map((x) => x.small).join("|")
   };
 
   let inner = "";
@@ -285,7 +324,7 @@ function card(p, lang) {
           <${P} class="card__meta">${esc(meta)}</${P}>
           <${P} class="card__role">${esc(role)}</${P}>
         </${D}>
-        ${corners()}<span class="visually-hidden">, ${esc(playable ? t.card.watch : t.card.details)}</span>`;
+        ${corners()}<span class="visually-hidden">, ${esc(action)}</span>`;
 
   const hit = href
     ? `<a class="card__hit"${attrs({ href, ...data })}>${body}\n      </a>`
@@ -342,7 +381,8 @@ function footer(lang) {
 function modal(lang) {
   const m = T[lang].modal;
   const row = (f) => `<div data-field="${f}"${f === "role" ? ' class="is-role"' : ""}><dt>${esc(m[f])}</dt><dd></dd></div>`;
-  return `<dialog id="player" class="modal" aria-label="${esc(m.label)}">
+  const labels = attrs({ "data-l-prev": m.prev, "data-l-next": m.next, "data-l-photo": m.photo, "data-l-film": m.film, "data-l-back": m.backToVideo });
+  return `<dialog id="player" class="modal" aria-label="${esc(m.label)}"${labels}>
   <button type="button" class="modal__close" aria-label="${esc(m.close)}">${ICON_CLOSE}</button>
   <div class="modal__stage">
     <div class="modal__viewer">
@@ -354,6 +394,14 @@ function modal(lang) {
       <dl class="modal__meta">${["client", "prod", "role", "year"].map(row).join("")}</dl>
       <a class="modal__insta link-arrow" target="_blank" rel="noopener" hidden>${esc(m.insta)} <span aria-hidden="true">→</span></a>
     </div>
+    <section class="modal__extra modal__films" hidden>
+      <h3 class="eyebrow">${esc(m.films)}</h3>
+      <ul class="thumbs"></ul>
+    </section>
+    <section class="modal__extra modal__photos" hidden>
+      <h3 class="eyebrow">${esc(m.photos)}</h3>
+      <ul class="thumbs"></ul>
+    </section>
   </div>
 </dialog>`;
 }

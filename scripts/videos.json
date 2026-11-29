@@ -49,5 +49,53 @@
   "joyca-trouve-le-cadavre-2": {
     "preview_start": 0,
     "thumb_at": 1
+  },
+  "_aide_extrait": "extrait : la vidéo du projet est un montage de moments (timecodes « mm:ss.s » de début et de fin) pris dans une source longue de _sources/projets/<id>/videos/ ; la source n'est jamais publiée.",
+  "qui-est-avec-qui-charlie-haid": {
+    "preview_start": 0,
+    "thumb_at": 2,
+    "extrait": {
+      "source": "qui-est-avec-qui-charlie-haid",
+      "nom": "qui-est-avec-qui-charlie-haid-extrait",
+      "moments": [
+        [
+          "04:53.5",
+          "05:02.5"
+        ],
+        [
+          "10:09.0",
+          "10:18.0"
+        ],
+        [
+          "18:57.5",
+          "19:03.5"
+        ],
+        [
+          "31:40.5",
+          "31:48.5"
+        ],
+        [
+          "39:14.0",
+          "39:23.0"
+        ],
+        [
+          "46:32.5",
+          "46:41.5"
+        ]
+      ]
+    }
+  },
+  "psg": {
+    "preview_start": 13,
+    "thumb_at": 14.8,
+    "full_crf": 26
+  },
+  "warner-superman": {
+    "preview_start": 27,
+    "thumb_at": 31.9,
+    "crop_y": 0.55
+  },
+  "kronomuzik": {
+    "still_crop_y": 0.85
   }
 }

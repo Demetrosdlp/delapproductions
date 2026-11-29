@@ -168,7 +168,7 @@
   var mFilms = modal.querySelector(".modal__films");
   var mPhotos = modal.querySelector(".modal__photos");
   var L = modal.dataset;
-  var fields = ["client", "prod", "role", "year"];
+  var fields = ["client", "director", "prod", "role", "year", "release"];
   var opener = null;
   var state = null; // { videos, frames, photos, thumbs, poster, preview, vIndex, pIndex, mode }
 
@@ -387,7 +387,8 @@
 
   function dataFrom(node) {
     var d = node.dataset;
-    return { title: d.title, client: d.client, prod: d.prod, role: d.role, year: d.year, insta: d.insta,
+    return { title: d.title, client: d.client, director: d.director, prod: d.prod, role: d.role, year: d.year,
+             release: d.release, insta: d.insta,
              poster: d.poster, preview: d.preview, video: d.video,
              videos: d.videos, frames: d.frames, photos: d.photos, thumbs: d.thumbs };
   }

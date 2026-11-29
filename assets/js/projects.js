@@ -11,6 +11,7 @@
  *            site     /assets/img/projets/photos/<nom>.webp (1920 px) + <nom>-800.webp
  *   Vignette et aperçu animé (générés depuis la 1re vidéo, ou depuis 2 à 4 photos sinon) :
  *            /assets/img/projets/<id>.webp  +  /assets/video/<id>-preview.mp4
+ * upcoming / release / teaser : projet « à venir » (vignette fixe tirée du teaser, étiquette de date).
  * Préparation : py scripts/prepare_videos.py  puis  py scripts/prepare_images.py
  * Le build vérifie que chaque fichier existe : un fichier absent n'est simplement pas utilisé.
  * Champs vides ("") = non affichés.
@@ -127,6 +128,121 @@
       featured: false,
       insta: "",
       media: { videos: ["joyca-trouve-le-cadavre-2"], photos: [] }
+    },
+    {
+      id: "psg",
+      cat: "PUB",
+      title: { fr: "Paris Saint-Germain", en: "Paris Saint-Germain" },
+      client: "PSG",
+      prod: "",
+      role: { fr: "Coordinateur de production", en: "Production Coordinator" },
+      year: 2026,
+      featured: false,
+      insta: "",
+      media: { videos: ["psg"], photos: [] }
+    },
+    {
+      id: "redbull-tour-de-rance",
+      cat: "PUB",
+      title: { fr: "Red Bull — Tour de Rance", en: "Red Bull — Tour de Rance" },
+      client: "Red Bull",
+      prod: "",
+      role: { fr: "Assistant de production", en: "Production Assistant" },
+      year: 2025,
+      featured: false,
+      insta: "",
+      media: { videos: ["redbull-tour-de-rance"], photos: [] }
+    },
+    {
+      id: "warner-superman",
+      cat: "PUB",
+      title: { fr: "Superman — Warner Bros", en: "Superman — Warner Bros" },
+      client: "Warner Bros",
+      prod: "",
+      role: { fr: "Assistant de production", en: "Production Assistant" },
+      year: 2025,
+      featured: false,
+      insta: "",
+      media: { videos: ["warner-superman"], photos: [] }
+    },
+    {
+      id: "fc-versailles-kappa",
+      cat: "PUB",
+      title: { fr: "FC Versailles x Kappa", en: "FC Versailles x Kappa" },
+      client: "FC Versailles x Kappa",
+      prod: "",
+      role: { fr: "Directeur de production", en: "Line Producer" },
+      year: 2026,
+      featured: false,
+      insta: "",
+      media: { videos: [], photos: ["fc-versailles-kappa-01", "fc-versailles-kappa-02", "fc-versailles-kappa-03", "fc-versailles-kappa-04", "fc-versailles-kappa-05", "fc-versailles-kappa-06", "fc-versailles-kappa-07", "fc-versailles-kappa-08", "fc-versailles-kappa-09", "fc-versailles-kappa-10", "fc-versailles-kappa-11"] }
+    },
+    {
+      id: "david-lafarge-30-ans",
+      cat: "PUB",
+      title: { fr: "David Lafarge, 30 ans — L'Immortel", en: "David Lafarge, 30 — L'Immortel" },
+      client: "David Lafarge",
+      director: "@la_.debrouille",
+      prod: "",
+      role: { fr: "Directeur de production", en: "Line Producer" },
+      year: 2026,
+      featured: false,
+      insta: "",
+      media: { videos: [], photos: ["david-lafarge-30-ans-01", "david-lafarge-30-ans-02", "david-lafarge-30-ans-03", "david-lafarge-30-ans-04", "david-lafarge-30-ans-05", "david-lafarge-30-ans-06"] }
+    },
+    {
+      id: "domingo-popcorn",
+      cat: "WEB",
+      title: { fr: "Domingo — Popcorn", en: "Domingo — Popcorn" },
+      client: "Domingo",
+      prod: "",
+      role: { fr: "Assistant de production", en: "Production Assistant" },
+      year: 2025,
+      featured: false,
+      insta: "",
+      media: { videos: ["domingo-popcorn"], photos: [] }
+    },
+    {
+      id: "vico-batzhair",
+      cat: "WEB",
+      title: { fr: "Vico x Batzhair — La Battle des saveurs", en: "Vico x Batzhair — The Flavour Battle" },
+      client: "Vico x Batzhair",
+      prod: "",
+      role: { fr: "Assistant de production", en: "Production Assistant" },
+      year: 2025,
+      featured: false,
+      insta: "",
+      media: { videos: ["vico-batzhair"], photos: [] }
+    },
+    {
+      id: "qui-est-avec-qui-charlie-haid",
+      cat: "WEB",
+      title: { fr: "Qui est avec qui", en: "Qui est avec qui (Who's With Who)" },
+      client: "Charlie Haid",
+      prod: "",
+      role: { fr: "Régisseur", en: "Location Manager" },
+      year: 2025,
+      featured: false,
+      insta: "",
+      media: { videos: ["qui-est-avec-qui-charlie-haid-extrait"], photos: [] }  // extrait de 45-60 s (scripts/videos.json), jamais l'épisode
+    },
+    {
+      id: "kronomuzik",
+      cat: "CLIP",
+      title: { fr: "Kronomuzik", en: "Kronomuzik" },
+      client: "Kronomuzik",
+      prod: "",
+      role: { fr: "Régisseur général", en: "Unit Manager" },
+      year: 2026,
+      featured: false,
+      insta: "",
+      // À venir : vignette fixe tirée du teaser, étiquette « Sortie le … », pas de lecture.
+      // Quand le clip sort : déposer _sources/projets/kronomuzik/videos/kronomuzik.mp4,
+      // mettre upcoming: false et media.videos: ["kronomuzik"], puis prepare_videos.py kronomuzik.
+      upcoming: true,
+      release: "2026-12-04",
+      teaser: "kronomuzik-teaser",
+      media: { videos: [], photos: [] }
     }
   ];
 

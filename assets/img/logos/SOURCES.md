@@ -14,11 +14,15 @@ proportions d'origine ne sont pas modifiés.
 | asics.svg | Wikimedia Commons, [File:Asics Logo.svg](https://commons.wikimedia.org/wiki/File:Asics_Logo.svg) | Domaine public |
 | zalando.svg | Wikimedia Commons, [File:Zalando Logo 2024.svg](https://commons.wikimedia.org/wiki/File:Zalando_Logo_2024.svg) (symbole + nom ; Simple Icons ne fournit que le symbole) | Domaine public |
 | kappa.svg | Wikimedia Commons, [File:Kappa logo.svg](https://commons.wikimedia.org/wiki/File:Kappa_logo.svg) | Domaine public |
+| redbull.svg | Wikimedia Commons, [File:Logo of Red bull.svg](https://commons.wikimedia.org/wiki/File:Logo_of_Red_bull.svg) (logotype « Red Bull » ; Simple Icons ne fournit que le taureau) | Domaine public |
 | warner.svg | Wikimedia Commons, [File:Warner Bros. (2019) logo.svg](https://commons.wikimedia.org/wiki/File:Warner_Bros._(2019)_logo.svg) (lettres WB conservées en réserve via un masque) | Domaine public |
 
 Non trouvés en SVG propre (le bandeau affiche le nom en texte) :
 - Juliette Has A Gun : aucun fichier sur Simple Icons ni Wikimedia Commons.
 - Louboutin : aucun fichier sur Simple Icons ni Wikimedia Commons.
+- PSG : absent de Simple Icons ; Wikimedia Commons ne propose qu'une version « libre »
+  modifiée du blason (sans la tour Eiffel) et le logo de 1992 : écartés, ce ne sont pas
+  le logo actuel du club.
 
 Rappel : « CC0 » / « domaine public » concerne le fichier (simplicité du dessin) ;
 les logos restent des marques déposées de leurs propriétaires. Ils sont utilisés ici

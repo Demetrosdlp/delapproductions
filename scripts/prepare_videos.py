@@ -20,6 +20,11 @@ Showreel (_sources/videos/showreel.mp4, monté par build_showreel.py) :
                                          si build_showreel.py l'a produite, sinon extrait du showreel)
   /assets/img/hero.webp                  image de repli du hero
 
+Projet « à venir » (upcoming dans projects.js) : seulement l'image fixe
+  /assets/img/projets/<id>.webp  = l'image la plus lisible du teaser, éclaircie si besoin.
+Extrait (réglage « extrait » dans videos.json) : la vidéo du projet est un montage de
+  moments choisis dans une source longue (jamais publiée telle quelle), timecodes « mm:ss.s ».
+
 Réglages par projet : /scripts/videos.json
 Usage :
   py scripts/prepare_videos.py                 tous les projets de projects.js (saute ce qui est à jour)
@@ -33,6 +38,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -321,6 +327,85 @@ def pick_photos(folder: Path, names: list[str], wanted: list[str]) -> list[Path]
     return paths[:4]
 
 
+def parse_tc(v) -> float:
+    if isinstance(v, (int, float)):
+        return float(v)
+    t = 0.0
+    for x in str(v).split(":"):
+        t = t * 60 + float(x)
+    return t
+
+
+def make_extract(ff, folder: Path, cfg: dict) -> Path:
+    """Montage de moments d'une source longue : fondus courts entre les moments (image et son)."""
+    src = find_source(folder / "videos", cfg["source"], SOURCE_EXT)
+    if not src:
+        print(f"    source de l'extrait introuvable : {cfg['source']}")
+        raise RuntimeError("source")
+    out = folder / "videos" / (cfg["nom"] + ".mp4")
+    moments = [(parse_tc(a), parse_tc(b)) for a, b in cfg["moments"]]
+    sig = signature([src], {"m": moments})
+    stamp = out.with_suffix(".sig")
+    if out.exists() and stamp.exists() and stamp.read_text() == sig:
+        return out
+    args, parts = [], []
+    f = 0.2
+    for i, (a, b) in enumerate(moments):
+        d = b - a
+        args += ["-ss", f"{a}", "-t", f"{d}", "-i", str(src)]
+        parts.append(f"[{i}:v]fps=25,{SCALE_1080_SHORT},setsar=1,fade=t=in:d={f},fade=t=out:st={d - f:.2f}:d={f}[v{i}];"
+                     f"[{i}:a]aresample=48000,afade=t=in:d={f},afade=t=out:st={d - f:.2f}:d={f}[a{i}]")
+    n = len(moments)
+    fc = ";".join(parts) + ";" + "".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[v][a]"
+    run(ff, [*args, "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast",
+             "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)])
+    stamp.write_text(sig)
+    total = sum(b - a for a, b in moments)
+    print(f"    extrait     {n} moments, {total:.1f} s -> {out.name}")
+    return out
+
+
+def upcoming_still(ff, src: Path, out: Path, crop_y: float = 0.5) -> None:
+    """Image la plus lisible du teaser (luminosité, contraste, netteté), recadrée 16/9 et éclaircie si besoin."""
+    from PIL import Image, ImageFilter, ImageOps, ImageStat
+    tmp = OUT_IMG / "projets" / "_tmp_teaser"
+    shutil.rmtree(tmp, ignore_errors=True)
+    tmp.mkdir(parents=True)
+    run(ff, ["-i", str(src), "-vf", "fps=2", "-q:v", "2", str(tmp / "%04d.jpg")])
+    best, best_sc = None, -1.0
+    for f in sorted(tmp.glob("*.jpg")):
+        with Image.open(f) as im:
+            g = im.convert("L").resize((240, 427))
+            st = ImageStat.Stat(g)
+            sharp = ImageStat.Stat(g.filter(ImageFilter.FIND_EDGES)).var[0]
+            sc = min(st.mean[0], 110) / 110 * 2 + min(st.stddev[0], 70) / 70 + min(sharp, 1500) / 1500
+            if sc > best_sc:
+                best, best_sc = f, sc
+    with Image.open(best) as im:
+        im = im.convert("RGB")
+        # bandes noires incrustées (format cinéma dans une vidéo verticale) : retirées d'abord
+        g = im.convert("L")
+        rows = [ImageStat.Stat(g.crop((0, y, g.width, y + 1))).mean[0] for y in range(g.height)]
+        y0 = next((y for y, v in enumerate(rows) if v > 12), 0)
+        y1 = g.height - next((y for y, v in enumerate(reversed(rows)) if v > 12), 0)
+        im = im.crop((0, y0, im.width, y1))
+        w, h = im.size
+        ch = round(w * 9 / 16)
+        if ch < h:
+            top = round((h - ch) * min(max(crop_y, 0), 1))
+            im = im.crop((0, top, w, top + ch))
+        mean = ImageStat.Stat(im.convert("L")).mean[0]
+        if mean < 95:  # éclaircissement doux (gamma) + contraste automatique léger
+            gamma = max(0.55, min(1.0, math.log(95 / 255) / math.log(max(mean, 5) / 255)))
+            lut = [round(255 * (i / 255) ** gamma) for i in range(256)]
+            im = ImageOps.autocontrast(im.point(lut * 3), cutoff=0.5)
+        if im.width > 1280:
+            im = im.resize((1280, round(1280 * im.height / im.width)), Image.LANCZOS)
+        im.save(out, "WEBP", quality=82, method=6)
+    shutil.rmtree(tmp, ignore_errors=True)
+    print(f"    image fixe  {best.name} du teaser -> {out.name} ({out.stat().st_size // 1024} Ko)")
+
+
 def signature(srcs: list[Path], s: dict) -> str:
     raw = json.dumps({"src": [[p.name, p.stat().st_size, int(p.stat().st_mtime)] for p in srcs], "s": s, "v": 3}, sort_keys=True)
     return hashlib.sha1(raw.encode()).hexdigest()
@@ -378,6 +463,22 @@ def do_project(ff, probe, pid, proj, settings, base, cache, force) -> bool:
     vnames = media.get("videos") or sorted(p.stem for p in (folder / "videos").glob("*") if p.suffix.lower() in SOURCE_EXT)
     pnames = media.get("photos") or sorted(p.stem for p in (folder / "photos").glob("*") if p.suffix.lower() in PHOTO_EXT)
     s = {**base, **settings.get(pid, {})}
+    preview, thumb = OUT_VIDEO / f"{pid}-preview.mp4", OUT_IMG / "projets" / f"{pid}.webp"
+    if (proj or {}).get("upcoming"):
+        print(f"\n[{pid}] à venir : image fixe seulement")
+        teaser = find_source(folder / "videos", proj.get("teaser") or pid, SOURCE_EXT)
+        if not teaser:
+            print("    teaser introuvable")
+            raise RuntimeError("source")
+        sig = signature([teaser], {"upcoming": 3, "y": s.get("still_crop_y", 0.5)})
+        if force or cache.get(pid + ":still") != sig or not thumb.exists():
+            upcoming_still(ff, teaser, thumb, float(s.get("still_crop_y", 0.5)))
+            cache[pid + ":still"] = sig
+            return True
+        print("    à jour, ignoré")
+        return False
+    if s.get("extrait"):
+        make_extract(ff, folder, s["extrait"])
     print(f"\n[{pid}] {len(vnames)} vidéo(s), {len(pnames)} photo(s)")
     vids = []
     for nm in vnames:
@@ -386,7 +487,6 @@ def do_project(ff, probe, pid, proj, settings, base, cache, force) -> bool:
             print(f"    vidéo introuvable : {folder / 'videos' / (nm + '.mp4')}")
             raise RuntimeError("source")
         vids.append((nm, src))
-    preview, thumb = OUT_VIDEO / f"{pid}-preview.mp4", OUT_IMG / "projets" / f"{pid}.webp"
     changed = False
 
     if vids:

@@ -152,7 +152,8 @@ def all_sources() -> list[tuple[str, Path]]:
     out = []
     for d in sorted(PROJETS.iterdir()) if PROJETS.exists() else []:
         for v in sorted((d / "videos").glob("*")):
-            if v.suffix.lower() in VIDEO_EXT:
+            # les extraits sont dérivés d'une autre source (déjà analysée)
+            if v.suffix.lower() in VIDEO_EXT and not v.stem.endswith("-extrait"):
                 out.append((d.name, v))
     return out
 

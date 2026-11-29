@@ -37,15 +37,16 @@ const CONTACT = {
 // Ordre d'affichage du bandeau ; fichier attendu : /assets/img/logos/<slug>.svg
 // Pour réactiver un logo : déposer le SVG dans _sources/logos/, lancer normalize_logos.py, décommenter.
 const LOGOS = [
-  ["nike", "Nike"], ["nfl", "NFL"], ["mcdonalds", "McDonald's"], ["leboncoin", "Leboncoin"],
+  ["nike", "Nike"], ["nfl", "NFL"],
+  // ["psg", "Paris Saint-Germain"],  // en attente d'un SVG fidèle (Commons : seulement une version modifiée ou le logo de 1992)
+  ["mcdonalds", "McDonald's"], ["redbull", "Red Bull"], ["leboncoin", "Leboncoin"],
+  ["asics", "Asics"], ["zalando", "Zalando"], ["warner", "Warner"], ["kappa", "Kappa"]
   // ["juliette-has-a-gun", "Juliette Has A Gun"],  // en attente d'un SVG
-  ["asics", "Asics"], ["zalando", "Zalando"],
   // ["louboutin", "Louboutin"],                    // en attente d'un SVG
-  ["kappa", "Kappa"], ["warner", "Warner"]
 ];
 
 // Filtres de la page Projets. Pour ajouter les clips plus tard : ajouter "CLIP" ici.
-const FILTERS = ["ALL", "PUB", "WEB"];
+const FILTERS = ["ALL", "PUB", "WEB", "CLIP"];
 
 const PAGES = {
   home: { fr: "/", en: "/en/" },
@@ -64,6 +65,7 @@ const T = {
     homeLabel: "Matteo Delaportas, accueil",
     nav: { projects: "Projets", about: "À propos", contact: "Contact" },
     cats: { PUB: "Pub", WEB: "Créateurs", CLIP: "Clip", ALL: "Tous" },
+    filterLabels: { CLIP: "Clips" },
     home: {
       title: "Matteo Delaportas — Directeur de production freelance à Paris",
       desc: "Directeur de production freelance à Paris : publicité, clips, contenu de marque, créateurs de contenu et événementiel. Je produis vos tournages de A à Z.",
@@ -106,13 +108,15 @@ const T = {
       one: "projet",
       many: "projets"
     },
-    card: { watch: "lire la vidéo", photos: "voir les photos", details: "voir la fiche", insta: "Voir sur Instagram" },
+    card: { watch: "lire la vidéo", photos: "voir les photos", details: "voir la fiche", upcoming: "à venir", insta: "Voir sur Instagram" },
     modal: {
       label: "Lecteur vidéo",
       close: "Fermer",
       client: "Client",
+      director: "Réalisation",
       prod: "Production",
       role: "Rôle",
+      release: "Sortie",
       year: "Année",
       insta: "Voir les crédits sur Instagram",
       photos: "Photos",
@@ -138,6 +142,7 @@ const T = {
     homeLabel: "Matteo Delaportas, home",
     nav: { projects: "Projects", about: "About", contact: "Contact" },
     cats: { PUB: "Ad", WEB: "Creators", CLIP: "Music video", ALL: "All" },
+    filterLabels: { CLIP: "Music videos" },
     home: {
       title: "Matteo Delaportas — Freelance Line Producer in Paris",
       desc: "Freelance line producer based in Paris: commercials, music videos, branded content, creator content and events. I run your shoots from start to finish.",
@@ -180,13 +185,15 @@ const T = {
       one: "project",
       many: "projects"
     },
-    card: { watch: "play video", photos: "view photos", details: "view details", insta: "View on Instagram" },
+    card: { watch: "play video", photos: "view photos", details: "view details", upcoming: "coming soon", insta: "View on Instagram" },
     modal: {
       label: "Video player",
       close: "Close",
       client: "Client",
+      director: "Director",
       prod: "Production",
       role: "Role",
+      release: "Release",
       year: "Year",
       insta: "See credits on Instagram",
       photos: "Photos",
@@ -249,6 +256,11 @@ const note = (what) => missing.add(what);
 /* ---------- Médias d'un projet ---------- */
 function media(p) {
   const poster = ifExists(p.poster);
+  if (p.upcoming) {
+    // projet à venir : image fixe seulement (tirée du teaser), aucune lecture
+    if (!poster) note(`${p.poster}  (image fixe « à venir » ${p.id})`);
+    return { poster, preview: "", video: "", videos: [], photos: [], size: poster ? webpSize(poster) : null };
+  }
   const preview = ifExists(p.preview);
   if (!poster) note(`${p.poster}  (miniature ${p.id})`);
   if (!preview) note(`${p.preview}  (aperçu ${p.id})`);
@@ -278,6 +290,16 @@ function media(p) {
   return { poster, preview, video, videos, photos, size: poster ? webpSize(poster) : null };
 }
 
+/* Dates de sortie : « SORTIE LE 4 DÉC. » sur la vignette, « 4 décembre 2026 » dans la fenêtre */
+function releaseLabels(iso, lang) {
+  const d = new Date(iso + "T12:00:00Z");
+  const loc = lang === "fr" ? "fr-FR" : "en-GB";
+  const short = new Intl.DateTimeFormat(loc, { day: "numeric", month: "short", timeZone: "UTC" }).format(d);
+  const long = new Intl.DateTimeFormat(loc, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(d);
+  const badge = lang === "fr" ? `Sortie le ${short}` : `Out ${short}`;
+  return { badge: badge.toUpperCase(), long };
+}
+
 /* ---------- Composants ---------- */
 function card(p, lang) {
   const t = T[lang];
@@ -285,8 +307,9 @@ function card(p, lang) {
   const title = p.title[lang] || p.title.fr;
   const role = p.role[lang] || p.role.fr;
   const meta = [p.client, p.year].filter(Boolean).join(" · ");
-  const href = m.video || (m.photos[0] && m.photos[0].big) || m.preview || p.insta || m.poster || "";
-  const action = m.video ? t.card.watch : m.photos.length ? t.card.photos : m.preview ? t.card.watch : t.card.details;
+  const href = p.upcoming ? "" : m.video || (m.photos[0] && m.photos[0].big) || m.preview || p.insta || m.poster || "";
+  const action = p.upcoming ? t.card.upcoming : m.video ? t.card.watch : m.photos.length ? t.card.photos : m.preview ? t.card.watch : t.card.details;
+  const release = p.upcoming && p.release ? releaseLabels(p.release, lang) : null;
   // dans un <button>, seul du contenu « phrasing » est autorisé : on passe en <span>
   const [H, P, D] = href ? ["h3", "p", "div"] : ["span", "span", "span"];
 
@@ -295,6 +318,8 @@ function card(p, lang) {
     "data-title": title,
     "data-client": p.client,
     "data-prod": p.prod,
+    "data-director": p.director,
+    "data-release": release ? release.long : "",
     "data-role": role,
     "data-year": p.year,
     "data-insta": p.insta,
@@ -318,7 +343,8 @@ function card(p, lang) {
   const body = `
         <${D} class="card__media">${inner}</${D}>
         <${D} class="card__veil"></${D}>
-        <${D} class="card__cat">${esc(t.cats[p.cat] || p.cat)}</${D}>
+        <${D} class="card__cat">${esc(t.cats[p.cat] || p.cat)}</${D}>${release ? `
+        <${D} class="card__badge">${esc(release.badge)}</${D}>` : ""}
         <${D} class="card__body">
           <${H} class="card__title"><span>${esc(title)}</span>${recDot}</${H}>
           <${P} class="card__meta">${esc(meta)}</${P}>
@@ -391,7 +417,7 @@ function modal(lang) {
     </div>
     <div class="modal__info">
       <h2 class="modal__title"></h2>
-      <dl class="modal__meta">${["client", "prod", "role", "year"].map(row).join("")}</dl>
+      <dl class="modal__meta">${["client", "director", "prod", "role", "year", "release"].map(row).join("")}</dl>
       <a class="modal__insta link-arrow" target="_blank" rel="noopener" hidden>${esc(m.insta)} <span aria-hidden="true">→</span></a>
     </div>
     <section class="modal__extra modal__films" hidden>
@@ -617,14 +643,17 @@ function projectsPage(lang) {
   const t = T[lang].projects;
   const cats = T[lang].cats;
   // du plus récent au plus ancien (tri stable : l'ordre de projects.js départage)
-  const all = PROJECTS.map((p, i) => [p, i]).sort((a, b) => b[0].year - a[0].year || a[1] - b[1]).map(([p]) => p);
+  // « à venir » d'abord, puis du plus récent au plus ancien (l'ordre de projects.js départage)
+  const all = PROJECTS.map((p, i) => [p, i])
+    .sort((a, b) => (b[0].upcoming ? 1 : 0) - (a[0].upcoming ? 1 : 0) || (b[0].year || 0) - (a[0].year || 0) || a[1] - b[1])
+    .map(([p]) => p);
   const n = all.length;
   const body = `<div class="page-head">
   <div class="container">
     <p class="eyebrow">${esc(t.eyebrow)}</p>
     <h1>${esc(t.h1)}</h1>
     <div class="filters" role="group" aria-label="${esc(t.filtersLabel)}">
-      ${FILTERS.map((f) => `<button type="button" class="filter" data-filter="${f}" aria-pressed="${f === "ALL"}">${esc(cats[f])}</button>`).join("\n      ")}
+      ${FILTERS.map((f) => `<button type="button" class="filter" data-filter="${f}" aria-pressed="${f === "ALL"}">${esc(T[lang].filterLabels[f] || cats[f])}</button>`).join("\n      ")}
       <span class="filters__count" aria-live="polite" data-singular="${esc(t.one)}" data-plural="${esc(t.many)}">${n} ${esc(n > 1 ? t.many : t.one)}</span>
     </div>
   </div>

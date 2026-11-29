@@ -851,6 +851,14 @@ def cmd_build(only: list[int], force: bool, hero: bool) -> None:
         if cfg["audio"].get("caler_sur_temps", True):
             snap_to_beats(plans, times, downbeats)
             print("  coupes recalées sur les temps, carton titre sur un temps fort")
+    # durées au nombre d'images près, calculées sur les positions cumulées :
+    # les arrondis ne s'accumulent pas (chaque coupe reste à moins d'une demi-image du temps)
+    pos, prev = 0.0, 0
+    for p in plans:
+        pos += p["duree"]
+        f = int(round(pos * FPS))
+        p["duree"] = (f - prev) / FPS
+        prev = f
     with_audio = mode == "original"
     CLIPS.mkdir(parents=True, exist_ok=True)
     clips = []

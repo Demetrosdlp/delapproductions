@@ -885,9 +885,11 @@ function projectPage(p, lang) {
   let mediaHtml = "";
   if (m.videos.length) {
     const v0 = m.videos[0];
+    // dimensions réelles (lues sur l'image d'attente) : la place est réservée, pas de saut de mise en page
+    const vs = (v0.frame && webpSize(v0.frame)) || m.size || { w: 1280, h: 720 };
     mediaHtml = `<div class="project__player">
       ${corners()}
-      <video${attrs({ src: v0.src, poster: v0.frame || m.poster, controls: true, playsinline: true, preload: "metadata", "aria-label": title })}></video>
+      <video${attrs({ src: v0.src, poster: v0.frame || m.poster, width: vs.w, height: vs.h, controls: true, playsinline: true, preload: "metadata", "aria-label": title })}></video>
     </div>`;
     if (m.videos.length > 1) {
       mediaHtml += `

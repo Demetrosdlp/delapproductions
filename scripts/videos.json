@@ -97,5 +97,15 @@
   },
   "kronomuzik": {
     "still_crop_y": 0.85
+  },
+  "crocs-louane": {
+    "preview_start": 9,
+    "thumb_at": 13.2,
+    "crop_y": 0.5
+  },
+  "adobe-prompt-it": {
+    "preview_start": 0,
+    "thumb_at": 18.5,
+    "crop_y": 0.3
   }
 }

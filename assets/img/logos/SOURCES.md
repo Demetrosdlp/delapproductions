@@ -15,12 +15,17 @@ proportions d'origine ne sont pas modifiés.
 | zalando.svg | Wikimedia Commons, [File:Zalando Logo 2024.svg](https://commons.wikimedia.org/wiki/File:Zalando_Logo_2024.svg) (symbole + nom ; Simple Icons ne fournit que le symbole) | Domaine public |
 | kappa.svg | Wikimedia Commons, [File:Kappa logo.svg](https://commons.wikimedia.org/wiki/File:Kappa_logo.svg) | Domaine public |
 | psg.svg | Fichier fourni par Matteo (`Paris_Saint-Germain_Logo.svg`, écusson officiel actuel, créé avec Inkscape). Version une couleur : seul le disque bleu devient transparent ; anneaux, lettrage, tour et fleur de lys en blanc (fleur de lys en réserve sous la tour) ; aucun tracé modifié | Fichier fourni, logo de la marque |
+| adobe.svg | Wikimedia Commons, [File:Adobe Corporate wordmark.svg](https://commons.wikimedia.org/wiki/File:Adobe_Corporate_wordmark.svg) (logotype actuel ; absent de Simple Icons) | Domaine public |
+| crocs.svg | Wikimedia Commons, [File:Crocs wordmark.svg](https://commons.wikimedia.org/wiki/File:Crocs_wordmark.svg) (« ™ » d'origine conservé) | Domaine public |
+| celio.svg | Wikimedia Commons, [File:Celio Logo 2026.svg](https://commons.wikimedia.org/wiki/File:Celio_Logo_2026.svg) (logo 2026 ; l'ancien avec astérisque est écarté) | Domaine public |
 | redbull.svg | Wikimedia Commons, [File:Logo of Red bull.svg](https://commons.wikimedia.org/wiki/File:Logo_of_Red_bull.svg) (logotype « Red Bull » ; Simple Icons ne fournit que le taureau) | Domaine public |
 | warner.svg | Wikimedia Commons, [File:Warner Bros. (2019) logo.svg](https://commons.wikimedia.org/wiki/File:Warner_Bros._(2019)_logo.svg) (lettres WB conservées en réserve via un masque) | Domaine public |
 
 Non trouvés en SVG propre (le bandeau affiche le nom en texte) :
 - Juliette Has A Gun : aucun fichier sur Simple Icons ni Wikimedia Commons.
 - Louboutin : aucun fichier sur Simple Icons ni Wikimedia Commons.
+- Highsnobiety : aucun fichier sur Simple Icons ni Wikimedia Commons (seulement un PNG
+  d'origine inconnue) : non affiché, en attente d'un SVG fourni.
 - PSG (sources publiques) : absent de Simple Icons ; Wikimedia Commons ne propose qu'une
   version « libre » modifiée du blason et le logo de 1992 : écartés. Remplacé par le
   fichier fourni (voir tableau).

@@ -440,6 +440,40 @@ def propose(results: list[tuple[str, Path, dict, list[dict]]], exclus: list[dict
     return plans
 
 
+def cmd_candidats(pids: list[str]) -> None:
+    """Analyse des projets donnés et planche de leurs meilleurs plans, sans toucher au montage."""
+    sources = [(pid, src) for pid, src in all_sources() if not pids or pid in pids]
+    if not sources:
+        print("Aucune vidéo pour ces projets.")
+        return
+    best = []
+    for pid, src in sources:
+        d = analyse_video(pid, src)
+        shots = sorted((s for s in score_shots(d) if not s["rejet"]), key=lambda s: -s["score"])
+        contact_candidates(pid, src, shots)
+        print(f"  {src.stem:<30} {len(shots)} plans retenus · planche {rel(WORK)}/candidats-{src.stem}.jpg")
+        best += [(pid, src, sh) for sh in shots[:8]]
+    tw, th, cols = 320, 180, 6
+    rows = math.ceil(len(best) / cols)
+    sheet = Image.new("RGB", (cols * tw, rows * (th + 40) + 60), BG)
+    dr = ImageDraw.Draw(sheet)
+    dr.text((12, 14), "Candidats showreel (non montés) — meilleurs plans par projet", font=font(26, 700), fill=TEXT)
+    f1, f2 = font(15, 700), font(14, 500)
+    tmp = WORK / "tmp-cand.jpg"
+    for i, (pid, src, sh) in enumerate(best):
+        x, y = (i % cols) * tw, 60 + (i // cols) * (th + 40)
+        run(["-ss", str(sh["t_best"]), "-i", str(src), "-frames:v", "1", "-vf", f"scale=-2:{th}", str(tmp)])
+        with Image.open(tmp) as im:
+            im = im.convert("RGB"); im.thumbnail((tw - 6, th))
+            sheet.paste(im, (x + (tw - im.width) // 2, y))
+        dr.text((x + 6, y + th + 3), pid, font=f1, fill=ACCENT)
+        dr.text((x + 6, y + th + 21), f"début {sh['debut']:.1f} s · {sh['duree']:.1f} s · note {sh['score']:.2f}", font=f2, fill=TEXT3)
+    tmp.unlink(missing_ok=True)
+    out = SRC / "showreel-candidats.jpg"
+    sheet.save(out, quality=85)
+    print(f"Planche des candidats : {rel(out)} (le montage scripts/showreel.json n'est pas modifié)")
+
+
 def cmd_analyse() -> None:
     sources = all_sources()
     if not sources:
@@ -917,6 +951,7 @@ def cmd_build(only: list[int], force: bool, hero: bool) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description="Analyse les vidéos et monte le showreel.")
     ap.add_argument("--analyse", action="store_true", help="analyse les plans et propose un montage (écrase showreel.json)")
+    ap.add_argument("--candidats", nargs="*", metavar="ID", help="analyse ces projets et fait la planche de leurs meilleurs plans, sans toucher au montage")
     ap.add_argument("--plans", default="", help="numéros de plans à refaire, ex. 3,7")
     ap.add_argument("--force", action="store_true", help="refait tous les plans")
     ap.add_argument("--no-hero", action="store_true", help="ne refait pas la boucle du hero")
@@ -924,6 +959,9 @@ def main() -> None:
     WORK.mkdir(parents=True, exist_ok=True)
     if a.analyse:
         cmd_analyse()
+        return
+    if a.candidats is not None:
+        cmd_candidats(a.candidats)
         return
     only = [int(x) for x in a.plans.split(",") if x.strip().isdigit()]
     if only:

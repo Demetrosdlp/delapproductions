@@ -37,6 +37,9 @@ RANGEMENT = [
     ("video/Zalando_Asics", "asics-zalando", True, "nom du fichier"),
     ("video/Inox_Wembanyama", "inoxtag-echecs-2", True, "nom du fichier (Inoxtag, Wembanyama, échecs)"),
     ("video/JOYCA_Trouvelecadavre", "joyca-trouve-le-cadavre-2", True, "nom du fichier"),
+    ("video/Adobe", "adobe-prompt-it", True, "nom du fichier"),
+    ("video/Celio", "celio-normal-hit", True, "nom du fichier"),
+    ("video/Louane Crocs", "crocs-louane", True, "nom du fichier (Louane, Crocs)"),
     ("photos/Asics_x_Zalando_UTMB", "asics-zalando", False, "dossier « Asics x Zalando UTMB » : même projet que le film, ou une autre opération ?"),
     # projets absents de projects.js
     ("video/Domingo_PopcornTeaser", "domingo-popcorn", None, "nouveau projet ?"),

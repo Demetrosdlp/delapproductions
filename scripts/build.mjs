@@ -44,8 +44,10 @@ const CONTACT = {
 // Ordre d'affichage du bandeau ; fichier attendu : /assets/img/logos/<slug>.svg
 // Pour réactiver un logo : déposer le SVG dans _sources/logos/, lancer normalize_logos.py, décommenter.
 const LOGOS = [
-  ["nike", "Nike"], ["nfl", "NFL"], ["psg", "Paris Saint-Germain"], ["mcdonalds", "McDonald's"], ["redbull", "Red Bull"], ["leboncoin", "Leboncoin"],
-  ["asics", "Asics"], ["zalando", "Zalando"], ["warner", "Warner"], ["kappa", "Kappa"]
+  ["nike", "Nike"], ["nfl", "NFL"], ["psg", "Paris Saint-Germain"], ["mcdonalds", "McDonald's"], ["redbull", "Red Bull"],
+  ["adobe", "Adobe"], ["crocs", "Crocs"], ["leboncoin", "Leboncoin"], ["asics", "Asics"], ["zalando", "Zalando"],
+  // ["highsnobiety", "Highsnobiety"],  // en attente d'un SVG (absent de Simple Icons et de Wikimedia Commons)
+  ["celio", "Celio"], ["warner", "Warner"], ["kappa", "Kappa"]
   // ["juliette-has-a-gun", "Juliette Has A Gun"],  // en attente d'un SVG
   // ["louboutin", "Louboutin"],                    // en attente d'un SVG
 ];
@@ -346,10 +348,14 @@ function releaseLabels(iso, lang) {
   return { badge: badge.toUpperCase(), long };
 }
 
+/* « Indépendant » n'est pas une boîte de production : formulé à part, jamais déclaré comme organisation */
+const isIndependent = (prod) => /^ind[ée]pendant/i.test(prod || "");
+const prodLabel = (p, lang) => (isIndependent(p.prod) ? (lang === "fr" ? "Indépendant" : "Independent") : p.prod);
+
 /* ---------- Composants ---------- */
 const metaLines = (p, lang) => {
   const c = T[lang].card;
-  const pro = [p.prod && `${c.prod} ${p.prod}`, p.agency && `${c.agency} ${p.agency}`].filter(Boolean).join(" · ");
+  const pro = [p.prod && `${c.prod} ${prodLabel(p, lang)}`, p.agency && `${c.agency} ${p.agency}`].filter(Boolean).join(" · ");
   return { main: [p.client, p.year].filter(Boolean).join(" · "), pro };
 };
 
@@ -410,7 +416,7 @@ function playerData(p, lang, m) {
     "data-title": p.title[lang] || p.title.fr,
     "data-client": p.client,
     "data-agency": p.agency,
-    "data-prod": p.prod,
+    "data-prod": prodLabel(p, lang),
     "data-director": p.director,
     "data-release": release ? release.long : "",
     "data-role": p.role[lang] || p.role.fr,
@@ -575,7 +581,7 @@ function projectLd(p, lang, m, desc, url, ogImage) {
     contributor: { "@type": "Role", roleName: role, contributor: { "@id": PERSON_ID, "@type": "Person", name: "Matteo Delaportas" } }
   };
   if (p.year) work.dateCreated = String(p.year);
-  if (p.prod) work.productionCompany = { "@type": "Organization", name: p.prod };
+  if (p.prod && !isIndependent(p.prod)) work.productionCompany = { "@type": "Organization", name: p.prod };
   if (p.client) work.sponsor = { "@type": "Organization", name: p.client };
   if (p.director) work.director = { "@type": "Person", name: p.director };
   const graph = [work];
@@ -837,7 +843,8 @@ function projectText(p, lang, m) {
   const parts = [];
   let s1 = `${kind[0]} ${fr ? "pour" : "for"} ${p.client}`;
   if (p.agency) s1 += fr ? `, avec l'agence ${p.agency}` : `, with the agency ${p.agency}`;
-  if (p.prod) s1 += fr ? `, produit${kind[1]} par ${p.prod}` : `, produced by ${p.prod}`;
+  if (isIndependent(p.prod)) s1 += fr ? ", en production indépendante" : ", independent production";
+  else if (p.prod) s1 += fr ? `, produit${kind[1]} par ${p.prod}` : `, produced by ${p.prod}`;
   if (p.year) s1 += ` (${p.year})`;
   parts.push(s1 + ".");
   if (p.director) parts.push(fr ? `Réalisation : ${p.director}.` : `Directed by ${p.director}.`);
@@ -857,7 +864,7 @@ function projectSeo(p, lang) {
   const cands = [`${title} · Matteo Delaportas`, `${title} · DLP`, title];
   const pageTitle = cands.find((c) => c.length <= 60) || clip(title, 60);
   const who = fr ? "Matteo Delaportas, production à Paris" : "Matteo Delaportas, line producer in Paris";
-  const facts = [p.client, p.prod && (fr ? `prod ${p.prod}` : `prod. ${p.prod}`), p.year].filter(Boolean).join(", ");
+  const facts = [p.client, p.prod && !isIndependent(p.prod) && (fr ? `prod ${p.prod}` : `prod. ${p.prod}`), p.year].filter(Boolean).join(", ");
   const d = [`${title} (${facts}) : ${role}. ${who}.`, `${title} (${facts}) : ${role}.`, `${title} : ${role}. ${who}.`];
   const desc = d.find((x) => x.length <= 155) || clip(d[1], 155);
   return { pageTitle, desc };
@@ -932,7 +939,7 @@ ${m.photos.map((ph, k) => `        <li><a${attrs({ href: ph.big, ...data, "data-
     ${mediaHtml}
   </div>
   <div class="container project__info">
-    <dl class="project__meta">${row("client", p.client)}${row("agency", p.agency)}${row("prod", p.prod)}${row("director", p.director)}${row("role", role, "is-role")}${row("year", p.year)}${release ? row("release", release.long) : ""}</dl>
+    <dl class="project__meta">${row("client", p.client)}${row("agency", p.agency)}${row("prod", prodLabel(p, lang))}${row("director", p.director)}${row("role", role, "is-role")}${row("year", p.year)}${release ? row("release", release.long) : ""}</dl>
     <div class="project__text">
 ${text.map((x) => `      <p>${esc(x)}</p>`).join("\n")}${p.insta ? `
       <p><a class="link-arrow" href="${esc(p.insta)}" target="_blank" rel="noopener">${esc(tp.insta)} <span aria-hidden="true">→</span><span class="visually-hidden"> ${esc(t.newTab)}</span></a></p>` : ""}

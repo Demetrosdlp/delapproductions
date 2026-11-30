@@ -106,9 +106,28 @@
       });
     }, { threshold: 0.2 });
 
+    // les aperçus démarrent une fois la page chargée (et le navigateur au repos) :
+    // ils ne concurrencent pas l'affichage des premières images ni la réactivité
+    var startObservers = function () {
+      cardVideos.forEach(function (v) { if (canIO) { nearIO.observe(v); visIO.observe(v); } });
+    };
+    // démarrage à la première interaction (défilement, toucher, souris, clavier) ou au bout de 6 s :
+    // la page est réactive avant que les vidéos ne commencent à se décoder
+    var started = false;
+    var evts = ["scroll", "pointermove", "pointerdown", "touchstart", "keydown", "wheel"];
+    var kick = function () {
+      if (started) return;
+      started = true;
+      evts.forEach(function (e) { window.removeEventListener(e, kick, { passive: true }); });
+      if ("requestIdleCallback" in window) window.requestIdleCallback(startObservers, { timeout: 800 });
+      else setTimeout(startObservers, 50);
+    };
+    evts.forEach(function (e) { window.addEventListener(e, kick, { passive: true }); });
+    setTimeout(kick, 6000);
+
     cardVideos.forEach(function (v) {
       v.muted = true;
-      if (canIO) { nearIO.observe(v); visIO.observe(v); }
+      v.addEventListener("playing", function () { v.classList.add("is-playing"); });
 
       // survol / focus : lecture si l'autoplay est désactivé (mouvement réduit, économie de données)
       var card = v.closest(".card");
@@ -168,7 +187,7 @@
   var mFilms = modal.querySelector(".modal__films");
   var mPhotos = modal.querySelector(".modal__photos");
   var L = modal.dataset;
-  var fields = ["client", "director", "prod", "role", "year", "release"];
+  var fields = ["client", "agency", "prod", "director", "role", "year", "release"];
   var opener = null;
   var state = null; // { videos, frames, photos, thumbs, poster, preview, vIndex, pIndex, mode }
 
@@ -307,7 +326,11 @@
       modal.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
     });
 
-    if (state.videos.length) {
+    var start = parseInt(data.start, 10);
+    if (state.photos.length && start >= 0) {
+      // ouverture depuis une photo précise (galerie de la page projet)
+      showPhoto(start, false);
+    } else if (state.videos.length) {
       showVideo(0, false);
     } else if (state.photos.length) {
       showPhoto(0, false);
@@ -332,7 +355,7 @@
       row.querySelector("dd").textContent = data[f] || "";
     });
     if (data.insta) { mInsta.hidden = false; mInsta.href = data.insta; }
-    else { mInsta.hidden = true; mInsta.removeAttribute("href"); }
+    else { mInsta.hidden = true; }
 
     // on coupe les aperçus de la page pendant la lecture
     cardVideos.forEach(function (cv) { cv.pause(); });
@@ -387,8 +410,8 @@
 
   function dataFrom(node) {
     var d = node.dataset;
-    return { title: d.title, client: d.client, director: d.director, prod: d.prod, role: d.role, year: d.year,
-             release: d.release, insta: d.insta,
+    return { title: d.title, client: d.client, agency: d.agency, director: d.director, prod: d.prod, role: d.role, year: d.year,
+             release: d.release, insta: d.insta, start: d.start,
              poster: d.poster, preview: d.preview, video: d.video,
              videos: d.videos, frames: d.frames, photos: d.photos, thumbs: d.thumbs };
   }

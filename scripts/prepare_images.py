@@ -14,6 +14,9 @@ Photos des projets (champ media.photos de assets/js/projects.js) :
           assets/img/projets/photos/<nom>-800.webp  grand côté 800 px (vignettes)
   Orientation EXIF appliquée, puis TOUTES les métadonnées supprimées (EXIF, GPS, XMP).
 
+Images de partage (Open Graph) : assets/img/og/<id>.jpg, 1200x630, recadrées depuis la
+miniature du projet (assets/img/projets/<id>.webp), sans métadonnées.
+
   py scripts/prepare_images.py            tout
   py scripts/prepare_images.py matteo     une seule image (ou un id de projet)
   py scripts/prepare_images.py --force    régénère même si c'est à jour
@@ -140,6 +143,29 @@ def project_photos(only: list[str], force: bool) -> bool:
     return done
 
 
+OG_OUT = ROOT / "assets" / "img" / "og"
+
+
+def og_images(only: list[str], force: bool) -> bool:
+    """Image de partage 1200x630 par projet, à partir de sa miniature 16/9."""
+    OG_OUT.mkdir(parents=True, exist_ok=True)
+    done = False
+    for src in sorted((ROOT / "assets" / "img" / "projets").glob("*.webp")):
+        pid = src.stem
+        if pid.endswith("-frame") or (only and pid not in only):
+            continue
+        out = OG_OUT / f"{pid}.jpg"
+        if not force and out.exists() and out.stat().st_mtime >= src.stat().st_mtime:
+            continue
+        with Image.open(src) as im:
+            im = clean(im.convert("RGB"))
+        c = crop(im, 1200, 630, 0.5, 0.5).resize((1200, 630), Image.LANCZOS)
+        c.save(out, "JPEG", quality=84, optimize=True, progressive=True)
+        print(f"    og/{out.name:<36} {out.stat().st_size // 1024} Ko")
+        done = True
+    return done
+
+
 def main() -> None:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
@@ -149,6 +175,7 @@ def main() -> None:
             continue
         done = process(name, c) or done
     done = project_photos(args, "--force" in sys.argv) or done
+    done = og_images(args, "--force" in sys.argv) or done
     if done and "--no-build" not in sys.argv:
         node = shutil.which("node") or r"C:\Program Files\nodejs\node.exe"
         if Path(node).exists() or shutil.which(node):

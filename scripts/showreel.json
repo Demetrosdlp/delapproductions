@@ -8,10 +8,11 @@
     "hero : plans de la boucle du hero (numéros n), durée de chaque plan."
   ],
   "audio": {
-    "mode": "musique",
-    "musique": "",
+    "mode": "silence",
+    "musique": "_sources/music/blesksound-stylish-hip-hop-612659.mp3",
     "fondu_fin": 1.5,
-    "caler_sur_temps": true
+    "caler_sur_temps": true,
+    "_note": "Provisoire : showreel muet. Pour remettre la musique : mode « musique » (piste ci-dessus, déjà calée sur les temps)."
   },
   "fondu_debut": 0.4,
   "fondu_fin": 0.8,

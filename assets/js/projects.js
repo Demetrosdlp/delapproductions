@@ -3,6 +3,8 @@
  * Après modification, relancer le build :  node scripts/build.mjs
  *
  * cat : "PUB" (publicité), "WEB" (créateurs de contenu), "CLIP" (clips musicaux)
+ * client / agency (agence) / prod (boîte de production) / insta (post Instagram) :
+ *   champ vide = ligne non affichée (carte, fenêtre, page projet).
  *
  * media : { videos: [...], photos: [...] } : noms des fichiers préparés (sans extension).
  *   videos : sources  _sources/projets/<id>/videos/<nom>.mp4|.mov   (la 1re = vidéo principale)
@@ -31,6 +33,7 @@
       cat: "PUB",
       title: { fr: "Kurzawa — Phoenix", en: "Kurzawa — Phoenix" },
       client: "Layvin Kurzawa",
+      agency: "",
       prod: "Pavlov Global",
       role: { fr: "Coordinateur de production", en: "Production Coordinator" },
       year: 2026,
@@ -42,7 +45,8 @@
       id: "nike-nfl",
       cat: "PUB",
       title: { fr: "Nike x NFL — Paris, attrape ça !", en: "Nike x NFL — Paris Exhibition Match teaser" },
-      client: "Nike",
+      client: "Nike x NFL",
+      agency: "",
       prod: "Pavlov Global",
       role: { fr: "Coordinateur de production", en: "Production Coordinator" },
       year: 2026,
@@ -55,11 +59,12 @@
       cat: "PUB",
       title: { fr: "Le retour de Grimace", en: "The Return of Grimace" },
       client: "McDonald's",
-      prod: "",
+      agency: "",
+      prod: "Cream Paris",
       role: { fr: "Assistant de production", en: "Production Assistant" },
       year: 2025,
       featured: true,
-      insta: "",
+      insta: "https://www.instagram.com/p/DceAZshjXy4/",
       media: { videos: ["mcdonalds-grimace"], photos: [] }
     },
     {
@@ -70,23 +75,25 @@
         en: "Flamby x Elian — We sold cakes on Leboncoin"
       },
       client: "Leboncoin",
+      agency: "",
       prod: "",
       role: { fr: "Directeur de production", en: "Line Producer" },
       year: 2026,
       featured: true,
-      insta: "https://www.instagram.com/p/DfW7-o9Dilc/",
+      insta: "https://www.instagram.com/p/DfW7YGNDgEb/",
       media: { videos: ["flamby-elian-leboncoin"], photos: [] }
     },
     {
       id: "sleeq-jhag",
       cat: "PUB",
-      title: { fr: "Sleeq x Juliette Has A Gun", en: "Sleeq x Juliette Has A Gun" },
-      client: "Sleeq",
+      title: { fr: "Juliette Has A Gun — 20 ans", en: "Juliette Has A Gun — 20 Years" },
+      client: "Juliette Has A Gun",
+      agency: "Sleeq",
       prod: "Pavlov Global",
       role: { fr: "Coordinateur de production", en: "Production Coordinator" },
       year: 2026,
       featured: false,
-      insta: "https://www.instagram.com/p/DfAlmPGDhi9/",
+      insta: "https://www.instagram.com/p/DfAlaN3jhBe/",
       media: { videos: ["sleeq-jhag", "sleeq-jhag-2", "sleeq-jhag-3", "sleeq-jhag-4"], photos: [] }
     },
     {
@@ -94,11 +101,12 @@
       cat: "PUB",
       title: { fr: "Asics x Zalando", en: "Asics x Zalando" },
       client: "Asics · Zalando",
-      prod: "Highsnobiety",
+      agency: "Highsnobiety",
+      prod: "",
       role: { fr: "Directeur de production", en: "Line Producer" },
       year: 2026,
       featured: false,
-      insta: "",
+      insta: "https://www.instagram.com/p/Dd_RhZMjk4M/",
       media: {
         videos: ["asics-zalando"],
         // photos « UTMB » : rattachement à confirmer
@@ -110,11 +118,12 @@
       cat: "WEB",
       title: { fr: "Échecs 2 · Inoxtag x Wembanyama", en: "Chess 2 · Inoxtag x Wembanyama" },
       client: "Inoxtag",
-      prod: "",
+      agency: "",
+      prod: "IDZ",
       role: { fr: "Assistant de production", en: "Production Assistant" },
       year: 2025,
       featured: false,
-      insta: "",
+      insta: "https://www.instagram.com/p/DcjbJOGjtsR/",
       media: { videos: ["inoxtag-echecs-2"], photos: [] }
     },
     {
@@ -122,11 +131,12 @@
       cat: "WEB",
       title: { fr: "Trouve le cadavre 2", en: "Find the Body 2" },
       client: "Joyca",
-      prod: "",
+      agency: "",
+      prod: "IDZ",
       role: { fr: "Assistant de production", en: "Production Assistant" },
       year: 2025,
       featured: false,
-      insta: "",
+      insta: "https://www.instagram.com/p/DcgMpF9DglI/",
       media: { videos: ["joyca-trouve-le-cadavre-2"], photos: [] }
     },
     {
@@ -134,6 +144,7 @@
       cat: "PUB",
       title: { fr: "Paris Saint-Germain", en: "Paris Saint-Germain" },
       client: "PSG",
+      agency: "",
       prod: "",
       role: { fr: "Coordinateur de production", en: "Production Coordinator" },
       year: 2026,
@@ -145,12 +156,13 @@
       id: "redbull-tour-de-rance",
       cat: "PUB",
       title: { fr: "Red Bull — Tour de Rance", en: "Red Bull — Tour de Rance" },
-      client: "Red Bull",
-      prod: "",
+      client: "Red Bull x Le Vrai Bouseuh",
+      agency: "",
+      prod: "IDZ",
       role: { fr: "Assistant de production", en: "Production Assistant" },
       year: 2025,
       featured: false,
-      insta: "",
+      insta: "https://www.instagram.com/p/DcgLNGcDvLg/",
       media: { videos: ["redbull-tour-de-rance"], photos: [] }
     },
     {
@@ -158,6 +170,7 @@
       cat: "PUB",
       title: { fr: "Superman — Warner Bros", en: "Superman — Warner Bros" },
       client: "Warner Bros",
+      agency: "",
       prod: "",
       role: { fr: "Assistant de production", en: "Production Assistant" },
       year: 2025,
@@ -170,11 +183,12 @@
       cat: "PUB",
       title: { fr: "FC Versailles x Kappa", en: "FC Versailles x Kappa" },
       client: "FC Versailles x Kappa",
-      prod: "",
+      agency: "",
+      prod: "Pavlov Global",
       role: { fr: "Directeur de production", en: "Line Producer" },
       year: 2026,
       featured: false,
-      insta: "",
+      insta: "https://www.instagram.com/p/DeCefwEjltv/",
       media: { videos: [], photos: ["fc-versailles-kappa-01", "fc-versailles-kappa-02", "fc-versailles-kappa-03", "fc-versailles-kappa-04", "fc-versailles-kappa-05", "fc-versailles-kappa-06", "fc-versailles-kappa-07", "fc-versailles-kappa-08", "fc-versailles-kappa-09", "fc-versailles-kappa-10", "fc-versailles-kappa-11"] }
     },
     {
@@ -182,6 +196,7 @@
       cat: "PUB",
       title: { fr: "David Lafarge, 30 ans — L'Immortel", en: "David Lafarge, 30 — L'Immortel" },
       client: "David Lafarge",
+      agency: "",
       director: "@la_.debrouille",
       prod: "",
       role: { fr: "Directeur de production", en: "Line Producer" },
@@ -195,11 +210,12 @@
       cat: "WEB",
       title: { fr: "Domingo — Popcorn", en: "Domingo — Popcorn" },
       client: "Domingo",
-      prod: "",
+      agency: "",
+      prod: "IDZ",
       role: { fr: "Assistant de production", en: "Production Assistant" },
       year: 2025,
       featured: false,
-      insta: "",
+      insta: "https://www.instagram.com/p/DcwAq1ZDjBM/",
       media: { videos: ["domingo-popcorn"], photos: [] }
     },
     {
@@ -207,6 +223,7 @@
       cat: "WEB",
       title: { fr: "Vico x Batzhair — La Battle des saveurs", en: "Vico x Batzhair — The Flavour Battle" },
       client: "Vico x Batzhair",
+      agency: "",
       prod: "",
       role: { fr: "Assistant de production", en: "Production Assistant" },
       year: 2025,
@@ -219,11 +236,12 @@
       cat: "WEB",
       title: { fr: "Qui est avec qui", en: "Qui est avec qui (Who's With Who)" },
       client: "Charlie Haid",
-      prod: "",
+      agency: "",
+      prod: "Mothaiba",
       role: { fr: "Régisseur", en: "Location Manager" },
       year: 2025,
       featured: false,
-      insta: "",
+      insta: "https://www.instagram.com/p/Dcd-KNIja1M/",
       media: { videos: ["qui-est-avec-qui-charlie-haid-extrait"], photos: [] }  // extrait de 45-60 s (scripts/videos.json), jamais l'épisode
     },
     {
@@ -231,6 +249,7 @@
       cat: "CLIP",
       title: { fr: "Kronomuzik", en: "Kronomuzik" },
       client: "Kronomuzik",
+      agency: "",
       prod: "",
       role: { fr: "Régisseur général", en: "Unit Manager" },
       year: 2026,

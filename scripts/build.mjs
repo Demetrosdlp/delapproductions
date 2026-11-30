@@ -62,9 +62,13 @@ const projectUrls = (p) => ({ fr: `/projets/${p.id}/`, en: `/en/projects/${p.id}
 
 // Ordre des réalisations (page Projets, précédent / suivant) :
 // « à venir » d'abord, puis du plus récent au plus ancien (l'ordre de projects.js départage)
-const ORDERED = PROJECTS.map((p, i) => [p, i])
-  .sort((a, b) => (b[0].upcoming ? 1 : 0) - (a[0].upcoming ? 1 : 0) || (b[0].year || 0) - (a[0].year || 0) || a[1] - b[1])
-  .map(([p]) => p);
+// Tri « Par poste » (ordre par défaut de la page Réalisations, et de précédent / suivant) :
+// « à venir » en tête, puis rang du poste, puis du plus récent au plus ancien, puis titre A → Z
+const collator = (lang) => new Intl.Collator(lang === "en" ? "en" : "fr", { sensitivity: "base", numeric: true });
+const byRole = (lang) => (a, b) =>
+  (b.upcoming ? 1 : 0) - (a.upcoming ? 1 : 0) || a.roleRank - b.roleRank ||
+  (b.year || 0) - (a.year || 0) || collator(lang).compare(a.title[lang] || a.title.fr, b.title[lang] || b.title.fr);
+const ORDERED = [...PROJECTS].sort(byRole("fr"));
 
 const PERSON_ID = SITE + "/#matteo";
 
@@ -81,6 +85,12 @@ const T = {
     nav: { projects: "Projets", about: "À propos", contact: "Contact" },
     cats: { PUB: "Pub", WEB: "Créateurs", CLIP: "Clip", ALL: "Tous" },
     filterLabels: { CLIP: "Clips" },
+    sort: {
+      label: "Trier par",
+      options: { poste: "Par poste", recent: "Plus récents", ancien: "Plus anciens", az: "A → Z", client: "Par client" },
+      announce: { poste: "triés par poste", recent: "triés du plus récent au plus ancien", ancien: "triés du plus ancien au plus récent", az: "triés par titre, de A à Z", client: "triés par client" },
+      upcoming: "À venir"
+    },
     home: {
       title: "Matteo Delaportas, directeur de production freelance Paris",
       desc: "Matteo Delaportas, directeur de production freelance à Paris (line producer) : publicité, clips, contenus de marque et créateurs. Coordination et régie.",
@@ -174,6 +184,12 @@ const T = {
     nav: { projects: "Projects", about: "About", contact: "Contact" },
     cats: { PUB: "Ad", WEB: "Creators", CLIP: "Music video", ALL: "All" },
     filterLabels: { CLIP: "Music videos" },
+    sort: {
+      label: "Sort by",
+      options: { poste: "By role", recent: "Newest", ancien: "Oldest", az: "A → Z", client: "By client" },
+      announce: { poste: "sorted by role", recent: "sorted newest first", ancien: "sorted oldest first", az: "sorted by title, A to Z", client: "sorted by client" },
+      upcoming: "Coming soon"
+    },
     home: {
       title: "Matteo Delaportas, freelance line producer in Paris",
       desc: "Matteo Delaportas, freelance line producer in Paris: commercials, music videos, branded and creator content. Production coordinator, location manager.",
@@ -396,7 +412,8 @@ function card(p, lang, H = "h3", eager = false) {
       <a class="card__insta" href="${esc(p.insta)}" target="_blank" rel="noopener" aria-label="${esc(t.card.insta)} : ${esc(title)} ${esc(t.newTab)}" title="${esc(t.card.insta)}">${ICON_INSTA}</a>`
     : "";
 
-  return `    <article class="card${inner ? "" : " card--empty"}" data-cat="${esc(p.cat)}">
+  const sortData = attrs({ "data-rank": p.roleRank, "data-year": p.year || "", "data-title": title, "data-client": p.client, "data-upcoming": p.upcoming ? "1" : "" });
+  return `    <article class="card${inner ? "" : " card--empty"}" data-cat="${esc(p.cat)}"${sortData}>
       ${hit}
       <div class="card__body">
         <${H} class="card__title"><a href="${page}">${esc(title)}</a>${recDot}</${H}>
@@ -822,20 +839,38 @@ ${t.about.p.map((x) => `      <p>${esc(x)}</p>`).join("\n")}
 function projectsPage(lang) {
   const t = T[lang].projects;
   const cats = T[lang].cats;
-  const all = ORDERED;
+  const all = [...PROJECTS].sort(byRole(lang));
   const n = all.length;
+  const s = T[lang].sort;
+  // groupes du tri par poste (« à venir » à part, en tête)
+  const groups = [];
+  for (const p of all) {
+    const key = p.upcoming ? "upcoming" : String(p.roleRank);
+    let g = groups.find((x) => x.key === key);
+    if (!g) groups.push((g = { key, label: p.upcoming ? s.upcoming : p.role[lang] || p.role.fr, items: [] }));
+    g.items.push(p);
+  }
+  let k = 0;
+  const gridHtml = groups.map((g) => `  <h2 class="grid__group" data-group="${g.key}"><span>${esc(g.label)}</span> · <span class="grid__group-count">${g.items.length} ${esc(g.items.length > 1 ? t.many : t.one)}</span></h2>
+${g.items.map((p) => card(p, lang, "h3", k++ < 2)).join("\n")}`).join("\n");
   const body = `<div class="page-head">
   <div class="container">
     <p class="eyebrow">${esc(t.eyebrow)}</p>
     <h1>${esc(t.h1)}</h1>
     <div class="filters" role="group" aria-label="${esc(t.filtersLabel)}">
       ${FILTERS.map((f) => `<button type="button" class="filter" data-filter="${f}" aria-pressed="${f === "ALL"}">${esc(T[lang].filterLabels[f] || cats[f])}</button>`).join("\n      ")}
-      <span class="filters__count" aria-live="polite" data-singular="${esc(t.one)}" data-plural="${esc(t.many)}">${n} ${esc(n > 1 ? t.many : t.one)}</span>
+      <div class="sort">
+        <label for="sort-select">${esc(s.label)}</label>
+        <select id="sort-select" class="sort__select">
+          ${Object.entries(s.options).map(([v, l]) => `<option value="${v}"${v === "poste" ? " selected" : ""}>${esc(l)}</option>`).join("\n          ")}
+        </select>
+      </div>
+      <span class="filters__count" aria-live="polite" data-singular="${esc(t.one)}" data-plural="${esc(t.many)}"${attrs(Object.fromEntries(Object.entries(s.announce).map(([v, l]) => ["data-sorted-" + v, l])))}>${n} ${esc(n > 1 ? t.many : t.one)}</span>
     </div>
   </div>
 </div>
-<div class="grid grid--all">
-${all.map((p, k) => card(p, lang, "h2", k < 2)).join("\n")}
+<div class="grid grid--all" data-sort="poste">
+${gridHtml}
 </div>`;
   // images des deux premières vignettes (au-dessus de la ligne de flottaison) préchargées
   const firstPosters = all.slice(0, 2).map((p) => ifExists(p.poster));

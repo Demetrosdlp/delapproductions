@@ -304,8 +304,17 @@
     }
   ];
 
+  // Rang du poste (tri « Par poste » de la page Réalisations), calculé depuis le rôle :
+  // 1 directeur de production, 2 régisseur général, 3 coordinateur de production,
+  // 4 régisseur, 5 assistant de production, 6 cadreur backstage (rôle inconnu : 9).
+  var ROLE_RANK = {
+    "directeur de production": 1, "régisseur général": 2, "coordinateur de production": 3,
+    "régisseur": 4, "assistant de production": 5, "cadreur backstage": 6
+  };
+
   projects.forEach(function (p) {
     var f = P(p.id);
+    p.roleRank = p.roleRank || ROLE_RANK[String(p.role.fr).toLowerCase()] || 9;
     p.media = p.media || {};
     p.media.videos = p.media.videos || [];
     p.media.photos = p.media.photos || [];

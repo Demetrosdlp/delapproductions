@@ -75,6 +75,7 @@
   if (y) y.textContent = new Date().getFullYear();
 
   /* ---------- Vignettes : aperçus qui s'animent ---------- */
+  var refreshPreviews = function () {};
   var cardVideos = Array.prototype.slice.call(doc.querySelectorAll(".card video"));
 
   function safePlay(v) {
@@ -110,6 +111,10 @@
     // ils ne concurrencent pas l'affichage des premières images ni la réactivité
     var startObservers = function () {
       cardVideos.forEach(function (v) { if (canIO) { nearIO.observe(v); visIO.observe(v); } });
+    };
+    refreshPreviews = function () {
+      if (!started || !canIO) return;
+      cardVideos.forEach(function (v) { visIO.unobserve(v); visIO.observe(v); });
     };
     // démarrage à la première interaction (défilement, toucher, souris, clavier) ou au bout de 6 s :
     // la page est réactive avant que les vidéos ne commencent à se décoder
@@ -373,24 +378,98 @@
     }
   });
 
-  /* ---------- Filtres (page Projets) ---------- */
+  /* ---------- Page Réalisations : filtres + tri (combinés, reflétés dans l'URL) ----------
+     Le HTML statique est trié « Par poste » ; le JS ne fait que réordonner les cartes existantes. */
   var filterBar = doc.querySelector(".filters");
-  if (filterBar) {
+  var grid = doc.querySelector(".grid--all");
+  if (filterBar && grid) {
     var buttons = filterBar.querySelectorAll(".filter");
-    var cards = doc.querySelectorAll(".grid--all .card");
+    var select = doc.getElementById("sort-select");
     var count = filterBar.querySelector(".filters__count");
-    var applyFilter = function (cat) {
-      var n = 0;
-      buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.filter === cat)); });
-      cards.forEach(function (c) {
-        var show = cat === "ALL" || c.dataset.cat === cat;
-        c.hidden = !show;
-        if (show) n++;
-      });
-      if (count) count.textContent = n + " " + (n > 1 ? count.dataset.plural : count.dataset.singular);
+    var cards = Array.prototype.slice.call(grid.querySelectorAll(".card"));
+    var heads = Array.prototype.slice.call(grid.querySelectorAll(".grid__group"));
+    var lang = html.lang === "en" ? "en" : "fr";
+    var coll = new Intl.Collator(lang, { sensitivity: "base", numeric: true });
+    var SORTS = ["poste", "recent", "ancien", "az", "client"];
+    var CATS = { ALL: "", PUB: "pub", WEB: "web", CLIP: "clip" };
+    var cur = { sort: "poste", cat: "ALL" };
+    var d = function (c, k) { return c.dataset[k] || ""; };
+    var yr = function (c) { return parseInt(d(c, "year"), 10) || 0; };
+    var byTitle = function (a, b) { return coll.compare(d(a, "title"), d(b, "title")); };
+    var CMP = {
+      poste: function (a, b) { return d(a, "rank") - d(b, "rank") || yr(b) - yr(a) || byTitle(a, b); },
+      recent: function (a, b) { return yr(b) - yr(a) || byTitle(a, b); },
+      // année inconnue : en fin de liste
+      ancien: function (a, b) { return (yr(a) || 9999) - (yr(b) || 9999) || byTitle(a, b); },
+      az: byTitle,
+      client: function (a, b) { return coll.compare(d(a, "client"), d(b, "client")) || yr(b) - yr(a) || byTitle(a, b); }
     };
+    var upFirst = function (cmp) { return function (a, b) { return (d(b, "upcoming") ? 1 : 0) - (d(a, "upcoming") ? 1 : 0) || cmp(a, b); }; };
+
+    var apply = function (announce) {
+      var sorted = cards.slice().sort(upFirst(CMP[cur.sort]));
+      var frag = doc.createDocumentFragment();
+      var shown = 0;
+      grid.setAttribute("data-sort", cur.sort);
+      if (cur.sort === "poste") {
+        // intertitres de groupe : « à venir » puis un groupe par rang de poste
+        sorted.forEach(function (c) {
+          var key = d(c, "upcoming") ? "upcoming" : d(c, "rank");
+          var h = heads.filter(function (x) { return x.dataset.group === key; })[0];
+          if (h && h.parentNode !== frag) frag.appendChild(h);
+          frag.appendChild(c);
+        });
+      } else {
+        heads.forEach(function (h) { frag.appendChild(h); });
+        sorted.forEach(function (c) { frag.appendChild(c); });
+      }
+      grid.appendChild(frag);
+      // filtre par catégorie + compteurs des groupes
+      cards.forEach(function (c) {
+        var show = cur.cat === "ALL" || c.dataset.cat === cur.cat;
+        c.hidden = !show;
+        if (show) shown++;
+      });
+      heads.forEach(function (h) {
+        var key = h.dataset.group;
+        var n = cards.filter(function (c) { return !c.hidden && (key === "upcoming" ? d(c, "upcoming") : !d(c, "upcoming") && d(c, "rank") === key); }).length;
+        h.hidden = cur.sort !== "poste" || n === 0;
+        h.querySelector(".grid__group-count").textContent = n + " " + (n > 1 ? count.dataset.plural : count.dataset.singular);
+      });
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.filter === cur.cat)); });
+      if (select) select.value = cur.sort;
+      var label = shown + " " + (shown > 1 ? count.dataset.plural : count.dataset.singular);
+      // annonce aux lecteurs d'écran : « 20 projets, triés par poste » (seulement après une action)
+      count.textContent = announce ? label + ", " + count.getAttribute("data-sorted-" + cur.sort) : label;
+      refreshPreviews();
+    };
+
+    var writeUrl = function () {
+      var q = new URLSearchParams(location.search);
+      if (cur.sort === "poste") q.delete("tri"); else q.set("tri", cur.sort);
+      if (cur.cat === "ALL") q.delete("cat"); else q.set("cat", CATS[cur.cat]);
+      var s = q.toString();
+      history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash);
+    };
+
+    // restauration depuis l'URL (?tri=poste&cat=pub)
+    var q0 = new URLSearchParams(location.search);
+    if (SORTS.indexOf(q0.get("tri")) >= 0) cur.sort = q0.get("tri");
+    var c0 = (q0.get("cat") || "").toLowerCase();
+    Object.keys(CATS).forEach(function (k) { if (CATS[k] && CATS[k] === c0) cur.cat = k; });
+    if (cur.sort !== "poste" || cur.cat !== "ALL") apply(false);
+
     buttons.forEach(function (b) {
-      b.addEventListener("click", function () { applyFilter(b.dataset.filter); });
+      b.addEventListener("click", function () { cur.cat = b.dataset.filter; apply(true); writeUrl(); });
+    });
+    if (select) select.addEventListener("change", function () {
+      if (SORTS.indexOf(select.value) < 0) return;
+      // la position de la page ne bouge pas : on garde le haut de la grille au même endroit
+      var top = grid.getBoundingClientRect().top;
+      cur.sort = select.value;
+      apply(true);
+      writeUrl();
+      window.scrollBy(0, grid.getBoundingClientRect().top - top);
     });
   }
 

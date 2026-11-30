@@ -652,3 +652,31 @@ html.is-locked { overflow: hidden; }
   0% { box-shadow: 0 0 0 0 rgba(242, 169, 59, .55); }
   100% { box-shadow: 0 0 0 14px rgba(242, 169, 59, 0); }
 }
+
+
+/* ==========================================================================
+   Page Réalisations : tri + intertitres de groupe
+   ========================================================================== */
+.sort { display: inline-flex; align-items: center; gap: 10px; margin-left: 8px; }
+.sort label { color: var(--text-3); font-size: .875rem; white-space: nowrap; }
+.sort__select {
+  height: 44px; padding: 0 40px 0 14px; cursor: pointer;
+  background-color: #111214; color: #f5f3ee; border: 1px solid #34363b; border-radius: 0;
+  font-family: var(--font); font-size: .9375rem; font-weight: 500;
+  -webkit-appearance: none; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23F2A93B' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; background-size: 12px 8px;
+  transition: border-color .2s var(--ease);
+}
+.sort__select:hover { border-color: var(--accent); }
+.sort__select option { background: #111214; color: #f5f3ee; }
+.grid__group {
+  grid-column: 1 / -1; margin: 0; padding: 28px var(--pad) 10px;
+  color: var(--accent); font-size: .8125rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+}
+.grid__group:first-child { padding-top: 0; }
+.grid__group-count { color: var(--text-3); }
+@media (max-width: 767px) {
+  .sort { width: 100%; margin: 8px 0 0; }
+  .sort__select { flex: 1; }
+}

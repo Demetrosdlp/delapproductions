@@ -15,7 +15,7 @@
   <script>document.documentElement.className=document.documentElement.className.replace("no-js","js")</script>
   <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/img/projets/kronomuzik.webp" as="image" fetchpriority="high">
-  <link rel="preload" href="../assets/img/projets/kurzawa-phoenix.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="../assets/img/projets/asics-zalando.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="../assets/css/style.css">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Delap Productions — Matteo Delaportas">
@@ -60,12 +60,23 @@
       <button type="button" class="filter" data-filter="PUB" aria-pressed="false">Pub</button>
       <button type="button" class="filter" data-filter="WEB" aria-pressed="false">Créateurs</button>
       <button type="button" class="filter" data-filter="CLIP" aria-pressed="false">Clips</button>
-      <span class="filters__count" aria-live="polite" data-singular="projet" data-plural="projets">20 projets</span>
+      <div class="sort">
+        <label for="sort-select">Trier par</label>
+        <select id="sort-select" class="sort__select">
+          <option value="poste" selected>Par poste</option>
+          <option value="recent">Plus récents</option>
+          <option value="ancien">Plus anciens</option>
+          <option value="az">A → Z</option>
+          <option value="client">Par client</option>
+        </select>
+      </div>
+      <span class="filters__count" aria-live="polite" data-singular="projet" data-plural="projets" data-sorted-poste="triés par poste" data-sorted-recent="triés du plus récent au plus ancien" data-sorted-ancien="triés du plus ancien au plus récent" data-sorted-az="triés par titre, de A à Z" data-sorted-client="triés par client">20 projets</span>
     </div>
   </div>
 </div>
-<div class="grid grid--all">
-    <article class="card" data-cat="CLIP">
+<div class="grid grid--all" data-sort="poste">
+  <h2 class="grid__group" data-group="upcoming"><span>À venir</span> · <span class="grid__group-count">1 projet</span></h2>
+    <article class="card" data-cat="CLIP" data-rank="2" data-year="2026" data-title="Kronomuzik" data-client="Kronomuzik" data-upcoming="1">
       <a class="card__hit" href="../projets/kronomuzik/">
         <span class="card__media"><img class="card__poster" src="../assets/img/projets/kronomuzik.webp" alt="" width="720" height="405" loading="eager" fetchpriority="high" decoding="async"></span>
         <span class="card__veil"></span>
@@ -74,117 +85,29 @@
         <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Kronomuzik, à venir</span>
       </a>
       <div class="card__body">
-        <h2 class="card__title"><a href="../projets/kronomuzik/">Kronomuzik</a><span class="rec-dot" aria-hidden="true"></span></h2>
+        <h3 class="card__title"><a href="../projets/kronomuzik/">Kronomuzik</a><span class="rec-dot" aria-hidden="true"></span></h3>
         <p class="card__meta">Kronomuzik · 2026</p>
         <p class="card__meta card__meta--pro">Prod : Orsoie</p>
         <p class="card__role">Régisseur général</p>
       </div>
     </article>
-    <article class="card" data-cat="PUB">
-      <a class="card__hit" href="../assets/video/kurzawa-phoenix.mp4" data-player data-title="Kurzawa — Phoenix" data-client="Layvin Kurzawa" data-prod="Pavlov Global" data-role="Coordinateur de production" data-year="2026" data-insta="https://www.instagram.com/p/Df4-Kdjjge0/" data-poster="../assets/img/projets/kurzawa-phoenix.webp" data-preview="../assets/video/kurzawa-phoenix-preview.mp4" data-video="../assets/video/kurzawa-phoenix.mp4" data-videos="../assets/video/kurzawa-phoenix.mp4" data-frames="../assets/img/projets/kurzawa-phoenix-frame.webp" data-audios="1">
-        <span class="card__media"><img class="card__poster" src="../assets/img/projets/kurzawa-phoenix.webp" alt="" width="1280" height="720" loading="eager" fetchpriority="high" decoding="async"><video src="../assets/video/kurzawa-phoenix-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
-        <span class="card__veil"></span>
-        <span class="card__cat">Pub</span>
-        <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Kurzawa — Phoenix, lire la vidéo</span>
-      </a>
-      <div class="card__body">
-        <h2 class="card__title"><a href="../projets/kurzawa-phoenix/">Kurzawa — Phoenix</a><span class="rec-dot" aria-hidden="true"></span></h2>
-        <p class="card__meta">Layvin Kurzawa · 2026</p>
-        <p class="card__meta card__meta--pro">Prod : Pavlov Global</p>
-        <p class="card__role">Coordinateur de production</p>
-      </div>
-      <a class="card__insta" href="https://www.instagram.com/p/Df4-Kdjjge0/" target="_blank" rel="noopener" aria-label="Voir sur Instagram : Kurzawa — Phoenix (nouvel onglet)" title="Voir sur Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></a>
-    </article>
-    <article class="card" data-cat="PUB">
-      <a class="card__hit" href="../assets/video/nike-nfl.mp4" data-player data-title="Nike x NFL — Paris, attrape ça !" data-client="Nike x NFL" data-prod="Pavlov Global" data-role="Coordinateur de production" data-year="2026" data-insta="https://www.instagram.com/p/DfDC0U3DkQv/" data-poster="../assets/img/projets/nike-nfl.webp" data-preview="../assets/video/nike-nfl-preview.mp4" data-video="../assets/video/nike-nfl.mp4" data-videos="../assets/video/nike-nfl.mp4" data-frames="../assets/img/projets/nike-nfl-frame.webp" data-audios="1">
-        <span class="card__media"><img class="card__poster" src="../assets/img/projets/nike-nfl.webp" alt="" width="720" height="404" loading="lazy" decoding="async"><video src="../assets/video/nike-nfl-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
-        <span class="card__veil"></span>
-        <span class="card__cat">Pub</span>
-        <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Nike x NFL — Paris, attrape ça !, lire la vidéo</span>
-      </a>
-      <div class="card__body">
-        <h2 class="card__title"><a href="../projets/nike-nfl/">Nike x NFL — Paris, attrape ça !</a><span class="rec-dot" aria-hidden="true"></span></h2>
-        <p class="card__meta">Nike x NFL · 2026</p>
-        <p class="card__meta card__meta--pro">Prod : Pavlov Global</p>
-        <p class="card__role">Coordinateur de production</p>
-      </div>
-      <a class="card__insta" href="https://www.instagram.com/p/DfDC0U3DkQv/" target="_blank" rel="noopener" aria-label="Voir sur Instagram : Nike x NFL — Paris, attrape ça ! (nouvel onglet)" title="Voir sur Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></a>
-    </article>
-    <article class="card" data-cat="WEB">
-      <a class="card__hit" href="../assets/video/flamby-elian-leboncoin.mp4" data-player data-title="Flamby x Elian — On a vendu des gâteaux sur Leboncoin" data-client="Leboncoin" data-prod="Wake Up Production" data-role="Directeur de production" data-year="2026" data-insta="https://www.instagram.com/p/DfW7YGNDgEb/" data-poster="../assets/img/projets/flamby-elian-leboncoin.webp" data-preview="../assets/video/flamby-elian-leboncoin-preview.mp4" data-video="../assets/video/flamby-elian-leboncoin.mp4" data-videos="../assets/video/flamby-elian-leboncoin.mp4" data-frames="../assets/img/projets/flamby-elian-leboncoin-frame.webp" data-audios="1">
-        <span class="card__media"><img class="card__poster" src="../assets/img/projets/flamby-elian-leboncoin.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><video src="../assets/video/flamby-elian-leboncoin-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
-        <span class="card__veil"></span>
-        <span class="card__cat">Créateurs</span>
-        <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Flamby x Elian — On a vendu des gâteaux sur Leboncoin, lire la vidéo</span>
-      </a>
-      <div class="card__body">
-        <h2 class="card__title"><a href="../projets/flamby-elian-leboncoin/">Flamby x Elian — On a vendu des gâteaux sur Leboncoin</a><span class="rec-dot" aria-hidden="true"></span></h2>
-        <p class="card__meta">Leboncoin · 2026</p>
-        <p class="card__meta card__meta--pro">Prod : Wake Up Production</p>
-        <p class="card__role">Directeur de production</p>
-      </div>
-      <a class="card__insta" href="https://www.instagram.com/p/DfW7YGNDgEb/" target="_blank" rel="noopener" aria-label="Voir sur Instagram : Flamby x Elian — On a vendu des gâteaux sur Leboncoin (nouvel onglet)" title="Voir sur Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></a>
-    </article>
-    <article class="card" data-cat="PUB">
-      <a class="card__hit" href="../assets/video/sleeq-jhag.mp4" data-player data-title="Juliette Has A Gun — 20 ans" data-client="Juliette Has A Gun" data-agency="Sleeq" data-prod="Pavlov Global" data-role="Coordinateur de production" data-year="2026" data-insta="https://www.instagram.com/p/DfAlaN3jhBe/" data-poster="../assets/img/projets/sleeq-jhag.webp" data-preview="../assets/video/sleeq-jhag-preview.mp4" data-video="../assets/video/sleeq-jhag.mp4" data-videos="../assets/video/sleeq-jhag.mp4|../assets/video/sleeq-jhag-2.mp4|../assets/video/sleeq-jhag-3.mp4|../assets/video/sleeq-jhag-4.mp4" data-frames="../assets/img/projets/sleeq-jhag-frame.webp|../assets/img/projets/sleeq-jhag-2-frame.webp|../assets/img/projets/sleeq-jhag-3-frame.webp|../assets/img/projets/sleeq-jhag-4-frame.webp" data-audios="1|1|1|1">
-        <span class="card__media"><img class="card__poster" src="../assets/img/projets/sleeq-jhag.webp" alt="" width="720" height="404" loading="lazy" decoding="async"><video src="../assets/video/sleeq-jhag-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
-        <span class="card__veil"></span>
-        <span class="card__cat">Pub</span>
-        <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Juliette Has A Gun — 20 ans, lire la vidéo</span>
-      </a>
-      <div class="card__body">
-        <h2 class="card__title"><a href="../projets/sleeq-jhag/">Juliette Has A Gun — 20 ans</a><span class="rec-dot" aria-hidden="true"></span></h2>
-        <p class="card__meta">Juliette Has A Gun · 2026</p>
-        <p class="card__meta card__meta--pro">Prod : Pavlov Global · Agence : Sleeq</p>
-        <p class="card__role">Coordinateur de production</p>
-      </div>
-      <a class="card__insta" href="https://www.instagram.com/p/DfAlaN3jhBe/" target="_blank" rel="noopener" aria-label="Voir sur Instagram : Juliette Has A Gun — 20 ans (nouvel onglet)" title="Voir sur Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></a>
-    </article>
-    <article class="card" data-cat="PUB">
+  <h2 class="grid__group" data-group="1"><span>Directeur de production</span> · <span class="grid__group-count">3 projets</span></h2>
+    <article class="card" data-cat="PUB" data-rank="1" data-year="2026" data-title="Asics x Zalando" data-client="Asics · Zalando">
       <a class="card__hit" href="../assets/video/asics-zalando.mp4" data-player data-title="Asics x Zalando" data-client="Asics · Zalando" data-prod="Highsnobiety" data-role="Directeur de production" data-year="2026" data-insta="https://www.instagram.com/p/Dd_RhZMjk4M/" data-poster="../assets/img/projets/asics-zalando.webp" data-preview="../assets/video/asics-zalando-preview.mp4" data-video="../assets/video/asics-zalando.mp4" data-videos="../assets/video/asics-zalando.mp4" data-frames="../assets/img/projets/asics-zalando-frame.webp" data-audios="1" data-photos="../assets/img/projets/photos/asics-zalando-01.webp|../assets/img/projets/photos/asics-zalando-02.webp|../assets/img/projets/photos/asics-zalando-03.webp|../assets/img/projets/photos/asics-zalando-04.webp|../assets/img/projets/photos/asics-zalando-05.webp|../assets/img/projets/photos/asics-zalando-06.webp" data-thumbs="../assets/img/projets/photos/asics-zalando-01-800.webp|../assets/img/projets/photos/asics-zalando-02-800.webp|../assets/img/projets/photos/asics-zalando-03-800.webp|../assets/img/projets/photos/asics-zalando-04-800.webp|../assets/img/projets/photos/asics-zalando-05-800.webp|../assets/img/projets/photos/asics-zalando-06-800.webp">
-        <span class="card__media"><img class="card__poster" src="../assets/img/projets/asics-zalando.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><video src="../assets/video/asics-zalando-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
+        <span class="card__media"><img class="card__poster" src="../assets/img/projets/asics-zalando.webp" alt="" width="1280" height="720" loading="eager" fetchpriority="high" decoding="async"><video src="../assets/video/asics-zalando-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
         <span class="card__veil"></span>
         <span class="card__cat">Pub</span>
         <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Asics x Zalando, lire la vidéo</span>
       </a>
       <div class="card__body">
-        <h2 class="card__title"><a href="../projets/asics-zalando/">Asics x Zalando</a><span class="rec-dot" aria-hidden="true"></span></h2>
+        <h3 class="card__title"><a href="../projets/asics-zalando/">Asics x Zalando</a><span class="rec-dot" aria-hidden="true"></span></h3>
         <p class="card__meta">Asics · Zalando · 2026</p>
         <p class="card__meta card__meta--pro">Prod : Highsnobiety</p>
         <p class="card__role">Directeur de production</p>
       </div>
       <a class="card__insta" href="https://www.instagram.com/p/Dd_RhZMjk4M/" target="_blank" rel="noopener" aria-label="Voir sur Instagram : Asics x Zalando (nouvel onglet)" title="Voir sur Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></a>
     </article>
-    <article class="card" data-cat="PUB">
-      <a class="card__hit" href="../assets/video/psg.mp4" data-player data-title="Paris Saint-Germain" data-client="PSG" data-prod="Dix-Huit Productions" data-role="Coordinateur de production" data-year="2026" data-poster="../assets/img/projets/psg.webp" data-preview="../assets/video/psg-preview.mp4" data-video="../assets/video/psg.mp4" data-videos="../assets/video/psg.mp4" data-frames="../assets/img/projets/psg-frame.webp" data-audios="1">
-        <span class="card__media"><img class="card__poster" src="../assets/img/projets/psg.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><video src="../assets/video/psg-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
-        <span class="card__veil"></span>
-        <span class="card__cat">Pub</span>
-        <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Paris Saint-Germain, lire la vidéo</span>
-      </a>
-      <div class="card__body">
-        <h2 class="card__title"><a href="../projets/psg/">Paris Saint-Germain</a><span class="rec-dot" aria-hidden="true"></span></h2>
-        <p class="card__meta">PSG · 2026</p>
-        <p class="card__meta card__meta--pro">Prod : Dix-Huit Productions</p>
-        <p class="card__role">Coordinateur de production</p>
-      </div>
-    </article>
-    <article class="card" data-cat="PUB">
-      <a class="card__hit" href="../assets/img/projets/photos/fc-versailles-kappa-01.webp" data-player data-title="FC Versailles x Kappa" data-client="FC Versailles x Kappa" data-prod="Pavlov Global" data-role="Coordinateur de production" data-year="2026" data-insta="https://www.instagram.com/p/DeCefwEjltv/" data-poster="../assets/img/projets/fc-versailles-kappa.webp" data-preview="../assets/video/fc-versailles-kappa-preview.mp4" data-photos="../assets/img/projets/photos/fc-versailles-kappa-01.webp|../assets/img/projets/photos/fc-versailles-kappa-02.webp|../assets/img/projets/photos/fc-versailles-kappa-03.webp|../assets/img/projets/photos/fc-versailles-kappa-04.webp|../assets/img/projets/photos/fc-versailles-kappa-05.webp|../assets/img/projets/photos/fc-versailles-kappa-06.webp|../assets/img/projets/photos/fc-versailles-kappa-07.webp|../assets/img/projets/photos/fc-versailles-kappa-08.webp|../assets/img/projets/photos/fc-versailles-kappa-09.webp|../assets/img/projets/photos/fc-versailles-kappa-10.webp|../assets/img/projets/photos/fc-versailles-kappa-11.webp" data-thumbs="../assets/img/projets/photos/fc-versailles-kappa-01-800.webp|../assets/img/projets/photos/fc-versailles-kappa-02-800.webp|../assets/img/projets/photos/fc-versailles-kappa-03-800.webp|../assets/img/projets/photos/fc-versailles-kappa-04-800.webp|../assets/img/projets/photos/fc-versailles-kappa-05-800.webp|../assets/img/projets/photos/fc-versailles-kappa-06-800.webp|../assets/img/projets/photos/fc-versailles-kappa-07-800.webp|../assets/img/projets/photos/fc-versailles-kappa-08-800.webp|../assets/img/projets/photos/fc-versailles-kappa-09-800.webp|../assets/img/projets/photos/fc-versailles-kappa-10-800.webp|../assets/img/projets/photos/fc-versailles-kappa-11-800.webp">
-        <span class="card__media"><img class="card__poster" src="../assets/img/projets/fc-versailles-kappa.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><video src="../assets/video/fc-versailles-kappa-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
-        <span class="card__veil"></span>
-        <span class="card__cat">Pub</span>
-        <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">FC Versailles x Kappa, voir les photos</span>
-      </a>
-      <div class="card__body">
-        <h2 class="card__title"><a href="../projets/fc-versailles-kappa/">FC Versailles x Kappa</a><span class="rec-dot" aria-hidden="true"></span></h2>
-        <p class="card__meta">FC Versailles x Kappa · 2026</p>
-        <p class="card__meta card__meta--pro">Prod : Pavlov Global</p>
-        <p class="card__role">Coordinateur de production</p>
-      </div>
-      <a class="card__insta" href="https://www.instagram.com/p/DeCefwEjltv/" target="_blank" rel="noopener" aria-label="Voir sur Instagram : FC Versailles x Kappa (nouvel onglet)" title="Voir sur Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></a>
-    </article>
-    <article class="card" data-cat="PUB">
+    <article class="card" data-cat="PUB" data-rank="1" data-year="2026" data-title="David Lafarge, 30 ans — L&#39;Immortel" data-client="David Lafarge">
       <a class="card__hit" href="../assets/img/projets/photos/david-lafarge-30-ans-01.webp" data-player data-title="David Lafarge, 30 ans — L&#39;Immortel" data-client="David Lafarge" data-prod="Swap Production" data-director="@la_.debrouille" data-role="Directeur de production" data-year="2026" data-poster="../assets/img/projets/david-lafarge-30-ans.webp" data-preview="../assets/video/david-lafarge-30-ans-preview.mp4" data-photos="../assets/img/projets/photos/david-lafarge-30-ans-01.webp|../assets/img/projets/photos/david-lafarge-30-ans-02.webp|../assets/img/projets/photos/david-lafarge-30-ans-03.webp|../assets/img/projets/photos/david-lafarge-30-ans-04.webp|../assets/img/projets/photos/david-lafarge-30-ans-05.webp|../assets/img/projets/photos/david-lafarge-30-ans-06.webp" data-thumbs="../assets/img/projets/photos/david-lafarge-30-ans-01-800.webp|../assets/img/projets/photos/david-lafarge-30-ans-02-800.webp|../assets/img/projets/photos/david-lafarge-30-ans-03-800.webp|../assets/img/projets/photos/david-lafarge-30-ans-04-800.webp|../assets/img/projets/photos/david-lafarge-30-ans-05-800.webp|../assets/img/projets/photos/david-lafarge-30-ans-06-800.webp">
         <span class="card__media"><img class="card__poster" src="../assets/img/projets/david-lafarge-30-ans.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><video src="../assets/video/david-lafarge-30-ans-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
         <span class="card__veil"></span>
@@ -192,13 +115,29 @@
         <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">David Lafarge, 30 ans — L&#39;Immortel, voir les photos</span>
       </a>
       <div class="card__body">
-        <h2 class="card__title"><a href="../projets/david-lafarge-30-ans/">David Lafarge, 30 ans — L&#39;Immortel</a><span class="rec-dot" aria-hidden="true"></span></h2>
+        <h3 class="card__title"><a href="../projets/david-lafarge-30-ans/">David Lafarge, 30 ans — L&#39;Immortel</a><span class="rec-dot" aria-hidden="true"></span></h3>
         <p class="card__meta">David Lafarge · 2026</p>
         <p class="card__meta card__meta--pro">Prod : Swap Production</p>
         <p class="card__role">Directeur de production</p>
       </div>
     </article>
-    <article class="card" data-cat="PUB">
+    <article class="card" data-cat="WEB" data-rank="1" data-year="2026" data-title="Flamby x Elian — On a vendu des gâteaux sur Leboncoin" data-client="Leboncoin">
+      <a class="card__hit" href="../assets/video/flamby-elian-leboncoin.mp4" data-player data-title="Flamby x Elian — On a vendu des gâteaux sur Leboncoin" data-client="Leboncoin" data-prod="Wake Up Production" data-role="Directeur de production" data-year="2026" data-insta="https://www.instagram.com/p/DfW7YGNDgEb/" data-poster="../assets/img/projets/flamby-elian-leboncoin.webp" data-preview="../assets/video/flamby-elian-leboncoin-preview.mp4" data-video="../assets/video/flamby-elian-leboncoin.mp4" data-videos="../assets/video/flamby-elian-leboncoin.mp4" data-frames="../assets/img/projets/flamby-elian-leboncoin-frame.webp" data-audios="1">
+        <span class="card__media"><img class="card__poster" src="../assets/img/projets/flamby-elian-leboncoin.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><video src="../assets/video/flamby-elian-leboncoin-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
+        <span class="card__veil"></span>
+        <span class="card__cat">Créateurs</span>
+        <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Flamby x Elian — On a vendu des gâteaux sur Leboncoin, lire la vidéo</span>
+      </a>
+      <div class="card__body">
+        <h3 class="card__title"><a href="../projets/flamby-elian-leboncoin/">Flamby x Elian — On a vendu des gâteaux sur Leboncoin</a><span class="rec-dot" aria-hidden="true"></span></h3>
+        <p class="card__meta">Leboncoin · 2026</p>
+        <p class="card__meta card__meta--pro">Prod : Wake Up Production</p>
+        <p class="card__role">Directeur de production</p>
+      </div>
+      <a class="card__insta" href="https://www.instagram.com/p/DfW7YGNDgEb/" target="_blank" rel="noopener" aria-label="Voir sur Instagram : Flamby x Elian — On a vendu des gâteaux sur Leboncoin (nouvel onglet)" title="Voir sur Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></a>
+    </article>
+  <h2 class="grid__group" data-group="3"><span>Coordinateur de production</span> · <span class="grid__group-count">6 projets</span></h2>
+    <article class="card" data-cat="PUB" data-rank="3" data-year="2026" data-title="Celio — Normal Hit" data-client="Celio">
       <a class="card__hit" href="../assets/video/celio-normal-hit.mp4" data-player data-title="Celio — Normal Hit" data-client="Celio" data-prod="Creazip" data-role="Coordinateur de production" data-year="2026" data-insta="https://www.instagram.com/p/Dc3OLa1jnTn/" data-poster="../assets/img/projets/celio-normal-hit.webp" data-preview="../assets/video/celio-normal-hit-preview.mp4" data-video="../assets/video/celio-normal-hit.mp4" data-videos="../assets/video/celio-normal-hit.mp4" data-frames="../assets/img/projets/celio-normal-hit-frame.webp" data-audios="1">
         <span class="card__media"><img class="card__poster" src="../assets/img/projets/celio-normal-hit.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><video src="../assets/video/celio-normal-hit-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
         <span class="card__veil"></span>
@@ -206,117 +145,89 @@
         <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Celio — Normal Hit, lire la vidéo</span>
       </a>
       <div class="card__body">
-        <h2 class="card__title"><a href="../projets/celio-normal-hit/">Celio — Normal Hit</a><span class="rec-dot" aria-hidden="true"></span></h2>
+        <h3 class="card__title"><a href="../projets/celio-normal-hit/">Celio — Normal Hit</a><span class="rec-dot" aria-hidden="true"></span></h3>
         <p class="card__meta">Celio · 2026</p>
         <p class="card__meta card__meta--pro">Prod : Creazip</p>
         <p class="card__role">Coordinateur de production</p>
       </div>
       <a class="card__insta" href="https://www.instagram.com/p/Dc3OLa1jnTn/" target="_blank" rel="noopener" aria-label="Voir sur Instagram : Celio — Normal Hit (nouvel onglet)" title="Voir sur Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></a>
     </article>
-    <article class="card" data-cat="PUB">
-      <a class="card__hit" href="../assets/video/mcdonalds-grimace.mp4" data-player data-title="Le retour de Grimace" data-client="McDonald&#39;s" data-prod="Cream Paris" data-role="Assistant de production" data-year="2025" data-insta="https://www.instagram.com/p/DceAZshjXy4/" data-poster="../assets/img/projets/mcdonalds-grimace.webp" data-preview="../assets/video/mcdonalds-grimace-preview.mp4" data-video="../assets/video/mcdonalds-grimace.mp4" data-videos="../assets/video/mcdonalds-grimace.mp4" data-frames="../assets/img/projets/mcdonalds-grimace-frame.webp" data-audios="1">
-        <span class="card__media"><img class="card__poster" src="../assets/img/projets/mcdonalds-grimace.webp" alt="" width="720" height="404" loading="lazy" decoding="async"><video src="../assets/video/mcdonalds-grimace-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
+    <article class="card" data-cat="PUB" data-rank="3" data-year="2026" data-title="FC Versailles x Kappa" data-client="FC Versailles x Kappa">
+      <a class="card__hit" href="../assets/img/projets/photos/fc-versailles-kappa-01.webp" data-player data-title="FC Versailles x Kappa" data-client="FC Versailles x Kappa" data-prod="Pavlov Global" data-role="Coordinateur de production" data-year="2026" data-insta="https://www.instagram.com/p/DeCefwEjltv/" data-poster="../assets/img/projets/fc-versailles-kappa.webp" data-preview="../assets/video/fc-versailles-kappa-preview.mp4" data-photos="../assets/img/projets/photos/fc-versailles-kappa-01.webp|../assets/img/projets/photos/fc-versailles-kappa-02.webp|../assets/img/projets/photos/fc-versailles-kappa-03.webp|../assets/img/projets/photos/fc-versailles-kappa-04.webp|../assets/img/projets/photos/fc-versailles-kappa-05.webp|../assets/img/projets/photos/fc-versailles-kappa-06.webp|../assets/img/projets/photos/fc-versailles-kappa-07.webp|../assets/img/projets/photos/fc-versailles-kappa-08.webp|../assets/img/projets/photos/fc-versailles-kappa-09.webp|../assets/img/projets/photos/fc-versailles-kappa-10.webp|../assets/img/projets/photos/fc-versailles-kappa-11.webp" data-thumbs="../assets/img/projets/photos/fc-versailles-kappa-01-800.webp|../assets/img/projets/photos/fc-versailles-kappa-02-800.webp|../assets/img/projets/photos/fc-versailles-kappa-03-800.webp|../assets/img/projets/photos/fc-versailles-kappa-04-800.webp|../assets/img/projets/photos/fc-versailles-kappa-05-800.webp|../assets/img/projets/photos/fc-versailles-kappa-06-800.webp|../assets/img/projets/photos/fc-versailles-kappa-07-800.webp|../assets/img/projets/photos/fc-versailles-kappa-08-800.webp|../assets/img/projets/photos/fc-versailles-kappa-09-800.webp|../assets/img/projets/photos/fc-versailles-kappa-10-800.webp|../assets/img/projets/photos/fc-versailles-kappa-11-800.webp">
+        <span class="card__media"><img class="card__poster" src="../assets/img/projets/fc-versailles-kappa.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><video src="../assets/video/fc-versailles-kappa-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
         <span class="card__veil"></span>
         <span class="card__cat">Pub</span>
-        <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Le retour de Grimace, lire la vidéo</span>
+        <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">FC Versailles x Kappa, voir les photos</span>
       </a>
       <div class="card__body">
-        <h2 class="card__title"><a href="../projets/mcdonalds-grimace/">Le retour de Grimace</a><span class="rec-dot" aria-hidden="true"></span></h2>
-        <p class="card__meta">McDonald&#39;s · 2025</p>
-        <p class="card__meta card__meta--pro">Prod : Cream Paris</p>
-        <p class="card__role">Assistant de production</p>
+        <h3 class="card__title"><a href="../projets/fc-versailles-kappa/">FC Versailles x Kappa</a><span class="rec-dot" aria-hidden="true"></span></h3>
+        <p class="card__meta">FC Versailles x Kappa · 2026</p>
+        <p class="card__meta card__meta--pro">Prod : Pavlov Global</p>
+        <p class="card__role">Coordinateur de production</p>
       </div>
-      <a class="card__insta" href="https://www.instagram.com/p/DceAZshjXy4/" target="_blank" rel="noopener" aria-label="Voir sur Instagram : Le retour de Grimace (nouvel onglet)" title="Voir sur Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></a>
+      <a class="card__insta" href="https://www.instagram.com/p/DeCefwEjltv/" target="_blank" rel="noopener" aria-label="Voir sur Instagram : FC Versailles x Kappa (nouvel onglet)" title="Voir sur Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></a>
     </article>
-    <article class="card" data-cat="WEB">
-      <a class="card__hit" href="../assets/video/inoxtag-echecs-2.mp4" data-player data-title="Échecs 2 · Inoxtag x Wembanyama" data-client="Inoxtag" data-prod="IDZ" data-role="Assistant de production" data-year="2025" data-insta="https://www.instagram.com/p/DcjbJOGjtsR/" data-poster="../assets/img/projets/inoxtag-echecs-2.webp" data-preview="../assets/video/inoxtag-echecs-2-preview.mp4" data-video="../assets/video/inoxtag-echecs-2.mp4" data-videos="../assets/video/inoxtag-echecs-2.mp4" data-frames="../assets/img/projets/inoxtag-echecs-2-frame.webp" data-audios="1">
-        <span class="card__media"><img class="card__poster" src="../assets/img/projets/inoxtag-echecs-2.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><video src="../assets/video/inoxtag-echecs-2-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
-        <span class="card__veil"></span>
-        <span class="card__cat">Créateurs</span>
-        <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Échecs 2 · Inoxtag x Wembanyama, lire la vidéo</span>
-      </a>
-      <div class="card__body">
-        <h2 class="card__title"><a href="../projets/inoxtag-echecs-2/">Échecs 2 · Inoxtag x Wembanyama</a><span class="rec-dot" aria-hidden="true"></span></h2>
-        <p class="card__meta">Inoxtag · 2025</p>
-        <p class="card__meta card__meta--pro">Prod : IDZ</p>
-        <p class="card__role">Assistant de production</p>
-      </div>
-      <a class="card__insta" href="https://www.instagram.com/p/DcjbJOGjtsR/" target="_blank" rel="noopener" aria-label="Voir sur Instagram : Échecs 2 · Inoxtag x Wembanyama (nouvel onglet)" title="Voir sur Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></a>
-    </article>
-    <article class="card" data-cat="WEB">
-      <a class="card__hit" href="../assets/video/joyca-trouve-le-cadavre-2.mp4" data-player data-title="Trouve le cadavre 2" data-client="Joyca" data-prod="IDZ" data-role="Assistant de production" data-year="2025" data-insta="https://www.instagram.com/p/DcgMpF9DglI/" data-poster="../assets/img/projets/joyca-trouve-le-cadavre-2.webp" data-preview="../assets/video/joyca-trouve-le-cadavre-2-preview.mp4" data-video="../assets/video/joyca-trouve-le-cadavre-2.mp4" data-videos="../assets/video/joyca-trouve-le-cadavre-2.mp4" data-frames="../assets/img/projets/joyca-trouve-le-cadavre-2-frame.webp" data-audios="1">
-        <span class="card__media"><img class="card__poster" src="../assets/img/projets/joyca-trouve-le-cadavre-2.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><video src="../assets/video/joyca-trouve-le-cadavre-2-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
-        <span class="card__veil"></span>
-        <span class="card__cat">Créateurs</span>
-        <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Trouve le cadavre 2, lire la vidéo</span>
-      </a>
-      <div class="card__body">
-        <h2 class="card__title"><a href="../projets/joyca-trouve-le-cadavre-2/">Trouve le cadavre 2</a><span class="rec-dot" aria-hidden="true"></span></h2>
-        <p class="card__meta">Joyca · 2025</p>
-        <p class="card__meta card__meta--pro">Prod : IDZ</p>
-        <p class="card__role">Assistant de production</p>
-      </div>
-      <a class="card__insta" href="https://www.instagram.com/p/DcgMpF9DglI/" target="_blank" rel="noopener" aria-label="Voir sur Instagram : Trouve le cadavre 2 (nouvel onglet)" title="Voir sur Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></a>
-    </article>
-    <article class="card" data-cat="PUB">
-      <a class="card__hit" href="../assets/video/redbull-tour-de-rance.mp4" data-player data-title="Red Bull — Tour de Rance" data-client="Red Bull x Le Vrai Bouseuh" data-prod="IDZ" data-role="Assistant de production" data-year="2025" data-insta="https://www.instagram.com/p/DcgLNGcDvLg/" data-poster="../assets/img/projets/redbull-tour-de-rance.webp" data-preview="../assets/video/redbull-tour-de-rance-preview.mp4" data-video="../assets/video/redbull-tour-de-rance.mp4" data-videos="../assets/video/redbull-tour-de-rance.mp4" data-frames="../assets/img/projets/redbull-tour-de-rance-frame.webp" data-audios="1">
-        <span class="card__media"><img class="card__poster" src="../assets/img/projets/redbull-tour-de-rance.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><video src="../assets/video/redbull-tour-de-rance-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
+    <article class="card" data-cat="PUB" data-rank="3" data-year="2026" data-title="Juliette Has A Gun — 20 ans" data-client="Juliette Has A Gun">
+      <a class="card__hit" href="../assets/video/sleeq-jhag.mp4" data-player data-title="Juliette Has A Gun — 20 ans" data-client="Juliette Has A Gun" data-agency="Sleeq" data-prod="Pavlov Global" data-role="Coordinateur de production" data-year="2026" data-insta="https://www.instagram.com/p/DfAlaN3jhBe/" data-poster="../assets/img/projets/sleeq-jhag.webp" data-preview="../assets/video/sleeq-jhag-preview.mp4" data-video="../assets/video/sleeq-jhag.mp4" data-videos="../assets/video/sleeq-jhag.mp4|../assets/video/sleeq-jhag-2.mp4|../assets/video/sleeq-jhag-3.mp4|../assets/video/sleeq-jhag-4.mp4" data-frames="../assets/img/projets/sleeq-jhag-frame.webp|../assets/img/projets/sleeq-jhag-2-frame.webp|../assets/img/projets/sleeq-jhag-3-frame.webp|../assets/img/projets/sleeq-jhag-4-frame.webp" data-audios="1|1|1|1">
+        <span class="card__media"><img class="card__poster" src="../assets/img/projets/sleeq-jhag.webp" alt="" width="720" height="404" loading="lazy" decoding="async"><video src="../assets/video/sleeq-jhag-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
         <span class="card__veil"></span>
         <span class="card__cat">Pub</span>
-        <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Red Bull — Tour de Rance, lire la vidéo</span>
+        <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Juliette Has A Gun — 20 ans, lire la vidéo</span>
       </a>
       <div class="card__body">
-        <h2 class="card__title"><a href="../projets/redbull-tour-de-rance/">Red Bull — Tour de Rance</a><span class="rec-dot" aria-hidden="true"></span></h2>
-        <p class="card__meta">Red Bull x Le Vrai Bouseuh · 2025</p>
-        <p class="card__meta card__meta--pro">Prod : IDZ</p>
-        <p class="card__role">Assistant de production</p>
+        <h3 class="card__title"><a href="../projets/sleeq-jhag/">Juliette Has A Gun — 20 ans</a><span class="rec-dot" aria-hidden="true"></span></h3>
+        <p class="card__meta">Juliette Has A Gun · 2026</p>
+        <p class="card__meta card__meta--pro">Prod : Pavlov Global · Agence : Sleeq</p>
+        <p class="card__role">Coordinateur de production</p>
       </div>
-      <a class="card__insta" href="https://www.instagram.com/p/DcgLNGcDvLg/" target="_blank" rel="noopener" aria-label="Voir sur Instagram : Red Bull — Tour de Rance (nouvel onglet)" title="Voir sur Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></a>
+      <a class="card__insta" href="https://www.instagram.com/p/DfAlaN3jhBe/" target="_blank" rel="noopener" aria-label="Voir sur Instagram : Juliette Has A Gun — 20 ans (nouvel onglet)" title="Voir sur Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></a>
     </article>
-    <article class="card" data-cat="PUB">
-      <a class="card__hit" href="../assets/video/warner-superman.mp4" data-player data-title="Superman — Warner Bros" data-client="Warner Bros" data-prod="IDZ" data-role="Assistant de production" data-year="2025" data-poster="../assets/img/projets/warner-superman.webp" data-preview="../assets/video/warner-superman-preview.mp4" data-video="../assets/video/warner-superman.mp4" data-videos="../assets/video/warner-superman.mp4" data-frames="../assets/img/projets/warner-superman-frame.webp" data-audios="1">
-        <span class="card__media"><img class="card__poster" src="../assets/img/projets/warner-superman.webp" alt="" width="720" height="404" loading="lazy" decoding="async"><video src="../assets/video/warner-superman-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
+    <article class="card" data-cat="PUB" data-rank="3" data-year="2026" data-title="Kurzawa — Phoenix" data-client="Layvin Kurzawa">
+      <a class="card__hit" href="../assets/video/kurzawa-phoenix.mp4" data-player data-title="Kurzawa — Phoenix" data-client="Layvin Kurzawa" data-prod="Pavlov Global" data-role="Coordinateur de production" data-year="2026" data-insta="https://www.instagram.com/p/Df4-Kdjjge0/" data-poster="../assets/img/projets/kurzawa-phoenix.webp" data-preview="../assets/video/kurzawa-phoenix-preview.mp4" data-video="../assets/video/kurzawa-phoenix.mp4" data-videos="../assets/video/kurzawa-phoenix.mp4" data-frames="../assets/img/projets/kurzawa-phoenix-frame.webp" data-audios="1">
+        <span class="card__media"><img class="card__poster" src="../assets/img/projets/kurzawa-phoenix.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><video src="../assets/video/kurzawa-phoenix-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
         <span class="card__veil"></span>
         <span class="card__cat">Pub</span>
-        <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Superman — Warner Bros, lire la vidéo</span>
+        <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Kurzawa — Phoenix, lire la vidéo</span>
       </a>
       <div class="card__body">
-        <h2 class="card__title"><a href="../projets/warner-superman/">Superman — Warner Bros</a><span class="rec-dot" aria-hidden="true"></span></h2>
-        <p class="card__meta">Warner Bros · 2025</p>
-        <p class="card__meta card__meta--pro">Prod : IDZ</p>
-        <p class="card__role">Assistant de production</p>
+        <h3 class="card__title"><a href="../projets/kurzawa-phoenix/">Kurzawa — Phoenix</a><span class="rec-dot" aria-hidden="true"></span></h3>
+        <p class="card__meta">Layvin Kurzawa · 2026</p>
+        <p class="card__meta card__meta--pro">Prod : Pavlov Global</p>
+        <p class="card__role">Coordinateur de production</p>
       </div>
+      <a class="card__insta" href="https://www.instagram.com/p/Df4-Kdjjge0/" target="_blank" rel="noopener" aria-label="Voir sur Instagram : Kurzawa — Phoenix (nouvel onglet)" title="Voir sur Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></a>
     </article>
-    <article class="card" data-cat="WEB">
-      <a class="card__hit" href="../assets/video/domingo-popcorn.mp4" data-player data-title="Domingo — Popcorn" data-client="Domingo" data-prod="IDZ" data-role="Assistant de production" data-year="2025" data-insta="https://www.instagram.com/p/DcwAq1ZDjBM/" data-poster="../assets/img/projets/domingo-popcorn.webp" data-preview="../assets/video/domingo-popcorn-preview.mp4" data-video="../assets/video/domingo-popcorn.mp4" data-videos="../assets/video/domingo-popcorn.mp4" data-frames="../assets/img/projets/domingo-popcorn-frame.webp" data-audios="1">
-        <span class="card__media"><img class="card__poster" src="../assets/img/projets/domingo-popcorn.webp" alt="" width="720" height="404" loading="lazy" decoding="async"><video src="../assets/video/domingo-popcorn-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
+    <article class="card" data-cat="PUB" data-rank="3" data-year="2026" data-title="Nike x NFL — Paris, attrape ça !" data-client="Nike x NFL">
+      <a class="card__hit" href="../assets/video/nike-nfl.mp4" data-player data-title="Nike x NFL — Paris, attrape ça !" data-client="Nike x NFL" data-prod="Pavlov Global" data-role="Coordinateur de production" data-year="2026" data-insta="https://www.instagram.com/p/DfDC0U3DkQv/" data-poster="../assets/img/projets/nike-nfl.webp" data-preview="../assets/video/nike-nfl-preview.mp4" data-video="../assets/video/nike-nfl.mp4" data-videos="../assets/video/nike-nfl.mp4" data-frames="../assets/img/projets/nike-nfl-frame.webp" data-audios="1">
+        <span class="card__media"><img class="card__poster" src="../assets/img/projets/nike-nfl.webp" alt="" width="720" height="404" loading="lazy" decoding="async"><video src="../assets/video/nike-nfl-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
         <span class="card__veil"></span>
-        <span class="card__cat">Créateurs</span>
-        <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Domingo — Popcorn, lire la vidéo</span>
+        <span class="card__cat">Pub</span>
+        <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Nike x NFL — Paris, attrape ça !, lire la vidéo</span>
       </a>
       <div class="card__body">
-        <h2 class="card__title"><a href="../projets/domingo-popcorn/">Domingo — Popcorn</a><span class="rec-dot" aria-hidden="true"></span></h2>
-        <p class="card__meta">Domingo · 2025</p>
-        <p class="card__meta card__meta--pro">Prod : IDZ</p>
-        <p class="card__role">Assistant de production</p>
+        <h3 class="card__title"><a href="../projets/nike-nfl/">Nike x NFL — Paris, attrape ça !</a><span class="rec-dot" aria-hidden="true"></span></h3>
+        <p class="card__meta">Nike x NFL · 2026</p>
+        <p class="card__meta card__meta--pro">Prod : Pavlov Global</p>
+        <p class="card__role">Coordinateur de production</p>
       </div>
-      <a class="card__insta" href="https://www.instagram.com/p/DcwAq1ZDjBM/" target="_blank" rel="noopener" aria-label="Voir sur Instagram : Domingo — Popcorn (nouvel onglet)" title="Voir sur Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></a>
+      <a class="card__insta" href="https://www.instagram.com/p/DfDC0U3DkQv/" target="_blank" rel="noopener" aria-label="Voir sur Instagram : Nike x NFL — Paris, attrape ça ! (nouvel onglet)" title="Voir sur Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></a>
     </article>
-    <article class="card" data-cat="WEB">
-      <a class="card__hit" href="../assets/video/vico-batzhair.mp4" data-player data-title="Vico x Batzhair — La Battle des saveurs" data-client="Vico x Batzhair" data-prod="IDZ" data-role="Assistant de production" data-year="2025" data-poster="../assets/img/projets/vico-batzhair.webp" data-preview="../assets/video/vico-batzhair-preview.mp4" data-video="../assets/video/vico-batzhair.mp4" data-videos="../assets/video/vico-batzhair.mp4" data-frames="../assets/img/projets/vico-batzhair-frame.webp" data-audios="1">
-        <span class="card__media"><img class="card__poster" src="../assets/img/projets/vico-batzhair.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><video src="../assets/video/vico-batzhair-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
+    <article class="card" data-cat="PUB" data-rank="3" data-year="2026" data-title="Paris Saint-Germain" data-client="PSG">
+      <a class="card__hit" href="../assets/video/psg.mp4" data-player data-title="Paris Saint-Germain" data-client="PSG" data-prod="Dix-Huit Productions" data-role="Coordinateur de production" data-year="2026" data-poster="../assets/img/projets/psg.webp" data-preview="../assets/video/psg-preview.mp4" data-video="../assets/video/psg.mp4" data-videos="../assets/video/psg.mp4" data-frames="../assets/img/projets/psg-frame.webp" data-audios="1">
+        <span class="card__media"><img class="card__poster" src="../assets/img/projets/psg.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><video src="../assets/video/psg-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
         <span class="card__veil"></span>
-        <span class="card__cat">Créateurs</span>
-        <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Vico x Batzhair — La Battle des saveurs, lire la vidéo</span>
+        <span class="card__cat">Pub</span>
+        <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Paris Saint-Germain, lire la vidéo</span>
       </a>
       <div class="card__body">
-        <h2 class="card__title"><a href="../projets/vico-batzhair/">Vico x Batzhair — La Battle des saveurs</a><span class="rec-dot" aria-hidden="true"></span></h2>
-        <p class="card__meta">Vico x Batzhair · 2025</p>
-        <p class="card__meta card__meta--pro">Prod : IDZ</p>
-        <p class="card__role">Assistant de production</p>
+        <h3 class="card__title"><a href="../projets/psg/">Paris Saint-Germain</a><span class="rec-dot" aria-hidden="true"></span></h3>
+        <p class="card__meta">PSG · 2026</p>
+        <p class="card__meta card__meta--pro">Prod : Dix-Huit Productions</p>
+        <p class="card__role">Coordinateur de production</p>
       </div>
     </article>
-    <article class="card" data-cat="WEB">
+  <h2 class="grid__group" data-group="4"><span>Régisseur</span> · <span class="grid__group-count">1 projet</span></h2>
+    <article class="card" data-cat="WEB" data-rank="4" data-year="2025" data-title="Qui est avec qui" data-client="Charlie Haid">
       <a class="card__hit" href="../assets/video/qui-est-avec-qui-charlie-haid-extrait.mp4" data-player data-title="Qui est avec qui" data-client="Charlie Haid" data-prod="Mothaiba" data-role="Régisseur" data-year="2025" data-insta="https://www.instagram.com/p/Dcd-KNIja1M/" data-poster="../assets/img/projets/qui-est-avec-qui-charlie-haid.webp" data-preview="../assets/video/qui-est-avec-qui-charlie-haid-preview.mp4" data-video="../assets/video/qui-est-avec-qui-charlie-haid-extrait.mp4" data-videos="../assets/video/qui-est-avec-qui-charlie-haid-extrait.mp4" data-frames="../assets/img/projets/qui-est-avec-qui-charlie-haid-extrait-frame.webp" data-audios="1">
         <span class="card__media"><img class="card__poster" src="../assets/img/projets/qui-est-avec-qui-charlie-haid.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><video src="../assets/video/qui-est-avec-qui-charlie-haid-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
         <span class="card__veil"></span>
@@ -324,14 +235,15 @@
         <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Qui est avec qui, lire la vidéo</span>
       </a>
       <div class="card__body">
-        <h2 class="card__title"><a href="../projets/qui-est-avec-qui-charlie-haid/">Qui est avec qui</a><span class="rec-dot" aria-hidden="true"></span></h2>
+        <h3 class="card__title"><a href="../projets/qui-est-avec-qui-charlie-haid/">Qui est avec qui</a><span class="rec-dot" aria-hidden="true"></span></h3>
         <p class="card__meta">Charlie Haid · 2025</p>
         <p class="card__meta card__meta--pro">Prod : Mothaiba</p>
         <p class="card__role">Régisseur</p>
       </div>
       <a class="card__insta" href="https://www.instagram.com/p/Dcd-KNIja1M/" target="_blank" rel="noopener" aria-label="Voir sur Instagram : Qui est avec qui (nouvel onglet)" title="Voir sur Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></a>
     </article>
-    <article class="card" data-cat="PUB">
+  <h2 class="grid__group" data-group="5"><span>Assistant de production</span> · <span class="grid__group-count">8 projets</span></h2>
+    <article class="card" data-cat="PUB" data-rank="5" data-year="2025" data-title="Crocs x Louane" data-client="Crocs">
       <a class="card__hit" href="../assets/video/crocs-louane.mp4" data-player data-title="Crocs x Louane" data-client="Crocs" data-prod="Bagarre Production" data-role="Assistant de production" data-year="2025" data-insta="https://www.instagram.com/p/DcgH5AjjsaD/" data-poster="../assets/img/projets/crocs-louane.webp" data-preview="../assets/video/crocs-louane-preview.mp4" data-video="../assets/video/crocs-louane.mp4" data-videos="../assets/video/crocs-louane.mp4" data-frames="../assets/img/projets/crocs-louane-frame.webp" data-audios="1">
         <span class="card__media"><img class="card__poster" src="../assets/img/projets/crocs-louane.webp" alt="" width="720" height="404" loading="lazy" decoding="async"><video src="../assets/video/crocs-louane-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
         <span class="card__veil"></span>
@@ -339,14 +251,118 @@
         <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Crocs x Louane, lire la vidéo</span>
       </a>
       <div class="card__body">
-        <h2 class="card__title"><a href="../projets/crocs-louane/">Crocs x Louane</a><span class="rec-dot" aria-hidden="true"></span></h2>
+        <h3 class="card__title"><a href="../projets/crocs-louane/">Crocs x Louane</a><span class="rec-dot" aria-hidden="true"></span></h3>
         <p class="card__meta">Crocs · 2025</p>
         <p class="card__meta card__meta--pro">Prod : Bagarre Production</p>
         <p class="card__role">Assistant de production</p>
       </div>
       <a class="card__insta" href="https://www.instagram.com/p/DcgH5AjjsaD/" target="_blank" rel="noopener" aria-label="Voir sur Instagram : Crocs x Louane (nouvel onglet)" title="Voir sur Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></a>
     </article>
-    <article class="card" data-cat="PUB">
+    <article class="card" data-cat="WEB" data-rank="5" data-year="2025" data-title="Domingo — Popcorn" data-client="Domingo">
+      <a class="card__hit" href="../assets/video/domingo-popcorn.mp4" data-player data-title="Domingo — Popcorn" data-client="Domingo" data-prod="IDZ" data-role="Assistant de production" data-year="2025" data-insta="https://www.instagram.com/p/DcwAq1ZDjBM/" data-poster="../assets/img/projets/domingo-popcorn.webp" data-preview="../assets/video/domingo-popcorn-preview.mp4" data-video="../assets/video/domingo-popcorn.mp4" data-videos="../assets/video/domingo-popcorn.mp4" data-frames="../assets/img/projets/domingo-popcorn-frame.webp" data-audios="1">
+        <span class="card__media"><img class="card__poster" src="../assets/img/projets/domingo-popcorn.webp" alt="" width="720" height="404" loading="lazy" decoding="async"><video src="../assets/video/domingo-popcorn-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
+        <span class="card__veil"></span>
+        <span class="card__cat">Créateurs</span>
+        <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Domingo — Popcorn, lire la vidéo</span>
+      </a>
+      <div class="card__body">
+        <h3 class="card__title"><a href="../projets/domingo-popcorn/">Domingo — Popcorn</a><span class="rec-dot" aria-hidden="true"></span></h3>
+        <p class="card__meta">Domingo · 2025</p>
+        <p class="card__meta card__meta--pro">Prod : IDZ</p>
+        <p class="card__role">Assistant de production</p>
+      </div>
+      <a class="card__insta" href="https://www.instagram.com/p/DcwAq1ZDjBM/" target="_blank" rel="noopener" aria-label="Voir sur Instagram : Domingo — Popcorn (nouvel onglet)" title="Voir sur Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></a>
+    </article>
+    <article class="card" data-cat="WEB" data-rank="5" data-year="2025" data-title="Échecs 2 · Inoxtag x Wembanyama" data-client="Inoxtag">
+      <a class="card__hit" href="../assets/video/inoxtag-echecs-2.mp4" data-player data-title="Échecs 2 · Inoxtag x Wembanyama" data-client="Inoxtag" data-prod="IDZ" data-role="Assistant de production" data-year="2025" data-insta="https://www.instagram.com/p/DcjbJOGjtsR/" data-poster="../assets/img/projets/inoxtag-echecs-2.webp" data-preview="../assets/video/inoxtag-echecs-2-preview.mp4" data-video="../assets/video/inoxtag-echecs-2.mp4" data-videos="../assets/video/inoxtag-echecs-2.mp4" data-frames="../assets/img/projets/inoxtag-echecs-2-frame.webp" data-audios="1">
+        <span class="card__media"><img class="card__poster" src="../assets/img/projets/inoxtag-echecs-2.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><video src="../assets/video/inoxtag-echecs-2-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
+        <span class="card__veil"></span>
+        <span class="card__cat">Créateurs</span>
+        <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Échecs 2 · Inoxtag x Wembanyama, lire la vidéo</span>
+      </a>
+      <div class="card__body">
+        <h3 class="card__title"><a href="../projets/inoxtag-echecs-2/">Échecs 2 · Inoxtag x Wembanyama</a><span class="rec-dot" aria-hidden="true"></span></h3>
+        <p class="card__meta">Inoxtag · 2025</p>
+        <p class="card__meta card__meta--pro">Prod : IDZ</p>
+        <p class="card__role">Assistant de production</p>
+      </div>
+      <a class="card__insta" href="https://www.instagram.com/p/DcjbJOGjtsR/" target="_blank" rel="noopener" aria-label="Voir sur Instagram : Échecs 2 · Inoxtag x Wembanyama (nouvel onglet)" title="Voir sur Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></a>
+    </article>
+    <article class="card" data-cat="PUB" data-rank="5" data-year="2025" data-title="Le retour de Grimace" data-client="McDonald&#39;s">
+      <a class="card__hit" href="../assets/video/mcdonalds-grimace.mp4" data-player data-title="Le retour de Grimace" data-client="McDonald&#39;s" data-prod="Cream Paris" data-role="Assistant de production" data-year="2025" data-insta="https://www.instagram.com/p/DceAZshjXy4/" data-poster="../assets/img/projets/mcdonalds-grimace.webp" data-preview="../assets/video/mcdonalds-grimace-preview.mp4" data-video="../assets/video/mcdonalds-grimace.mp4" data-videos="../assets/video/mcdonalds-grimace.mp4" data-frames="../assets/img/projets/mcdonalds-grimace-frame.webp" data-audios="1">
+        <span class="card__media"><img class="card__poster" src="../assets/img/projets/mcdonalds-grimace.webp" alt="" width="720" height="404" loading="lazy" decoding="async"><video src="../assets/video/mcdonalds-grimace-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
+        <span class="card__veil"></span>
+        <span class="card__cat">Pub</span>
+        <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Le retour de Grimace, lire la vidéo</span>
+      </a>
+      <div class="card__body">
+        <h3 class="card__title"><a href="../projets/mcdonalds-grimace/">Le retour de Grimace</a><span class="rec-dot" aria-hidden="true"></span></h3>
+        <p class="card__meta">McDonald&#39;s · 2025</p>
+        <p class="card__meta card__meta--pro">Prod : Cream Paris</p>
+        <p class="card__role">Assistant de production</p>
+      </div>
+      <a class="card__insta" href="https://www.instagram.com/p/DceAZshjXy4/" target="_blank" rel="noopener" aria-label="Voir sur Instagram : Le retour de Grimace (nouvel onglet)" title="Voir sur Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></a>
+    </article>
+    <article class="card" data-cat="PUB" data-rank="5" data-year="2025" data-title="Red Bull — Tour de Rance" data-client="Red Bull x Le Vrai Bouseuh">
+      <a class="card__hit" href="../assets/video/redbull-tour-de-rance.mp4" data-player data-title="Red Bull — Tour de Rance" data-client="Red Bull x Le Vrai Bouseuh" data-prod="IDZ" data-role="Assistant de production" data-year="2025" data-insta="https://www.instagram.com/p/DcgLNGcDvLg/" data-poster="../assets/img/projets/redbull-tour-de-rance.webp" data-preview="../assets/video/redbull-tour-de-rance-preview.mp4" data-video="../assets/video/redbull-tour-de-rance.mp4" data-videos="../assets/video/redbull-tour-de-rance.mp4" data-frames="../assets/img/projets/redbull-tour-de-rance-frame.webp" data-audios="1">
+        <span class="card__media"><img class="card__poster" src="../assets/img/projets/redbull-tour-de-rance.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><video src="../assets/video/redbull-tour-de-rance-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
+        <span class="card__veil"></span>
+        <span class="card__cat">Pub</span>
+        <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Red Bull — Tour de Rance, lire la vidéo</span>
+      </a>
+      <div class="card__body">
+        <h3 class="card__title"><a href="../projets/redbull-tour-de-rance/">Red Bull — Tour de Rance</a><span class="rec-dot" aria-hidden="true"></span></h3>
+        <p class="card__meta">Red Bull x Le Vrai Bouseuh · 2025</p>
+        <p class="card__meta card__meta--pro">Prod : IDZ</p>
+        <p class="card__role">Assistant de production</p>
+      </div>
+      <a class="card__insta" href="https://www.instagram.com/p/DcgLNGcDvLg/" target="_blank" rel="noopener" aria-label="Voir sur Instagram : Red Bull — Tour de Rance (nouvel onglet)" title="Voir sur Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></a>
+    </article>
+    <article class="card" data-cat="PUB" data-rank="5" data-year="2025" data-title="Superman — Warner Bros" data-client="Warner Bros">
+      <a class="card__hit" href="../assets/video/warner-superman.mp4" data-player data-title="Superman — Warner Bros" data-client="Warner Bros" data-prod="IDZ" data-role="Assistant de production" data-year="2025" data-poster="../assets/img/projets/warner-superman.webp" data-preview="../assets/video/warner-superman-preview.mp4" data-video="../assets/video/warner-superman.mp4" data-videos="../assets/video/warner-superman.mp4" data-frames="../assets/img/projets/warner-superman-frame.webp" data-audios="1">
+        <span class="card__media"><img class="card__poster" src="../assets/img/projets/warner-superman.webp" alt="" width="720" height="404" loading="lazy" decoding="async"><video src="../assets/video/warner-superman-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
+        <span class="card__veil"></span>
+        <span class="card__cat">Pub</span>
+        <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Superman — Warner Bros, lire la vidéo</span>
+      </a>
+      <div class="card__body">
+        <h3 class="card__title"><a href="../projets/warner-superman/">Superman — Warner Bros</a><span class="rec-dot" aria-hidden="true"></span></h3>
+        <p class="card__meta">Warner Bros · 2025</p>
+        <p class="card__meta card__meta--pro">Prod : IDZ</p>
+        <p class="card__role">Assistant de production</p>
+      </div>
+    </article>
+    <article class="card" data-cat="WEB" data-rank="5" data-year="2025" data-title="Trouve le cadavre 2" data-client="Joyca">
+      <a class="card__hit" href="../assets/video/joyca-trouve-le-cadavre-2.mp4" data-player data-title="Trouve le cadavre 2" data-client="Joyca" data-prod="IDZ" data-role="Assistant de production" data-year="2025" data-insta="https://www.instagram.com/p/DcgMpF9DglI/" data-poster="../assets/img/projets/joyca-trouve-le-cadavre-2.webp" data-preview="../assets/video/joyca-trouve-le-cadavre-2-preview.mp4" data-video="../assets/video/joyca-trouve-le-cadavre-2.mp4" data-videos="../assets/video/joyca-trouve-le-cadavre-2.mp4" data-frames="../assets/img/projets/joyca-trouve-le-cadavre-2-frame.webp" data-audios="1">
+        <span class="card__media"><img class="card__poster" src="../assets/img/projets/joyca-trouve-le-cadavre-2.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><video src="../assets/video/joyca-trouve-le-cadavre-2-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
+        <span class="card__veil"></span>
+        <span class="card__cat">Créateurs</span>
+        <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Trouve le cadavre 2, lire la vidéo</span>
+      </a>
+      <div class="card__body">
+        <h3 class="card__title"><a href="../projets/joyca-trouve-le-cadavre-2/">Trouve le cadavre 2</a><span class="rec-dot" aria-hidden="true"></span></h3>
+        <p class="card__meta">Joyca · 2025</p>
+        <p class="card__meta card__meta--pro">Prod : IDZ</p>
+        <p class="card__role">Assistant de production</p>
+      </div>
+      <a class="card__insta" href="https://www.instagram.com/p/DcgMpF9DglI/" target="_blank" rel="noopener" aria-label="Voir sur Instagram : Trouve le cadavre 2 (nouvel onglet)" title="Voir sur Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></a>
+    </article>
+    <article class="card" data-cat="WEB" data-rank="5" data-year="2025" data-title="Vico x Batzhair — La Battle des saveurs" data-client="Vico x Batzhair">
+      <a class="card__hit" href="../assets/video/vico-batzhair.mp4" data-player data-title="Vico x Batzhair — La Battle des saveurs" data-client="Vico x Batzhair" data-prod="IDZ" data-role="Assistant de production" data-year="2025" data-poster="../assets/img/projets/vico-batzhair.webp" data-preview="../assets/video/vico-batzhair-preview.mp4" data-video="../assets/video/vico-batzhair.mp4" data-videos="../assets/video/vico-batzhair.mp4" data-frames="../assets/img/projets/vico-batzhair-frame.webp" data-audios="1">
+        <span class="card__media"><img class="card__poster" src="../assets/img/projets/vico-batzhair.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><video src="../assets/video/vico-batzhair-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
+        <span class="card__veil"></span>
+        <span class="card__cat">Créateurs</span>
+        <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Vico x Batzhair — La Battle des saveurs, lire la vidéo</span>
+      </a>
+      <div class="card__body">
+        <h3 class="card__title"><a href="../projets/vico-batzhair/">Vico x Batzhair — La Battle des saveurs</a><span class="rec-dot" aria-hidden="true"></span></h3>
+        <p class="card__meta">Vico x Batzhair · 2025</p>
+        <p class="card__meta card__meta--pro">Prod : IDZ</p>
+        <p class="card__role">Assistant de production</p>
+      </div>
+    </article>
+  <h2 class="grid__group" data-group="6"><span>Cadreur backstage</span> · <span class="grid__group-count">1 projet</span></h2>
+    <article class="card" data-cat="PUB" data-rank="6" data-year="2024" data-title="Adobe — Prompt-it!" data-client="Adobe France">
       <a class="card__hit" href="../assets/video/adobe-prompt-it.mp4" data-player data-title="Adobe — Prompt-it!" data-client="Adobe France" data-prod="Indépendant" data-role="Cadreur backstage" data-year="2024" data-insta="https://www.instagram.com/p/Dcdst9kjkwj/" data-poster="../assets/img/projets/adobe-prompt-it.webp" data-preview="../assets/video/adobe-prompt-it-preview.mp4" data-video="../assets/video/adobe-prompt-it.mp4" data-videos="../assets/video/adobe-prompt-it.mp4" data-frames="../assets/img/projets/adobe-prompt-it-frame.webp" data-audios="1">
         <span class="card__media"><img class="card__poster" src="../assets/img/projets/adobe-prompt-it.webp" alt="" width="720" height="404" loading="lazy" decoding="async"><video src="../assets/video/adobe-prompt-it-preview.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>
         <span class="card__veil"></span>
@@ -354,7 +370,7 @@
         <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="visually-hidden">Adobe — Prompt-it!, lire la vidéo</span>
       </a>
       <div class="card__body">
-        <h2 class="card__title"><a href="../projets/adobe-prompt-it/">Adobe — Prompt-it!</a><span class="rec-dot" aria-hidden="true"></span></h2>
+        <h3 class="card__title"><a href="../projets/adobe-prompt-it/">Adobe — Prompt-it!</a><span class="rec-dot" aria-hidden="true"></span></h3>
         <p class="card__meta">Adobe France · 2024</p>
         <p class="card__meta card__meta--pro">Prod : Indépendant</p>
         <p class="card__role">Cadreur backstage</p>

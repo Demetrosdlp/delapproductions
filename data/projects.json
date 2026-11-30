@@ -683,6 +683,37 @@
         ],
         "photos": []
       }
+    },
+    {
+      "id": "test-bot",
+      "status": "hidden",
+      "cat": "PUB",
+      "title": {
+        "fr": "Test bot",
+        "en": ""
+      },
+      "client": "",
+      "agency": "",
+      "prod": "",
+      "director": "",
+      "role": {
+        "fr": "Coordinateur de production",
+        "en": "Production Coordinator"
+      },
+      "year": 2026,
+      "releaseDate": "",
+      "featured": false,
+      "anonymous": true,
+      "anonLabel": {
+        "fr": "Test bot",
+        "en": ""
+      },
+      "insta": "",
+      "teaser": "",
+      "media": {
+        "videos": [],
+        "photos": []
+      }
     }
   ]
 }

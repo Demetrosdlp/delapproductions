@@ -85,7 +85,7 @@ const T = {
       title: "Matteo Delaportas, directeur de production freelance Paris",
       desc: "Matteo Delaportas, directeur de production freelance à Paris (line producer) : publicité, clips, contenus de marque et créateurs. Coordination et régie.",
       eyebrow: "Directeur de production freelance · Paris",
-      text: "Directeur de production freelance à Paris, je produis vos tournages de A à Z : publicité, clips, contenu de marque, créateurs de contenu et événementiel.",
+      text: "Je produis vos tournages de A à Z : publicité, clips, contenu de marque, créateurs de contenu et événementiel.",
       showreel: "Voir le showreel",
       logos: "Ils m'ont fait confiance",
       recent: "Projets récents",
@@ -178,7 +178,7 @@ const T = {
       title: "Matteo Delaportas, freelance line producer in Paris",
       desc: "Matteo Delaportas, freelance line producer in Paris: commercials, music videos, branded and creator content. Production coordinator, location manager.",
       eyebrow: "Freelance line producer · Paris",
-      text: "Freelance line producer based in Paris, I run your shoots from start to finish: commercials, music videos, branded content, creator content and events.",
+      text: "I produce your shoots from start to finish: commercials, music videos, branded content, creator content and events.",
       showreel: "Watch showreel",
       logos: "They trusted me",
       recent: "Recent work",
@@ -426,6 +426,7 @@ function playerData(p, lang, m) {
     "data-video": m.video,
     "data-videos": m.videos.map((v) => v.src).join("|"),
     "data-frames": m.videos.map((v) => v.frame).join("|"),
+    "data-audios": m.videos.map((v) => (hasAudio(v.src) ? "1" : "0")).join("|"),
     "data-photos": m.photos.map((x) => x.big).join("|"),
     "data-thumbs": m.photos.map((x) => x.small).join("|")
   };
@@ -548,6 +549,25 @@ function firstPublished(url) {
   if (!d) d = fs.statSync(fileOf(url)).mtime.toISOString();
   gitDates.set(url, d);
   return d;
+}
+
+/* Piste audio présente dans un MP4 ? (boîte hdlr de type « soun » ; fichiers en faststart : moov au début) */
+const audioCache = new Map();
+function hasAudio(url) {
+  if (!url) return false;
+  if (audioCache.has(url)) return audioCache.get(url);
+  let ok = false;
+  try {
+    const fd = fs.openSync(fileOf(url), "r");
+    const buf = Buffer.alloc(Math.min(fs.fstatSync(fd).size, 4 * 1024 * 1024));
+    fs.readSync(fd, buf, 0, buf.length, 0);
+    fs.closeSync(fd);
+    for (let i = buf.indexOf("hdlr"); i >= 0; i = buf.indexOf("hdlr", i + 4)) {
+      if (buf.toString("ascii", i + 12, i + 16) === "soun") { ok = true; break; }
+    }
+  } catch {}
+  audioCache.set(url, ok);
+  return ok;
 }
 
 /* Durée d'un MP4 (boîte mvhd), en format ISO 8601 (PT1M3S) */
@@ -687,7 +707,7 @@ function hero(lang) {
 
   const showreelBtn = showreel
     ? `
-      <a class="hero__showreel"${attrs({ href: showreel, "data-player": true, "data-title": T[lang].showreelTitle, "data-video": showreel, "data-poster": poster })}>
+      <a class="hero__showreel"${attrs({ href: showreel, "data-player": true, "data-title": T[lang].showreelTitle, "data-video": showreel, "data-audios": hasAudio(showreel) ? "1" : "0", "data-poster": poster })}>
         <span class="play" aria-hidden="true">${ICON_PLAY}</span><span>${esc(t.showreel)}</span>
       </a>`
     : "";
@@ -895,7 +915,7 @@ function projectPage(p, lang) {
     const vs = (v0.frame && webpSize(v0.frame)) || m.size || { w: 1280, h: 720 };
     mediaHtml = `<div class="project__player">
       ${corners()}
-      <video${attrs({ src: v0.src, poster: v0.frame || m.poster, width: vs.w, height: vs.h, controls: true, playsinline: true, preload: "metadata", "aria-label": title })}></video>
+      <video${attrs({ src: v0.src, poster: v0.frame || m.poster, width: vs.w, height: vs.h, controls: true, playsinline: true, preload: "metadata", "aria-label": title, "data-sound": hasAudio(v0.src) })}></video>
     </div>`;
     if (m.videos.length > 1) {
       mediaHtml += `

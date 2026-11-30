@@ -155,6 +155,224 @@
     });
   }
 
+  /* ---------- Son des vidéos (showreel, vidéos de projet) ----------
+     Bouton « Son activé / Son coupé » sur les vidéos qui ont une piste audio.
+     Le choix est mémorisé pendant la visite (et dans localStorage si disponible).
+     Si le navigateur refuse la lecture sonore (iOS sans geste, règles d'autoplay),
+     la vidéo démarre en muet et le bouton passe en « Activer le son ». */
+  var SOUND_KEY = "dlp-sound";
+  var soundOn = true;
+  try { if (window.localStorage.getItem(SOUND_KEY) === "off") soundOn = false; } catch (e) {}
+  var LBL = html.lang === "en"
+    ? { on: "Sound on", off: "Sound off", enable: "Turn sound on" }
+    : { on: "Son activé", off: "Son coupé", enable: "Activer le son" };
+  var ICON_SOUND_ON = '<svg viewBox="0 0 24 24" width="20" height="20" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.5a7.8 7.8 0 0 1 0 11"/></svg>';
+  var ICON_SOUND_OFF = '<svg viewBox="0 0 24 24" width="20" height="20" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
+
+  function saveSound() { try { window.localStorage.setItem(SOUND_KEY, soundOn ? "on" : "off"); } catch (e) {} }
+
+  function renderSound(s) {
+    var on = !s.video.muted;
+    var text = s.forced ? LBL.enable : on ? LBL.on : LBL.off;
+    s.btn.setAttribute("aria-pressed", String(on));
+    s.btn.setAttribute("aria-label", text);
+    s.icon.innerHTML = on ? ICON_SOUND_ON : ICON_SOUND_OFF;
+    s.text.textContent = text;
+    s.btn.classList.toggle("is-on", on);
+    s.btn.classList.toggle("is-attention", !!s.forced);
+  }
+
+  // bouton son pour une vidéo, placé dans le conteneur (le cadre orange)
+  function attachSound(video, container) {
+    var btn = doc.createElement("button");
+    btn.type = "button";
+    btn.className = "sound-toggle";
+    btn.innerHTML = '<span class="sound-toggle__icon" aria-hidden="true"></span><span class="sound-toggle__text"></span><span class="sound-toggle__dot" aria-hidden="true"></span>';
+    var s = { btn: btn, video: video, icon: btn.firstChild, text: btn.children[1], forced: false };
+    btn.addEventListener("click", function () { toggleSound(s); });
+    // synchronisé aussi avec le bouton muet des contrôles natifs
+    video.addEventListener("volumechange", function () {
+      if (s.forced && video.muted) { renderSound(s); return; } // muet imposé par le navigateur : pas un choix
+      s.forced = false;
+      soundOn = !video.muted;
+      saveSound();
+      renderSound(s);
+    });
+    video._sound = s;
+    container.appendChild(btn);
+    renderSound(s);
+    return s;
+  }
+
+  function toggleSound(s) {
+    var on = s.forced ? true : s.video.muted;
+    s.forced = false;
+    soundOn = on;
+    saveSound();
+    // uniquement « muted » : la lecture continue (ou reste en pause) et l'audio reprend à l'endroit exact
+    s.video.muted = !on;
+    renderSound(s);
+  }
+
+  // lecture avec le son choisi ; repli muet si le navigateur bloque la lecture sonore
+  function playWithSound(v) {
+    var s = v._sound;
+    if (!s) { safePlay(v); return; }
+    s.forced = false;
+    v.muted = !soundOn;
+    renderSound(s);
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {
+      if (v.muted) return;
+      s.forced = true;
+      v.muted = true;
+      renderSound(s);
+      var p2 = v.play();
+      if (p2 && p2.catch) p2.catch(function () {});
+    });
+  }
+
+  /* ---------- Lecteur maison (showreel, vidéos de projet) ----------
+     Clic / tap sur l'image = lecture / pause ; boutons lecture-pause et son indépendants
+     (couper le son ne met jamais en pause) ; barre de progression cliquable et glissable ;
+     temps écoulé / total ; plein écran ; contrôles masqués après 2,5 s d'inactivité en lecture. */
+  var PL = html.lang === "en"
+    ? { play: "Play", pause: "Pause", seek: "Seek", fs: "Full screen", exitFs: "Exit full screen", of: "of" }
+    : { play: "Lire", pause: "Mettre en pause", seek: "Position de lecture", fs: "Plein écran", exitFs: "Quitter le plein écran", of: "sur" };
+  var SVG = function (d) { return '<svg viewBox="0 0 24 24" width="20" height="20" focusable="false" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">' + d + "</svg>"; };
+  var I_PLAY = SVG('<path d="M7 4.5v15l12-7.5z"/>');
+  var I_PAUSE = SVG('<path d="M8 5v14M16 5v14"/>');
+  var I_FS = SVG('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>');
+  var I_FS_EXIT = SVG('<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>');
+  var fmtTime = function (t) {
+    if (!isFinite(t) || t < 0) t = 0;
+    t = Math.floor(t);
+    return Math.floor(t / 60) + ":" + (t % 60 < 10 ? "0" : "") + (t % 60);
+  };
+
+  function buildPlayer(video, hasSound) {
+    video.removeAttribute("controls");
+    video.controls = false;
+    var box = doc.createElement("div");
+    box.className = "vp-box";
+    video.parentNode.insertBefore(box, video);
+    box.appendChild(video);
+    var bar = doc.createElement("div");
+    bar.className = "vp";
+    bar.innerHTML =
+      '<div class="vp-progress" role="slider" tabindex="0" aria-label="' + PL.seek + '" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><span class="vp-progress__fill"></span></div>' +
+      '<div class="vp-row"><button type="button" class="vp-btn vp-play"></button><span class="vp-sound"></span>' +
+      '<span class="vp-time" aria-hidden="true">0:00 / 0:00</span>' +
+      '<button type="button" class="vp-btn vp-fs" aria-label="' + PL.fs + '">' + I_FS + "</button></div>";
+    box.appendChild(bar);
+    var bPlay = bar.querySelector(".vp-play"), prog = bar.querySelector(".vp-progress"),
+        fill = bar.querySelector(".vp-progress__fill"), time = bar.querySelector(".vp-time"), bFs = bar.querySelector(".vp-fs");
+    if (hasSound) attachSound(video, bar.querySelector(".vp-sound"));
+    else bar.querySelector(".vp-sound").remove();
+
+    var renderPlay = function () {
+      var paused = video.paused;
+      bPlay.innerHTML = paused ? I_PLAY : I_PAUSE;
+      bPlay.setAttribute("aria-label", paused ? PL.play : PL.pause);
+      box.classList.toggle("is-paused", paused);
+      if (paused) showControls(); else armIdle();
+    };
+    var renderTime = function () {
+      var d = video.duration || 0, c = video.currentTime || 0;
+      fill.style.transform = "scaleX(" + (d ? c / d : 0) + ")";
+      time.textContent = fmtTime(c) + " / " + fmtTime(d);
+      prog.setAttribute("aria-valuemax", String(Math.round(d)));
+      prog.setAttribute("aria-valuenow", String(Math.round(c)));
+      prog.setAttribute("aria-valuetext", fmtTime(c) + " " + PL.of + " " + fmtTime(d));
+    };
+    var toggle = function () { if (video.paused) safePlay(video); else video.pause(); };
+    var seekBy = function (s) {
+      if (!video.duration) return;
+      video.currentTime = Math.min(Math.max(0, video.currentTime + s), video.duration - 0.05);
+      renderTime();
+      showControls();
+    };
+
+    // masquage des contrôles après 2,5 s sans mouvement pendant la lecture
+    var idleTimer = null;
+    function showControls() {
+      box.classList.remove("is-idle");
+      armIdle();
+    }
+    function armIdle() {
+      clearTimeout(idleTimer);
+      if (video.paused) return;
+      idleTimer = setTimeout(function () {
+        if (!video.paused && !box.contains(doc.activeElement === video ? null : doc.activeElement)) box.classList.add("is-idle");
+      }, 2500);
+    }
+    ["pointermove", "pointerdown", "touchstart", "focusin"].forEach(function (e) { box.addEventListener(e, showControls, { passive: true }); });
+
+    video.addEventListener("click", function () { toggle(); showControls(); });
+    bPlay.addEventListener("click", toggle);
+    ["play", "pause", "ended"].forEach(function (e) { video.addEventListener(e, renderPlay); });
+    ["timeupdate", "durationchange", "loadedmetadata", "seeked"].forEach(function (e) { video.addEventListener(e, renderTime); });
+
+    // barre de progression : clic et glisser
+    var seekTo = function (clientX) {
+      var r = prog.getBoundingClientRect();
+      var k = Math.min(Math.max((clientX - r.left) / r.width, 0), 1);
+      if (video.duration) { video.currentTime = k * video.duration; renderTime(); }
+    };
+    var dragging = false;
+    prog.addEventListener("pointerdown", function (e) { dragging = true; prog.setPointerCapture(e.pointerId); seekTo(e.clientX); });
+    prog.addEventListener("pointermove", function (e) { if (dragging) seekTo(e.clientX); });
+    prog.addEventListener("pointerup", function () { dragging = false; });
+    prog.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); e.stopPropagation(); seekBy(e.key === "ArrowRight" ? 5 : -5); }
+    });
+
+    // plein écran : sur le cadre (contrôles maison conservés) ; iOS : plein écran natif de la vidéo
+    var fsEl = function () { return doc.fullscreenElement || doc.webkitFullscreenElement; };
+    bFs.addEventListener("click", function () {
+      if (fsEl()) { (doc.exitFullscreen || doc.webkitExitFullscreen).call(doc); return; }
+      if (box.requestFullscreen) box.requestFullscreen().catch(function () {});
+      else if (box.webkitRequestFullscreen) box.webkitRequestFullscreen();
+      else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+    });
+    var renderFs = function () {
+      var on = fsEl() === box;
+      bFs.innerHTML = on ? I_FS_EXIT : I_FS;
+      bFs.setAttribute("aria-label", on ? PL.exitFs : PL.fs);
+    };
+    doc.addEventListener("fullscreenchange", renderFs);
+    doc.addEventListener("webkitfullscreenchange", renderFs);
+
+    // raccourcis quand le focus est dans le lecteur (pages projet ; la fenêtre a les siens)
+    box.addEventListener("keydown", function (e) {
+      if (e.target.closest(".vp-progress") && (e.key === "ArrowLeft" || e.key === "ArrowRight")) return;
+      if (e.key === " " && !e.target.closest(".vp-btn, .sound-toggle")) { e.preventDefault(); toggle(); }
+      else if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); seekBy(e.key === "ArrowRight" ? 5 : -5); }
+      else if ((e.key === "m" || e.key === "M") && video._sound) { e.preventDefault(); toggleSound(video._sound); }
+      else return;
+      e.stopPropagation();
+    });
+
+    renderPlay();
+    renderTime();
+    var api = { box: box, toggle: toggle, seekBy: seekBy, show: showControls };
+    video._player = api;
+    return api;
+  }
+
+  // pages projet : lecteur principal
+  Array.prototype.forEach.call(doc.querySelectorAll(".project__player video"), function (v) {
+    var hasSound = v.hasAttribute("data-sound");
+    buildPlayer(v, hasSound);
+    if (hasSound) {
+      v.muted = !soundOn;
+      renderSound(v._sound);
+      v.addEventListener("play", function () {
+        if (!v._sound.forced && v.muted !== !soundOn) v.muted = !soundOn;
+      });
+    }
+  });
+
   /* ---------- Filtres (page Projets) ---------- */
   var filterBar = doc.querySelector(".filters");
   if (filterBar) {
@@ -201,9 +419,19 @@
   }
   function list(v) { return v ? v.split("|").filter(function (x) { return x; }) : []; }
 
+  var mViewer = modal.querySelector(".modal__viewer");
   function stopVideo() {
     var mv = mMedia.querySelector("video");
     if (mv) { mv.pause(); mv.removeAttribute("src"); mv.load(); }
+    mMedia.innerHTML = "";
+  }
+  function currentSound() {
+    var mv = mMedia.querySelector("video");
+    return mv && mv._sound;
+  }
+  function currentPlayer() {
+    var mv = mMedia.querySelector("video");
+    return mv && mv._player ? { v: mv, p: mv._player } : null;
   }
 
   /* --- lecteur vidéo --- */
@@ -213,12 +441,13 @@
     state.vIndex = i;
     mMedia.innerHTML = "";
     mMedia.className = "modal__media";
-    var v = el("video", { controls: "", playsinline: "", preload: "auto", poster: state.frames[i] || (i === 0 ? state.poster : "") });
+    var v = el("video", { playsinline: "", preload: "auto", poster: state.frames[i] || (i === 0 ? state.poster : "") });
     v.src = state.videos[i];
     mMedia.appendChild(v);
+    buildPlayer(v, state.audios[i] === "1");
     markCurrent(mFilms, i);
     markCurrent(mPhotos, -1);
-    if (autoplay) safePlay(v);
+    if (autoplay) playWithSound(v);
   }
 
   /* --- galerie photos --- */
@@ -312,7 +541,7 @@
     mMedia.className = "modal__media";
     state = {
       title: data.title || "",
-      videos: list(data.videos), frames: list(data.frames),
+      videos: list(data.videos), frames: list(data.frames), audios: list(data.audios),
       photos: list(data.photos), thumbs: list(data.thumbs),
       poster: data.poster, vIndex: 0, pIndex: 0, mode: ""
     };
@@ -366,7 +595,7 @@
     modal.scrollTop = 0;
     mClose.focus();
     var mv = mMedia.querySelector("video");
-    if (mv) safePlay(mv);
+    if (mv) playWithSound(mv);
   }
 
   function teardown() {
@@ -389,6 +618,14 @@
     if (e.target === modal || e.target.classList.contains("modal__stage")) closeModal();
   });
   modal.addEventListener("keydown", function (e) {
+    // lecteur : Espace = lecture/pause, ← / → = ±5 s, M = son (Échap ferme la fenêtre, comportement natif)
+    var cp = state && state.mode === "video" ? currentPlayer() : null;
+    if (cp && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      var inPlayer = e.target.closest && e.target.closest(".vp");
+      if (e.key === " " && !inPlayer) { e.preventDefault(); cp.p.toggle(); cp.p.show(); return; }
+      if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && !inPlayer) { e.preventDefault(); cp.p.seekBy(e.key === "ArrowRight" ? 5 : -5); return; }
+      if ((e.key === "m" || e.key === "M") && cp.v._sound && !inPlayer) { e.preventDefault(); toggleSound(cp.v._sound); return; }
+    }
     // galerie : flèches du clavier (sauf quand le focus est sur le lecteur vidéo)
     if (state && state.mode === "gallery" && state.photos.length > 1 && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
       if (e.target.tagName === "VIDEO") return;
@@ -411,7 +648,7 @@
   function dataFrom(node) {
     var d = node.dataset;
     return { title: d.title, client: d.client, agency: d.agency, director: d.director, prod: d.prod, role: d.role, year: d.year,
-             release: d.release, insta: d.insta, start: d.start,
+             release: d.release, insta: d.insta, start: d.start, audios: d.audios,
              poster: d.poster, preview: d.preview, video: d.video,
              videos: d.videos, frames: d.frames, photos: d.photos, thumbs: d.thumbs };
   }

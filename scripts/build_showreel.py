@@ -764,6 +764,37 @@ def snap_to_beats(plans: list[dict], times: list[float], downbeats: list[float] 
         t += p["duree"]
 
 
+def snap_to_bars(plans: list[dict], bpm: float) -> None:
+    """Calage « mesures » (morceaux posés, chill) : chaque plan dure un nombre entier de temps.
+    Plans longs (>= 2 s, souvent larges) : 4 temps (une mesure) ; plans moyens : 2 temps ;
+    ouverture rapide : 1 à 2 temps ; le carton titre démarre sur un temps fort (temps n° multiple de 4) ;
+    carton de fin : au moins une mesure."""
+    B = 60.0 / bpm
+    title_i = next((i for i, p in enumerate(plans) if p["effet"] == "carton-titre"), None)
+    beats = []
+    for i, p in enumerate(plans):
+        d = p["duree"]
+        if p["effet"] == "carton-titre":
+            n = max(2, round(d / B))
+        elif p["effet"] == "carton-fin":
+            n = max(4, round(d / B))
+        elif title_i is not None and i < title_i:
+            n = 1 if d < 1.0 else 2          # ouverture : coupes rapides sur les temps
+        elif d >= 2.0:
+            n = 4
+        elif d >= 1.0:
+            n = 2
+        else:
+            n = 1
+        beats.append(n)
+    if title_i:
+        # le carton titre tombe sur le 1er temps d'une mesure : on allonge le dernier plan d'ouverture
+        before = sum(beats[:title_i])
+        beats[title_i - 1] += (-before) % 4
+    for p, n in zip(plans, beats):
+        p["duree"] = round(n * B, 4)
+
+
 # --------------------------------------------------------------------------- planche contact
 def contact_sheet(plans: list[dict], clips: list[Path]) -> None:
     tw, th, cols, lab = 384, 216, 5, 46
@@ -883,7 +914,10 @@ def cmd_build(only: list[int], force: bool, hero: bool) -> None:
         downbeats = [t - music_start for t in downbeats if t >= music_start]
         print(f"Musique : {music.name} · {bpm:.1f} BPM · départ à {music_start:.2f} s")
         if cfg["audio"].get("caler_sur_temps", True):
-            snap_to_beats(plans, times, downbeats)
+            if cfg["audio"].get("calage", "temps") == "mesures":
+                snap_to_bars(plans, bpm)
+            else:
+                snap_to_beats(plans, times, downbeats)
             print("  coupes recalées sur les temps, carton titre sur un temps fort")
     # durées au nombre d'images près, calculées sur les positions cumulées :
     # les arrondis ne s'accumulent pas (chaque coupe reste à moins d'une demi-image du temps)
@@ -920,7 +954,7 @@ def cmd_build(only: list[int], force: bool, hero: bool) -> None:
         afo = max(afo, plans[-1]["duree"])  # fondu musical sur tout le carton de fin
     if music:
         mix = WORK / "musique-normalisee.wav"
-        lufs = loudnorm_music(music, music_start, T, 0.05, afo, mix)
+        lufs = loudnorm_music(music, music_start, T, float(cfg["audio"].get("fondu_debut", 0.05)), afo, mix)
         print(f"  musique normalisée : {lufs:.1f} LUFS (cible -14)")
         ain = ["-i", str(mix)]
         amap = ["-map", "1:a:0"]

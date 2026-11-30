@@ -18,14 +18,15 @@ proportions d'origine ne sont pas modifiés.
 | adobe.svg | Wikimedia Commons, [File:Adobe Corporate wordmark.svg](https://commons.wikimedia.org/wiki/File:Adobe_Corporate_wordmark.svg) (logotype actuel ; absent de Simple Icons) | Domaine public |
 | crocs.svg | Wikimedia Commons, [File:Crocs wordmark.svg](https://commons.wikimedia.org/wiki/File:Crocs_wordmark.svg) (« ™ » d'origine conservé) | Domaine public |
 | celio.svg | Wikimedia Commons, [File:Celio Logo 2026.svg](https://commons.wikimedia.org/wiki/File:Celio_Logo_2026.svg) (logo 2026 ; l'ancien avec astérisque est écarté) | Domaine public |
+| highsnobiety.svg | Fichier fourni par Matteo (`highsnobiety-logo-vector.svg`, export Adobe Illustrator, logotype avec soulignement) ; absent de Simple Icons et de Wikimedia Commons | Fichier fourni, logo de la marque |
 | redbull.svg | Wikimedia Commons, [File:Logo of Red bull.svg](https://commons.wikimedia.org/wiki/File:Logo_of_Red_bull.svg) (logotype « Red Bull » ; Simple Icons ne fournit que le taureau) | Domaine public |
 | warner.svg | Wikimedia Commons, [File:Warner Bros. (2019) logo.svg](https://commons.wikimedia.org/wiki/File:Warner_Bros._(2019)_logo.svg) (lettres WB conservées en réserve via un masque) | Domaine public |
 
 Non trouvés en SVG propre (le bandeau affiche le nom en texte) :
 - Juliette Has A Gun : aucun fichier sur Simple Icons ni Wikimedia Commons.
 - Louboutin : aucun fichier sur Simple Icons ni Wikimedia Commons.
-- Highsnobiety : aucun fichier sur Simple Icons ni Wikimedia Commons (seulement un PNG
-  d'origine inconnue) : non affiché, en attente d'un SVG fourni.
+- Highsnobiety (sources publiques) : aucun fichier sur Simple Icons ni Wikimedia Commons ;
+  remplacé par le fichier fourni (voir tableau).
 - PSG (sources publiques) : absent de Simple Icons ; Wikimedia Commons ne propose qu'une
   version « libre » modifiée du blason et le logo de 1992 : écartés. Remplacé par le
   fichier fourni (voir tableau).

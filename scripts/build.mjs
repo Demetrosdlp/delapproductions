@@ -46,8 +46,7 @@ const CONTACT = {
 const LOGOS = [
   ["nike", "Nike"], ["nfl", "NFL"], ["psg", "Paris Saint-Germain"], ["mcdonalds", "McDonald's"], ["redbull", "Red Bull"],
   ["adobe", "Adobe"], ["crocs", "Crocs"], ["leboncoin", "Leboncoin"], ["asics", "Asics"], ["zalando", "Zalando"],
-  // ["highsnobiety", "Highsnobiety"],  // en attente d'un SVG (absent de Simple Icons et de Wikimedia Commons)
-  ["celio", "Celio"], ["warner", "Warner"], ["kappa", "Kappa"]
+  ["highsnobiety", "Highsnobiety"], ["celio", "Celio"], ["warner", "Warner"], ["kappa", "Kappa"]
   // ["juliette-has-a-gun", "Juliette Has A Gun"],  // en attente d'un SVG
   // ["louboutin", "Louboutin"],                    // en attente d'un SVG
 ];

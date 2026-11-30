@@ -40,9 +40,7 @@ const CONTACT = {
 // Ordre d'affichage du bandeau ; fichier attendu : /assets/img/logos/<slug>.svg
 // Pour réactiver un logo : déposer le SVG dans _sources/logos/, lancer normalize_logos.py, décommenter.
 const LOGOS = [
-  ["nike", "Nike"], ["nfl", "NFL"],
-  // ["psg", "Paris Saint-Germain"],  // en attente d'un SVG fidèle (Commons : seulement une version modifiée ou le logo de 1992)
-  ["mcdonalds", "McDonald's"], ["redbull", "Red Bull"], ["leboncoin", "Leboncoin"],
+  ["nike", "Nike"], ["nfl", "NFL"], ["psg", "Paris Saint-Germain"], ["mcdonalds", "McDonald's"], ["redbull", "Red Bull"], ["leboncoin", "Leboncoin"],
   ["asics", "Asics"], ["zalando", "Zalando"], ["warner", "Warner"], ["kappa", "Kappa"]
   // ["juliette-has-a-gun", "Juliette Has A Gun"],  // en attente d'un SVG
   // ["louboutin", "Louboutin"],                    // en attente d'un SVG

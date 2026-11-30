@@ -13,3 +13,12 @@ desktop.ini
 *.tmp
 .vscode/
 .idea/
+
+# Pages générées par scripts/build.mjs (reconstruites par GitHub Actions à chaque push)
+/index.html
+/404.html
+/sitemap.xml
+/robots.txt
+/projets/
+/en/
+/_site/

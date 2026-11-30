@@ -41,9 +41,9 @@ RANGEMENT = [
     ("video/Celio", "celio-normal-hit", True, "nom du fichier"),
     ("video/Louane Crocs", "crocs-louane", True, "nom du fichier (Louane, Crocs)"),
     ("photos/Asics_x_Zalando_UTMB", "asics-zalando", False, "dossier « Asics x Zalando UTMB » : même projet que le film, ou une autre opération ?"),
-    # projets absents de projects.js
+    # projets absents de data/projects.json
     ("video/Domingo_PopcornTeaser", "domingo-popcorn", None, "nouveau projet ?"),
-    ("video/Kronomuzik", "kronomuzik", None, "nouveau projet ?"),
+    ("video/Kronomuzik", "kronomuzik", True, "teaser du clip (le clip sera kronomuzik.mp4)", "kronomuzik-teaser"),
     ("video/PSG", "psg", None, "nouveau projet ?"),
     ("video/QUI EST AVEC QUI", "qui-est-avec-qui-charlie-haid", None, "nouveau projet ? (épisode de 49 min)"),
     ("video/Redbull_Tourderance", "redbull-tour-de-rance", None, "nouveau projet ?"),
@@ -89,14 +89,14 @@ def main() -> None:
         if not is_video and f.suffix.lower() not in PHOTO_EXT:
             continue
         info = probe(f) if is_video else photo_size(f)
-        _, pid, sure, why = match if match else (None, None, None, "aucune règle")
+        _, pid, sure, why, *forced = match if match else (None, None, None, "aucune règle")
         dest = ""
         if pid:
             kind = "videos" if is_video else "photos"
             key = (pid, kind)
             counters[key] = counters.get(key, 0) + 1
             n = counters[key]
-            name = (f"{pid}{'' if n == 1 else '-' + str(n)}" if is_video else f"{pid}-{n:02d}") + f.suffix.lower()
+            name = (forced[0] if forced else f"{pid}{'' if n == 1 else '-' + str(n)}" if is_video else f"{pid}-{n:02d}") + f.suffix.lower()
             d = PROJETS / pid / kind / name
             d.parent.mkdir(parents=True, exist_ok=True)
             if not d.exists() or d.stat().st_size != f.stat().st_size:
@@ -109,7 +109,7 @@ def main() -> None:
             "dest": dest,
         })
 
-    status = {True: "certain", False: "à confirmer", None: "hors projects.js"}
+    status = {True: "certain", False: "à confirmer", None: "hors data/projects.json"}
     out = ["# Inventaire des médias", "",
            "Généré par `py scripts/ranger_medias.py`. Originaux : `_sources/depot-initial/` (non modifiés).", "",
            "| Fichier d'origine | Type | Durée | Résolution | Orientation | Poids | Projet | Statut | Rangé dans |",

@@ -1,0 +1,54 @@
+# Publication du site sur GitHub Pages à chaque push sur main (dont les commits du bot Telegram).
+# Le build Node lit data/projects.json, le valide, génère les pages et assemble _site/.
+# Aucune vidéo n'est régénérée ici (pas de ffmpeg) : les médias déjà dans assets/ sont publiés tels quels.
+# Si data/projects.json est invalide, le build s'arrête avec un message lisible : rien n'est publié,
+# la version en ligne précédente reste en place.
+name: Publier le site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# une seule publication à la fois ; les suivantes attendent (aucune n'est annulée en cours)
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt (historique complet, pour les dates du sitemap)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Installer Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Vérifier data/projects.json et construire le site
+        run: node scripts/build.mjs --site _site
+
+      - name: Préparer la publication
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publier sur GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

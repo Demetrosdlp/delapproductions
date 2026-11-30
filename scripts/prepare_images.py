@@ -8,7 +8,7 @@ Pour chaque entrée de /scripts/images.json (ex. « matteo ») :
 Recadrage au ratio demandé, fenêtre placée par focus_x / focus_y, WebP < max_kb.
 Si la source est absente : message, on passe (le site garde le placeholder).
 
-Photos des projets (champ media.photos de assets/js/projects.js) :
+Photos des projets (champ media.photos de data/projects.json) :
   source  _sources/projets/<id>/photos/<nom>.jpg
   sortie  assets/img/projets/photos/<nom>.webp      grand côté 1920 px max, < 400 Ko
           assets/img/projets/photos/<nom>-800.webp  grand côté 800 px (vignettes)
@@ -110,7 +110,7 @@ def project_photos(only: list[str], force: bool) -> bool:
     node = shutil.which("node") or r"C:\Program Files\nodejs\node.exe"
     r = subprocess.run([node, str(ROOT / "scripts" / "projects_json.mjs")], capture_output=True, text=True, encoding="utf-8")
     if r.returncode != 0:
-        print("Lecture de projects.js impossible :\n" + r.stderr)
+        print("Lecture de data/projects.json impossible :\n" + r.stderr)
         return False
     Image.MAX_IMAGE_PIXELS = None
     PHOTO_OUT.mkdir(parents=True, exist_ok=True)

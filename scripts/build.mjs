@@ -3,7 +3,7 @@
  * Build statique du site (Node, sans dépendance).
  *   node scripts/build.mjs
  *
- * Lit /assets/js/projects.js (source unique), vérifie quels médias existent
+ * Lit /data/projects.json (source unique), vérifie quels médias existent
  * (logos, miniatures, aperçus, vidéos, photo, showreel) et génère :
  *   /index.html, /projets/index.html, /en/index.html, /en/projects/index.html,
  *   /projets/<id>/index.html, /en/projects/<id>/index.html (une page par projet),
@@ -14,7 +14,7 @@
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
-import vm from "node:vm";
+import { loadProjects, hiddenFileStems, ProjectsError } from "./lib/projects.mjs";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -26,11 +26,18 @@ const BUILD_DATE = new Date().toISOString().slice(0, 10);
 const YEAR = new Date().getFullYear();
 
 /* ---------- Données ---------- */
-const sandbox = { globalThis: {} };
-sandbox.window = sandbox;
-vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/js/projects.js"), "utf8"), sandbox);
-const PROJECTS = sandbox.DLP_PROJECTS;
-if (!Array.isArray(PROJECTS)) throw new Error("projects.js : DLP_PROJECTS introuvable");
+// data/projects.json est la source unique ; s'il est invalide, le build s'arrête avec un message
+// lisible et rien n'est publié (annotations d'erreur dans GitHub Actions).
+let PROJECTS, HIDDEN;
+try {
+  PROJECTS = loadProjects();
+  HIDDEN = hiddenFileStems();
+} catch (e) {
+  if (!(e instanceof ProjectsError)) throw e;
+  console.error("\nERREUR — " + e.message + "\n\nRien n'a été construit ni publié. Corrigez data/projects.json (schéma : data/SCHEMA.md).");
+  if (process.env.GITHUB_ACTIONS) for (const p of e.problems) console.log(`::error file=data/projects.json,title=data/projects.json invalide::${p.replace(/\n/g, " ")}`);
+  process.exit(1);
+}
 
 const CONTACT = {
   email: "delapproductions@gmail.com",
@@ -61,7 +68,7 @@ const PAGES = {
 const projectUrls = (p) => ({ fr: `/projets/${p.id}/`, en: `/en/projects/${p.id}/` });
 
 // Ordre des réalisations (page Projets, précédent / suivant) :
-// « à venir » d'abord, puis du plus récent au plus ancien (l'ordre de projects.js départage)
+// « à venir » d'abord, puis du plus récent au plus ancien (l'ordre de data/projects.json départage)
 // Tri « Par poste » (ordre par défaut de la page Réalisations, et de précédent / suivant) :
 // « à venir » en tête, puis rang du poste, puis du plus récent au plus ancien, puis titre A → Z
 const collator = (lang) => new Intl.Collator(lang === "en" ? "en" : "fr", { sensitivity: "base", numeric: true });
@@ -362,6 +369,9 @@ function releaseLabels(iso, lang) {
   const badge = lang === "fr" ? `Sortie le ${short}` : `Out ${short}`;
   return { badge: badge.toUpperCase(), long };
 }
+/* Étiquette d'un projet « upcoming » : date si releaseDate, sinon « Prochainement » */
+const upcomingLabels = (p, lang) =>
+  !p.upcoming ? null : p.release ? releaseLabels(p.release, lang) : { badge: lang === "fr" ? "PROCHAINEMENT" : "COMING SOON", long: "" };
 
 /* « Indépendant » n'est pas une boîte de production : formulé à part, jamais déclaré comme organisation */
 const isIndependent = (prod) => /^ind[ée]pendant/i.test(prod || "");
@@ -385,7 +395,7 @@ function card(p, lang, H = "h3", eager = false) {
   const page = projectUrls(p)[lang];
   const href = p.upcoming ? page : m.video || (m.photos[0] && m.photos[0].big) || m.preview || page;
   const action = p.upcoming ? t.card.upcoming : m.video ? t.card.watch : m.photos.length ? t.card.photos : m.preview ? t.card.watch : t.card.details;
-  const release = p.upcoming && p.release ? releaseLabels(p.release, lang) : null;
+  const release = upcomingLabels(p, lang);
   const data = p.upcoming ? {} : playerData(p, lang, m);
 
   // image fixe toujours présente (affichée tout de suite, image principale pour le LCP),
@@ -426,7 +436,7 @@ function card(p, lang, H = "h3", eager = false) {
 
 /* Attributs lus par la fenêtre vidéo (main.js) */
 function playerData(p, lang, m) {
-  const release = p.upcoming && p.release ? releaseLabels(p.release, lang) : null;
+  const release = upcomingLabels(p, lang);
   return {
     "data-player": true,
     "data-title": p.title[lang] || p.title.fr,
@@ -877,7 +887,7 @@ ${gridHtml}
   return layout({ lang, page: "projects", title: t.title, desc: t.desc, body, bodyClass: "projects-page", preload: firstPosters });
 }
 
-/* Texte factuel d'un projet : uniquement à partir des champs de projects.js (rien d'inventé) */
+/* Texte factuel d'un projet : uniquement à partir des champs de data/projects.json (rien d'inventé) */
 function projectText(p, lang, m) {
   const title = p.title[lang] || p.title.fr;
   const role = (p.role[lang] || p.role.fr);
@@ -935,7 +945,7 @@ function projectPage(p, lang) {
   const i = ORDERED.indexOf(p);
   const prev = ORDERED[(i - 1 + ORDERED.length) % ORDERED.length];
   const next = ORDERED[(i + 1) % ORDERED.length];
-  const release = p.upcoming && p.release ? releaseLabels(p.release, lang) : null;
+  const release = upcomingLabels(p, lang);
   const ogLocal = ifExists(`/assets/img/og/${p.id}.jpg`);
   if (!ogLocal) note(`/assets/img/og/${p.id}.jpg  (image de partage ${p.id})`);
   const ogImage = abs(ogLocal || m.poster || "/assets/img/og.jpg");
@@ -993,7 +1003,7 @@ ${m.photos.map((ph, k) => `        <li><a${attrs({ href: ph.big, ...data, "data-
     ${mediaHtml}
   </div>
   <div class="container project__info">
-    <dl class="project__meta">${row("client", p.client)}${row("agency", p.agency)}${row("prod", prodLabel(p, lang))}${row("director", p.director)}${row("role", role, "is-role")}${row("year", p.year)}${release ? row("release", release.long) : ""}</dl>
+    <dl class="project__meta">${row("client", p.client)}${row("agency", p.agency)}${row("prod", prodLabel(p, lang))}${row("director", p.director)}${row("role", role, "is-role")}${row("year", p.year)}${release && release.long ? row("release", release.long) : ""}</dl>
     <div class="project__text">
 ${text.map((x) => `      <p>${esc(x)}</p>`).join("\n")}${p.insta ? `
       <p><a class="link-arrow" href="${esc(p.insta)}" target="_blank" rel="noopener">${esc(tp.insta)} <span aria-hidden="true">→</span><span class="visually-hidden"> ${esc(t.newTab)}</span></a></p>` : ""}
@@ -1040,10 +1050,17 @@ function notFoundPage() {
   });
 }
 
-/* lastmod : date de la dernière modification des fichiers propres à la page */
+/* lastmod : date du dernier commit qui a modifié les fichiers propres à la page (git : même résultat
+   en local et dans GitHub Actions ; fichier pas encore commité : date du fichier) */
 function lastmod(files) {
-  const ts = files.filter((f) => f && exists(f)).map((f) => fs.statSync(fileOf(f)).mtime.getTime());
-  return ts.length ? new Date(Math.max(...ts)).toISOString().slice(0, 10) : BUILD_DATE;
+  const list = files.filter((f) => f && exists(f)).map((f) => f.replace(/^\//, ""));
+  if (!list.length) return BUILD_DATE;
+  let d = "";
+  try { d = execFileSync("git", ["log", "-1", "--format=%cs", "--", ...list], { cwd: ROOT, encoding: "utf8" }).trim(); } catch {}
+  const local = Math.max(...list.map((f) => fs.statSync(path.join(ROOT, f)).mtime.getTime()));
+  // fichier modifié localement après le dernier commit : la date du fichier l'emporte
+  const dirty = (() => { try { return execFileSync("git", ["status", "--porcelain", "--", ...list], { cwd: ROOT, encoding: "utf8" }).trim(); } catch { return ""; } })();
+  return d && !dirty ? d : new Date(local).toISOString().slice(0, 10);
 }
 
 function sitemap() {
@@ -1055,7 +1072,8 @@ function sitemap() {
     <xhtml:link rel="alternate" hreflang="x-default" href="${SITE + u.fr}"/>
   </url>`;
   const urls = [];
-  for (const u of Object.values(PAGES)) for (const l of ["fr", "en"]) urls.push(entry(u, l, BUILD_DATE));
+  const siteMod = lastmod(["/data/projects.json", "/assets/css/style.css", "/assets/js/main.js"]);
+  for (const u of Object.values(PAGES)) for (const l of ["fr", "en"]) urls.push(entry(u, l, siteMod));
   for (const p of ORDERED) {
     const m = media(p);
     const mod = lastmod([m.poster, m.preview, ...m.videos.map((v) => v.src), ...m.photos.map((x) => x.big), `/assets/img/og/${p.id}.jpg`]);
@@ -1191,6 +1209,45 @@ write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`)
     process.exit(1);
   }
   console.log(`\nLiens internes vérifiés : ${WRITTEN.size} fichiers, aucun lien cassé.`);
+}
+
+/* Ménage local : pages de projets qui n'existent plus (supprimés ou passés en hidden) */
+for (const dir of ["projets", "en/projects"]) {
+  const keep = new Set(ORDERED.map((p) => p.id));
+  for (const d of fs.existsSync(path.join(ROOT, dir)) ? fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }) : []) {
+    if (d.isDirectory() && !keep.has(d.name)) {
+      fs.rmSync(path.join(ROOT, dir, d.name), { recursive: true, force: true });
+      console.log(`  supprimé ${dir}/${d.name}/ (projet absent ou hidden)`);
+    }
+  }
+}
+
+/* --site <dossier> : dossier publié par GitHub Actions. Seulement les pages générées, le CNAME et
+   assets/ — sans data/, scripts/, _sources/, ni aucun fichier d'un projet « hidden ». */
+const siteArg = process.argv.indexOf("--site");
+if (siteArg > 0) {
+  const out = path.resolve(ROOT, process.argv[siteArg + 1] || "_site");
+  fs.rmSync(out, { recursive: true, force: true });
+  for (const [rel, content] of WRITTEN) {
+    fs.mkdirSync(path.dirname(path.join(out, rel)), { recursive: true });
+    fs.writeFileSync(path.join(out, rel), content);
+  }
+  if (fs.existsSync(path.join(ROOT, "CNAME"))) fs.copyFileSync(path.join(ROOT, "CNAME"), path.join(out, "CNAME"));
+  // correspondance exacte (sans extension) : masquer « nike » n'exclut pas « nike-nfl »
+  const isHiddenFile = (name) => HIDDEN.has(name.replace(/\.[^.]+$/, ""));
+  let n = 0, skipped = 0;
+  const copy = (from, to) => {
+    for (const e of fs.readdirSync(from, { withFileTypes: true })) {
+      const a = path.join(from, e.name), b = path.join(to, e.name);
+      if (e.isDirectory()) { copy(a, b); continue; }
+      if (isHiddenFile(e.name)) { skipped++; continue; }
+      fs.mkdirSync(to, { recursive: true });
+      fs.copyFileSync(a, b);
+      n++;
+    }
+  };
+  copy(path.join(ROOT, "assets"), path.join(out, "assets"));
+  console.log(`\nDossier publié : ${path.relative(ROOT, out)}/ (${WRITTEN.size} pages, ${n} fichiers assets${skipped ? `, ${skipped} fichier(s) de projets hidden exclus` : ""})`);
 }
 
 if (missing.size) {

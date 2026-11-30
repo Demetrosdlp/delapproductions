@@ -1,11 +1,10 @@
 #!/usr/bin/env node
-/* Affiche assets/js/projects.js en JSON (utilisé par les scripts Python). */
-import fs from "node:fs";
-import path from "node:path";
-import vm from "node:vm";
-import { fileURLToPath } from "node:url";
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const sandbox = { globalThis: {} };
-sandbox.window = sandbox;
-vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/js/projects.js"), "utf8"), sandbox);
-process.stdout.write(JSON.stringify(sandbox.DLP_PROJECTS, null, 2));
+/* Affiche les projets de data/projects.json en JSON normalisé (utilisé par les scripts Python).
+   Par défaut sans les projets « hidden » ; --all pour tout inclure. */
+import { loadProjects, ProjectsError } from "./lib/projects.mjs";
+try {
+  process.stdout.write(JSON.stringify(loadProjects({ includeHidden: process.argv.includes("--all") }), null, 2));
+} catch (e) {
+  if (e instanceof ProjectsError) { console.error(e.message); process.exit(1); }
+  throw e;
+}

@@ -1,0 +1,688 @@
+{
+  "$schema_doc": "data/SCHEMA.md",
+  "projects": [
+    {
+      "id": "kurzawa-phoenix",
+      "status": "published",
+      "cat": "PUB",
+      "title": {
+        "fr": "Kurzawa — Phoenix",
+        "en": "Kurzawa — Phoenix"
+      },
+      "client": "Layvin Kurzawa",
+      "agency": "",
+      "prod": "Pavlov Global",
+      "director": "",
+      "role": {
+        "fr": "Coordinateur de production",
+        "en": "Production Coordinator"
+      },
+      "year": 2026,
+      "releaseDate": "",
+      "featured": true,
+      "anonymous": false,
+      "anonLabel": {
+        "fr": "",
+        "en": ""
+      },
+      "insta": "https://www.instagram.com/p/Df4-Kdjjge0/",
+      "teaser": "",
+      "media": {
+        "videos": [
+          "kurzawa-phoenix"
+        ],
+        "photos": []
+      }
+    },
+    {
+      "id": "nike-nfl",
+      "status": "published",
+      "cat": "PUB",
+      "title": {
+        "fr": "Nike x NFL — Paris, attrape ça !",
+        "en": "Nike x NFL — Paris Exhibition Match teaser"
+      },
+      "client": "Nike x NFL",
+      "agency": "",
+      "prod": "Pavlov Global",
+      "director": "",
+      "role": {
+        "fr": "Coordinateur de production",
+        "en": "Production Coordinator"
+      },
+      "year": 2026,
+      "releaseDate": "",
+      "featured": true,
+      "anonymous": false,
+      "anonLabel": {
+        "fr": "",
+        "en": ""
+      },
+      "insta": "https://www.instagram.com/p/DfDC0U3DkQv/",
+      "teaser": "",
+      "media": {
+        "videos": [
+          "nike-nfl"
+        ],
+        "photos": []
+      }
+    },
+    {
+      "id": "mcdonalds-grimace",
+      "status": "published",
+      "cat": "PUB",
+      "title": {
+        "fr": "Le retour de Grimace",
+        "en": "The Return of Grimace"
+      },
+      "client": "McDonald's",
+      "agency": "",
+      "prod": "Cream Paris",
+      "director": "",
+      "role": {
+        "fr": "Assistant de production",
+        "en": "Production Assistant"
+      },
+      "year": 2025,
+      "releaseDate": "",
+      "featured": true,
+      "anonymous": false,
+      "anonLabel": {
+        "fr": "",
+        "en": ""
+      },
+      "insta": "https://www.instagram.com/p/DceAZshjXy4/",
+      "teaser": "",
+      "media": {
+        "videos": [
+          "mcdonalds-grimace"
+        ],
+        "photos": []
+      }
+    },
+    {
+      "id": "flamby-elian-leboncoin",
+      "status": "published",
+      "cat": "WEB",
+      "title": {
+        "fr": "Flamby x Elian — On a vendu des gâteaux sur Leboncoin",
+        "en": "Flamby x Elian — We sold cakes on Leboncoin"
+      },
+      "client": "Leboncoin",
+      "agency": "",
+      "prod": "Wake Up Production",
+      "director": "",
+      "role": {
+        "fr": "Directeur de production",
+        "en": "Line Producer"
+      },
+      "year": 2026,
+      "releaseDate": "",
+      "featured": true,
+      "anonymous": false,
+      "anonLabel": {
+        "fr": "",
+        "en": ""
+      },
+      "insta": "https://www.instagram.com/p/DfW7YGNDgEb/",
+      "teaser": "",
+      "media": {
+        "videos": [
+          "flamby-elian-leboncoin"
+        ],
+        "photos": []
+      }
+    },
+    {
+      "id": "sleeq-jhag",
+      "status": "published",
+      "cat": "PUB",
+      "title": {
+        "fr": "Juliette Has A Gun — 20 ans",
+        "en": "Juliette Has A Gun — 20 Years"
+      },
+      "client": "Juliette Has A Gun",
+      "agency": "Sleeq",
+      "prod": "Pavlov Global",
+      "director": "",
+      "role": {
+        "fr": "Coordinateur de production",
+        "en": "Production Coordinator"
+      },
+      "year": 2026,
+      "releaseDate": "",
+      "featured": false,
+      "anonymous": false,
+      "anonLabel": {
+        "fr": "",
+        "en": ""
+      },
+      "insta": "https://www.instagram.com/p/DfAlaN3jhBe/",
+      "teaser": "",
+      "media": {
+        "videos": [
+          "sleeq-jhag",
+          "sleeq-jhag-2",
+          "sleeq-jhag-3",
+          "sleeq-jhag-4"
+        ],
+        "photos": []
+      }
+    },
+    {
+      "id": "asics-zalando",
+      "status": "published",
+      "cat": "PUB",
+      "title": {
+        "fr": "Asics x Zalando",
+        "en": "Asics x Zalando"
+      },
+      "client": "Asics · Zalando",
+      "agency": "",
+      "prod": "Highsnobiety",
+      "director": "",
+      "role": {
+        "fr": "Directeur de production",
+        "en": "Line Producer"
+      },
+      "year": 2026,
+      "releaseDate": "",
+      "featured": false,
+      "anonymous": false,
+      "anonLabel": {
+        "fr": "",
+        "en": ""
+      },
+      "insta": "https://www.instagram.com/p/Dd_RhZMjk4M/",
+      "teaser": "",
+      "media": {
+        "videos": [
+          "asics-zalando"
+        ],
+        "photos": [
+          "asics-zalando-01",
+          "asics-zalando-02",
+          "asics-zalando-03",
+          "asics-zalando-04",
+          "asics-zalando-05",
+          "asics-zalando-06"
+        ]
+      }
+    },
+    {
+      "id": "inoxtag-echecs-2",
+      "status": "published",
+      "cat": "WEB",
+      "title": {
+        "fr": "Échecs 2 · Inoxtag x Wembanyama",
+        "en": "Chess 2 · Inoxtag x Wembanyama"
+      },
+      "client": "Inoxtag",
+      "agency": "",
+      "prod": "IDZ",
+      "director": "",
+      "role": {
+        "fr": "Assistant de production",
+        "en": "Production Assistant"
+      },
+      "year": 2025,
+      "releaseDate": "",
+      "featured": false,
+      "anonymous": false,
+      "anonLabel": {
+        "fr": "",
+        "en": ""
+      },
+      "insta": "https://www.instagram.com/p/DcjbJOGjtsR/",
+      "teaser": "",
+      "media": {
+        "videos": [
+          "inoxtag-echecs-2"
+        ],
+        "photos": []
+      }
+    },
+    {
+      "id": "joyca-trouve-le-cadavre-2",
+      "status": "published",
+      "cat": "WEB",
+      "title": {
+        "fr": "Trouve le cadavre 2",
+        "en": "Find the Body 2"
+      },
+      "client": "Joyca",
+      "agency": "",
+      "prod": "IDZ",
+      "director": "",
+      "role": {
+        "fr": "Assistant de production",
+        "en": "Production Assistant"
+      },
+      "year": 2025,
+      "releaseDate": "",
+      "featured": false,
+      "anonymous": false,
+      "anonLabel": {
+        "fr": "",
+        "en": ""
+      },
+      "insta": "https://www.instagram.com/p/DcgMpF9DglI/",
+      "teaser": "",
+      "media": {
+        "videos": [
+          "joyca-trouve-le-cadavre-2"
+        ],
+        "photos": []
+      }
+    },
+    {
+      "id": "psg",
+      "status": "published",
+      "cat": "PUB",
+      "title": {
+        "fr": "Paris Saint-Germain",
+        "en": "Paris Saint-Germain"
+      },
+      "client": "PSG",
+      "agency": "",
+      "prod": "Dix-Huit Productions",
+      "director": "",
+      "role": {
+        "fr": "Coordinateur de production",
+        "en": "Production Coordinator"
+      },
+      "year": 2026,
+      "releaseDate": "",
+      "featured": false,
+      "anonymous": false,
+      "anonLabel": {
+        "fr": "",
+        "en": ""
+      },
+      "insta": "",
+      "teaser": "",
+      "media": {
+        "videos": [
+          "psg"
+        ],
+        "photos": []
+      }
+    },
+    {
+      "id": "redbull-tour-de-rance",
+      "status": "published",
+      "cat": "PUB",
+      "title": {
+        "fr": "Red Bull — Tour de Rance",
+        "en": "Red Bull — Tour de Rance"
+      },
+      "client": "Red Bull x Le Vrai Bouseuh",
+      "agency": "",
+      "prod": "IDZ",
+      "director": "",
+      "role": {
+        "fr": "Assistant de production",
+        "en": "Production Assistant"
+      },
+      "year": 2025,
+      "releaseDate": "",
+      "featured": false,
+      "anonymous": false,
+      "anonLabel": {
+        "fr": "",
+        "en": ""
+      },
+      "insta": "https://www.instagram.com/p/DcgLNGcDvLg/",
+      "teaser": "",
+      "media": {
+        "videos": [
+          "redbull-tour-de-rance"
+        ],
+        "photos": []
+      }
+    },
+    {
+      "id": "warner-superman",
+      "status": "published",
+      "cat": "PUB",
+      "title": {
+        "fr": "Superman — Warner Bros",
+        "en": "Superman — Warner Bros"
+      },
+      "client": "Warner Bros",
+      "agency": "",
+      "prod": "IDZ",
+      "director": "",
+      "role": {
+        "fr": "Assistant de production",
+        "en": "Production Assistant"
+      },
+      "year": 2025,
+      "releaseDate": "",
+      "featured": false,
+      "anonymous": false,
+      "anonLabel": {
+        "fr": "",
+        "en": ""
+      },
+      "insta": "",
+      "teaser": "",
+      "media": {
+        "videos": [
+          "warner-superman"
+        ],
+        "photos": []
+      }
+    },
+    {
+      "id": "fc-versailles-kappa",
+      "status": "published",
+      "cat": "PUB",
+      "title": {
+        "fr": "FC Versailles x Kappa",
+        "en": "FC Versailles x Kappa"
+      },
+      "client": "FC Versailles x Kappa",
+      "agency": "",
+      "prod": "Pavlov Global",
+      "director": "",
+      "role": {
+        "fr": "Coordinateur de production",
+        "en": "Production Coordinator"
+      },
+      "year": 2026,
+      "releaseDate": "",
+      "featured": false,
+      "anonymous": false,
+      "anonLabel": {
+        "fr": "",
+        "en": ""
+      },
+      "insta": "https://www.instagram.com/p/DeCefwEjltv/",
+      "teaser": "",
+      "media": {
+        "videos": [],
+        "photos": [
+          "fc-versailles-kappa-01",
+          "fc-versailles-kappa-02",
+          "fc-versailles-kappa-03",
+          "fc-versailles-kappa-04",
+          "fc-versailles-kappa-05",
+          "fc-versailles-kappa-06",
+          "fc-versailles-kappa-07",
+          "fc-versailles-kappa-08",
+          "fc-versailles-kappa-09",
+          "fc-versailles-kappa-10",
+          "fc-versailles-kappa-11"
+        ]
+      }
+    },
+    {
+      "id": "david-lafarge-30-ans",
+      "status": "published",
+      "cat": "PUB",
+      "title": {
+        "fr": "David Lafarge, 30 ans — L'Immortel",
+        "en": "David Lafarge, 30 — L'Immortel"
+      },
+      "client": "David Lafarge",
+      "agency": "",
+      "prod": "Swap Production",
+      "director": "@la_.debrouille",
+      "role": {
+        "fr": "Directeur de production",
+        "en": "Line Producer"
+      },
+      "year": 2026,
+      "releaseDate": "",
+      "featured": false,
+      "anonymous": false,
+      "anonLabel": {
+        "fr": "",
+        "en": ""
+      },
+      "insta": "",
+      "teaser": "",
+      "media": {
+        "videos": [],
+        "photos": [
+          "david-lafarge-30-ans-01",
+          "david-lafarge-30-ans-02",
+          "david-lafarge-30-ans-03",
+          "david-lafarge-30-ans-04",
+          "david-lafarge-30-ans-05",
+          "david-lafarge-30-ans-06"
+        ]
+      }
+    },
+    {
+      "id": "domingo-popcorn",
+      "status": "published",
+      "cat": "WEB",
+      "title": {
+        "fr": "Domingo — Popcorn",
+        "en": "Domingo — Popcorn"
+      },
+      "client": "Domingo",
+      "agency": "",
+      "prod": "IDZ",
+      "director": "",
+      "role": {
+        "fr": "Assistant de production",
+        "en": "Production Assistant"
+      },
+      "year": 2025,
+      "releaseDate": "",
+      "featured": false,
+      "anonymous": false,
+      "anonLabel": {
+        "fr": "",
+        "en": ""
+      },
+      "insta": "https://www.instagram.com/p/DcwAq1ZDjBM/",
+      "teaser": "",
+      "media": {
+        "videos": [
+          "domingo-popcorn"
+        ],
+        "photos": []
+      }
+    },
+    {
+      "id": "vico-batzhair",
+      "status": "published",
+      "cat": "WEB",
+      "title": {
+        "fr": "Vico x Batzhair — La Battle des saveurs",
+        "en": "Vico x Batzhair — The Flavour Battle"
+      },
+      "client": "Vico x Batzhair",
+      "agency": "",
+      "prod": "IDZ",
+      "director": "",
+      "role": {
+        "fr": "Assistant de production",
+        "en": "Production Assistant"
+      },
+      "year": 2025,
+      "releaseDate": "",
+      "featured": false,
+      "anonymous": false,
+      "anonLabel": {
+        "fr": "",
+        "en": ""
+      },
+      "insta": "",
+      "teaser": "",
+      "media": {
+        "videos": [
+          "vico-batzhair"
+        ],
+        "photos": []
+      }
+    },
+    {
+      "id": "qui-est-avec-qui-charlie-haid",
+      "status": "published",
+      "cat": "WEB",
+      "title": {
+        "fr": "Qui est avec qui",
+        "en": "Qui est avec qui (Who's With Who)"
+      },
+      "client": "Charlie Haid",
+      "agency": "",
+      "prod": "Mothaiba",
+      "director": "",
+      "role": {
+        "fr": "Régisseur",
+        "en": "Location Manager"
+      },
+      "year": 2025,
+      "releaseDate": "",
+      "featured": false,
+      "anonymous": false,
+      "anonLabel": {
+        "fr": "",
+        "en": ""
+      },
+      "insta": "https://www.instagram.com/p/Dcd-KNIja1M/",
+      "teaser": "",
+      "media": {
+        "videos": [
+          "qui-est-avec-qui-charlie-haid-extrait"
+        ],
+        "photos": []
+      }
+    },
+    {
+      "id": "kronomuzik",
+      "status": "upcoming",
+      "cat": "CLIP",
+      "title": {
+        "fr": "Kronomuzik",
+        "en": "Kronomuzik"
+      },
+      "client": "Kronomuzik",
+      "agency": "",
+      "prod": "Orsoie",
+      "director": "",
+      "role": {
+        "fr": "Régisseur général",
+        "en": "Unit Manager"
+      },
+      "year": 2026,
+      "releaseDate": "2026-12-04",
+      "featured": false,
+      "anonymous": false,
+      "anonLabel": {
+        "fr": "",
+        "en": ""
+      },
+      "insta": "",
+      "teaser": "kronomuzik-teaser",
+      "media": {
+        "videos": [],
+        "photos": []
+      }
+    },
+    {
+      "id": "crocs-louane",
+      "status": "published",
+      "cat": "PUB",
+      "title": {
+        "fr": "Crocs x Louane",
+        "en": "Crocs x Louane"
+      },
+      "client": "Crocs",
+      "agency": "",
+      "prod": "Bagarre Production",
+      "director": "",
+      "role": {
+        "fr": "Assistant de production",
+        "en": "Production Assistant"
+      },
+      "year": 2025,
+      "releaseDate": "",
+      "featured": false,
+      "anonymous": false,
+      "anonLabel": {
+        "fr": "",
+        "en": ""
+      },
+      "insta": "https://www.instagram.com/p/DcgH5AjjsaD/",
+      "teaser": "",
+      "media": {
+        "videos": [
+          "crocs-louane"
+        ],
+        "photos": []
+      }
+    },
+    {
+      "id": "celio-normal-hit",
+      "status": "published",
+      "cat": "PUB",
+      "title": {
+        "fr": "Celio — Normal Hit",
+        "en": "Celio — Normal Hit"
+      },
+      "client": "Celio",
+      "agency": "",
+      "prod": "Creazip",
+      "director": "",
+      "role": {
+        "fr": "Coordinateur de production",
+        "en": "Production Coordinator"
+      },
+      "year": 2026,
+      "releaseDate": "",
+      "featured": false,
+      "anonymous": false,
+      "anonLabel": {
+        "fr": "",
+        "en": ""
+      },
+      "insta": "https://www.instagram.com/p/Dc3OLa1jnTn/",
+      "teaser": "",
+      "media": {
+        "videos": [
+          "celio-normal-hit"
+        ],
+        "photos": []
+      }
+    },
+    {
+      "id": "adobe-prompt-it",
+      "status": "published",
+      "cat": "PUB",
+      "title": {
+        "fr": "Adobe — Prompt-it!",
+        "en": "Adobe — Prompt-it!"
+      },
+      "client": "Adobe France",
+      "agency": "",
+      "prod": "Indépendant",
+      "director": "",
+      "role": {
+        "fr": "Cadreur backstage",
+        "en": "Behind-the-scenes Camera Operator"
+      },
+      "year": 2024,
+      "releaseDate": "",
+      "featured": false,
+      "anonymous": false,
+      "anonLabel": {
+        "fr": "",
+        "en": ""
+      },
+      "insta": "https://www.instagram.com/p/Dcdst9kjkwj/",
+      "teaser": "",
+      "media": {
+        "videos": [
+          "adobe-prompt-it"
+        ],
+        "photos": []
+      }
+    }
+  ]
+}

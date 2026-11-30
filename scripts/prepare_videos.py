@@ -3,7 +3,7 @@
 Préparation des vidéos du site (ffmpeg requis ; Pillow pour les aperçus à partir de photos).
 
 Sources : _sources/projets/<id>/videos/<nom>.mp4|.mov  et  _sources/projets/<id>/photos/<nom>.jpg
-Liste des médias de chaque projet : champ « media » de assets/js/projects.js.
+Liste des médias de chaque projet : champ « media » de data/projects.json.
 
 Pour chaque projet :
   /assets/video/<id>-preview.mp4         aperçu muet 8 s, 16/9, 720p (< 3 Mo visé)
@@ -20,14 +20,14 @@ Showreel (_sources/videos/showreel.mp4, monté par build_showreel.py) :
                                          si build_showreel.py l'a produite, sinon extrait du showreel)
   /assets/img/hero.webp                  image de repli du hero
 
-Projet « à venir » (upcoming dans projects.js) : seulement l'image fixe
+Projet « à venir » (upcoming dans data/projects.json) : seulement l'image fixe
   /assets/img/projets/<id>.webp  = l'image la plus lisible du teaser, éclaircie si besoin.
 Extrait (réglage « extrait » dans videos.json) : la vidéo du projet est un montage de
   moments choisis dans une source longue (jamais publiée telle quelle), timecodes « mm:ss.s ».
 
 Réglages par projet : /scripts/videos.json
 Usage :
-  py scripts/prepare_videos.py                 tous les projets de projects.js (saute ce qui est à jour)
+  py scripts/prepare_videos.py                 tous les projets de data/projects.json (saute ce qui est à jour)
   py scripts/prepare_videos.py nike-nfl        un seul projet (ou plusieurs ids)
   py scripts/prepare_videos.py showreel        le showreel uniquement
   py scripts/prepare_videos.py --force ...     tout régénérer
@@ -236,7 +236,7 @@ def load_projects() -> list[dict]:
     node = shutil.which("node") or r"C:\Program Files\nodejs\node.exe"
     r = subprocess.run([node, str(ROOT / "scripts" / "projects_json.mjs")], capture_output=True, text=True, encoding="utf-8")
     if r.returncode != 0:
-        die("Lecture de projects.js impossible :\n" + r.stderr)
+        die("Lecture de data/projects.json impossible :\n" + r.stderr)
     return json.loads(r.stdout)
 
 
@@ -321,7 +321,7 @@ def pick_photos(folder: Path, names: list[str], wanted: list[str]) -> list[Path]
                 if im.getexif().get(274, 1) in (5, 6, 7, 8):
                     w, h = h, w
                 return w > h
-        paths.sort(key=lambda p: not wide(p))  # tri stable : l'ordre de projects.js départage
+        paths.sort(key=lambda p: not wide(p))  # tri stable : l'ordre de data/projects.json départage
     except ImportError:
         pass
     return paths[:4]
@@ -529,7 +529,7 @@ def do_project(ff, probe, pid, proj, settings, base, cache, force) -> bool:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Prépare aperçus, vidéos et miniatures du site.")
-    ap.add_argument("ids", nargs="*", help="ids de projets (défaut : tous ceux de projects.js) ou « showreel »")
+    ap.add_argument("ids", nargs="*", help="ids de projets (défaut : tous ceux de data/projects.json) ou « showreel »")
     ap.add_argument("--force", action="store_true", help="régénère même si c'est à jour")
     ap.add_argument("--no-build", action="store_true", help="ne relance pas scripts/build.mjs")
     args = ap.parse_args()
@@ -552,7 +552,7 @@ def main() -> None:
                 changed = do_showreel(ff, probe, settings, cache, args.force)
             else:
                 if pid not in projects:
-                    print(f"\n[{pid}] absent de projects.js : préparé quand même (non affiché sur le site)")
+                    print(f"\n[{pid}] absent de data/projects.json : préparé quand même (non affiché sur le site)")
                 changed = do_project(ff, probe, pid, projects.get(pid), settings, base, cache, args.force)
             done += changed
         except RuntimeError:

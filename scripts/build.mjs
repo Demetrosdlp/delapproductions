@@ -72,10 +72,24 @@ const projectUrls = (p) => ({ fr: `/projets/${p.id}/`, en: `/en/projects/${p.id}
 // Tri « Par poste » (ordre par défaut de la page Réalisations, et de précédent / suivant) :
 // « à venir » en tête, puis rang du poste, puis du plus récent au plus ancien, puis titre A → Z
 const collator = (lang) => new Intl.Collator(lang === "en" ? "en" : "fr", { sensitivity: "base", numeric: true });
+const byKey = (a, b) => (b.dateKey || "").localeCompare(a.dateKey || "");
 const byRole = (lang) => (a, b) =>
   (b.upcoming ? 1 : 0) - (a.upcoming ? 1 : 0) || a.roleRank - b.roleRank ||
-  (b.year || 0) - (a.year || 0) || collator(lang).compare(a.title[lang] || a.title.fr, b.title[lang] || b.title.fr);
-const ORDERED = [...PROJECTS].sort(byRole("fr"));
+  byKey(a, b) || collator(lang).compare(a.title[lang] || a.title.fr, b.title[lang] || b.title.fr);
+// Tri par défaut (09/12, demande de Matteo) : « à venir » en tête, puis du plus récent au plus ancien
+// (mois de réalisation ; sinon l'année), puis titre A → Z
+const byDate = (lang) => (a, b) =>
+  (b.upcoming ? 1 : 0) - (a.upcoming ? 1 : 0) || byKey(a, b) ||
+  collator(lang).compare(a.title[lang] || a.title.fr, b.title[lang] || b.title.fr);
+const ORDERED = [...PROJECTS].sort(byDate("fr"));
+
+/* Date affichée : « Septembre 2026 » (mois de réalisation), sinon l'année seule */
+function dateLabel(p, lang, lower = false) {
+  if (!p.month) return p.year ? String(p.year) : "";
+  const d = new Date(p.month + "-15T12:00:00Z");
+  const s = new Intl.DateTimeFormat(lang === "fr" ? "fr-FR" : "en-GB", { month: "long", year: "numeric", timeZone: "UTC" }).format(d);
+  return lower && lang === "fr" ? s : s.charAt(0).toUpperCase() + s.slice(1);
+}
 
 const PERSON_ID = SITE + "/#matteo";
 
@@ -151,7 +165,7 @@ const T = {
       prod: "Production",
       role: "Mon rôle",
       release: "Sortie",
-      year: "Année",
+      year: "Date",
       insta: "Voir les crédits sur Instagram",
       photos: "Photos",
       films: "Films",
@@ -250,7 +264,7 @@ const T = {
       prod: "Production",
       role: "My role",
       release: "Release",
-      year: "Year",
+      year: "Date",
       insta: "See credits on Instagram",
       photos: "Photos",
       films: "Films",
@@ -381,7 +395,7 @@ const prodLabel = (p, lang) => (isIndependent(p.prod) ? (lang === "fr" ? "Indép
 const metaLines = (p, lang) => {
   const c = T[lang].card;
   const pro = [p.prod && `${c.prod} ${prodLabel(p, lang)}`, p.agency && `${c.agency} ${p.agency}`].filter(Boolean).join(" · ");
-  return { main: [p.client, p.year].filter(Boolean).join(" · "), pro };
+  return { main: [p.client, dateLabel(p, lang)].filter(Boolean).join(" · "), pro };
 };
 
 /* Carte : la vignette ouvre la fenêtre vidéo (lien vers le média si JS absent),
@@ -394,7 +408,7 @@ function card(p, lang, H = "h3", eager = false) {
   const meta = metaLines(p, lang);
   const page = projectUrls(p)[lang];
   const href = p.upcoming ? page : m.video || (m.photos[0] && m.photos[0].big) || m.preview || page;
-  const action = p.upcoming ? t.card.upcoming : m.video ? t.card.watch : m.photos.length ? t.card.photos : m.preview ? t.card.watch : t.card.details;
+  const action = p.upcoming ? t.card.upcoming : m.video || p.embedSrc ? t.card.watch : m.photos.length ? t.card.photos : m.preview ? t.card.watch : t.card.details;
   const release = upcomingLabels(p, lang);
   const data = p.upcoming ? {} : playerData(p, lang, m);
 
@@ -404,6 +418,9 @@ function card(p, lang, H = "h3", eager = false) {
   if (m.poster) {
     const s = m.size || { w: 1280, h: 720 };
     inner = `<img${attrs({ class: "card__poster", src: m.poster, alt: "", width: s.w, height: s.h, loading: eager ? "eager" : "lazy", fetchpriority: eager ? "high" : "", decoding: "async" })}>`;
+  }
+  if (!m.poster) {
+    inner = `<span class="cover-fallback" aria-hidden="true"><span class="cover-fallback__title">${esc(title)}</span></span>`;
   }
   if (m.preview) {
     inner += `<video${attrs({ src: m.preview, muted: true, playsinline: true, loop: true, preload: "none", "aria-hidden": "true", tabindex: "-1", disablepictureinpicture: true })}></video>`;
@@ -422,8 +439,8 @@ function card(p, lang, H = "h3", eager = false) {
       <a class="card__insta" href="${esc(p.insta)}" target="_blank" rel="noopener" aria-label="${esc(t.card.insta)} : ${esc(title)} ${esc(t.newTab)}" title="${esc(t.card.insta)}">${ICON_INSTA}</a>`
     : "";
 
-  const sortData = attrs({ "data-rank": p.roleRank, "data-year": p.year || "", "data-title": title, "data-client": p.client, "data-upcoming": p.upcoming ? "1" : "" });
-  return `    <article class="card${inner ? "" : " card--empty"}" data-cat="${esc(p.cat)}"${sortData}>
+  const sortData = attrs({ "data-rank": p.roleRank, "data-year": p.year || "", "data-date": p.dateKey, "data-title": title, "data-client": p.client, "data-upcoming": p.upcoming ? "1" : "" });
+  return `    <article class="card${m.poster ? "" : " card--empty"}" data-cat="${esc(p.cat)}"${sortData}>
       ${hit}
       <div class="card__body">
         <${H} class="card__title"><a href="${page}">${esc(title)}</a>${recDot}</${H}>
@@ -446,7 +463,7 @@ function playerData(p, lang, m) {
     "data-director": p.director,
     "data-release": release ? release.long : "",
     "data-role": p.role[lang] || p.role.fr,
-    "data-year": p.year,
+    "data-year": dateLabel(p, lang),
     "data-insta": p.insta,
     "data-poster": m.poster,
     "data-preview": m.preview,
@@ -626,7 +643,7 @@ function projectLd(p, lang, m, desc, url, ogImage) {
     image: ogImage,
     contributor: { "@type": "Role", roleName: role, contributor: { "@id": PERSON_ID, "@type": "Person", name: "Matteo Delaportas" } }
   };
-  if (p.year) work.dateCreated = String(p.year);
+  if (p.month || p.year) work.dateCreated = p.month || String(p.year);
   if (p.prod && !isIndependent(p.prod)) work.productionCompany = { "@type": "Organization", name: p.prod };
   if (p.client) work.sponsor = { "@type": "Organization", name: p.client };
   if (p.director) work.director = { "@type": "Person", name: p.director };
@@ -849,20 +866,20 @@ ${t.about.p.map((x) => `      <p>${esc(x)}</p>`).join("\n")}
 function projectsPage(lang) {
   const t = T[lang].projects;
   const cats = T[lang].cats;
-  const all = [...PROJECTS].sort(byRole(lang));
+  const all = [...PROJECTS].sort(byDate(lang));
   const n = all.length;
   const s = T[lang].sort;
   // groupes du tri par poste (« à venir » à part, en tête)
   const groups = [];
-  for (const p of all) {
+  for (const p of [...PROJECTS].sort(byRole(lang))) {
     const key = p.upcoming ? "upcoming" : String(p.roleRank);
     let g = groups.find((x) => x.key === key);
     if (!g) groups.push((g = { key, label: p.upcoming ? s.upcoming : p.role[lang] || p.role.fr, items: [] }));
     g.items.push(p);
   }
-  let k = 0;
-  const gridHtml = groups.map((g) => `  <h2 class="grid__group" data-group="${g.key}"><span>${esc(g.label)}</span> · <span class="grid__group-count">${g.items.length} ${esc(g.items.length > 1 ? t.many : t.one)}</span></h2>
-${g.items.map((p) => card(p, lang, "h3", k++ < 2)).join("\n")}`).join("\n");
+  // HTML statique trié par date ; les intertitres du tri « Par poste » sont là, cachés (main.js les place)
+  const gridHtml = groups.map((g) => `  <h2 class="grid__group" data-group="${g.key}" hidden><span>${esc(g.label)}</span> · <span class="grid__group-count">${g.items.length} ${esc(g.items.length > 1 ? t.many : t.one)}</span></h2>`).join("\n") +
+    "\n" + all.map((p, k) => card(p, lang, "h3", k < 2)).join("\n");
   const body = `<div class="page-head">
   <div class="container">
     <p class="eyebrow">${esc(t.eyebrow)}</p>
@@ -872,14 +889,14 @@ ${g.items.map((p) => card(p, lang, "h3", k++ < 2)).join("\n")}`).join("\n");
       <div class="sort">
         <label for="sort-select">${esc(s.label)}</label>
         <select id="sort-select" class="sort__select">
-          ${Object.entries(s.options).map(([v, l]) => `<option value="${v}"${v === "poste" ? " selected" : ""}>${esc(l)}</option>`).join("\n          ")}
+          ${Object.entries(s.options).map(([v, l]) => `<option value="${v}"${v === "recent" ? " selected" : ""}>${esc(l)}</option>`).join("\n          ")}
         </select>
       </div>
       <span class="filters__count" aria-live="polite" data-singular="${esc(t.one)}" data-plural="${esc(t.many)}"${attrs(Object.fromEntries(Object.entries(s.announce).map(([v, l]) => ["data-sorted-" + v, l])))}>${n} ${esc(n > 1 ? t.many : t.one)}</span>
     </div>
   </div>
 </div>
-<div class="grid grid--all" data-sort="poste">
+<div class="grid grid--all" data-sort="recent">
 ${gridHtml}
 </div>`;
   // images des deux premières vignettes (au-dessus de la ligne de flottaison) préchargées
@@ -896,8 +913,7 @@ function projectText(p, lang, m) {
   const fr = lang === "fr";
   // [libellé, accord du participe en français : "" masculin, "e" féminin, "s" pluriel]
   let kind;
-  if (p.upcoming) kind = fr ? ["Clip", ""] : ["Music video"];
-  else if (isExtract) kind = fr ? ["Émission", "e"] : ["Show"];
+  if (isExtract) kind = fr ? ["Émission", "e"] : ["Show"];
   else if (nFilms > 1) kind = fr ? [`Série de ${nFilms} films`, "e"] : [`Series of ${nFilms} films`];
   else if (nFilms && nPhotos) kind = fr ? ["Film et série photo", "s"] : ["Film and photo series"];
   else if (nPhotos && !nFilms) kind = fr ? ["Série photo", "e"] : ["Photo series"];
@@ -909,7 +925,7 @@ function projectText(p, lang, m) {
   if (p.agency) s1 += fr ? `, avec l'agence ${p.agency}` : `, with the agency ${p.agency}`;
   if (isIndependent(p.prod)) s1 += fr ? ", en production indépendante" : ", independent production";
   else if (p.prod) s1 += fr ? `, produit${kind[1]} par ${p.prod}` : `, produced by ${p.prod}`;
-  if (p.year) s1 += ` (${p.year})`;
+  if (p.month || p.year) s1 += ` (${dateLabel(p, lang, true)})`;
   parts.push(s1 + ".");
   if (p.director) parts.push(fr ? `Réalisation : ${p.director}.` : `Directed by ${p.director}.`);
   const r = role.toLowerCase();
@@ -971,11 +987,23 @@ ${m.videos.slice(1).map((v, k) => `        <li><video${attrs({ src: v.src, poste
       </ul>
     </section>`;
     }
+  } else if (p.embedSrc && !p.upcoming) {
+    mediaHtml = `<div class="project__player project__embed">
+      ${corners()}
+      <iframe${attrs({ src: p.embedSrc, title: `${tp.film} : ${title}`, width: 1280, height: 720, loading: "lazy", allow: "autoplay; fullscreen; picture-in-picture; encrypted-media", allowfullscreen: true, referrerpolicy: "strict-origin-when-cross-origin" })}></iframe>
+    </div>`;
   } else if (m.poster) {
     const sz = m.size || { w: 1280, h: 720 };
     mediaHtml = `<div class="project__player">
       ${corners()}
       <img${attrs({ src: m.poster, alt: `${tp.poster} : ${title}`, width: sz.w, height: sz.h, fetchpriority: "high" })}>${release ? `
+      <span class="card__badge">${esc(release.badge)}</span>` : ""}
+    </div>`;
+  } else if (!m.photos.length) {
+    // pas encore d'image : couverture de secours (DA Viseur), jamais une case vide
+    mediaHtml = `<div class="project__player project__fallback">
+      ${corners()}
+      <span class="cover-fallback" aria-hidden="true"><span class="cover-fallback__title">${esc(title)}</span></span>${release ? `
       <span class="card__badge">${esc(release.badge)}</span>` : ""}
     </div>`;
   }
@@ -996,14 +1024,14 @@ ${m.photos.map((ph, k) => `        <li><a${attrs({ href: ph.big, ...data, "data-
     <nav class="breadcrumb" aria-label="${lang === "fr" ? "Fil d'Ariane" : "Breadcrumb"}">
       <ol><li><a href="${PAGES.home[lang]}">${esc(tp.home)}</a></li><li><a href="${PAGES.projects[lang]}">${esc(tp.work)}</a></li><li aria-current="page">${esc(title)}</li></ol>
     </nav>
-    <p class="eyebrow">${esc(t.cats[p.cat] || p.cat)}${p.year ? ` · ${p.year}` : ""}</p>
+    <p class="eyebrow">${esc(t.cats[p.cat] || p.cat)}${dateLabel(p, lang) ? ` · ${esc(dateLabel(p, lang))}` : ""}</p>
     <h1 class="project__title">${esc(title)}</h1>
   </div>
   <div class="container project__media">
     ${mediaHtml}
   </div>
   <div class="container project__info">
-    <dl class="project__meta">${row("client", p.client)}${row("agency", p.agency)}${row("prod", prodLabel(p, lang))}${row("director", p.director)}${row("role", role, "is-role")}${row("year", p.year)}${release && release.long ? row("release", release.long) : ""}</dl>
+    <dl class="project__meta">${row("client", p.client)}${row("agency", p.agency)}${row("prod", prodLabel(p, lang))}${row("director", p.director)}${row("role", role, "is-role")}${row("year", dateLabel(p, lang))}${release && release.long ? row("release", release.long) : ""}</dl>
     <div class="project__text">
 ${text.map((x) => `      <p>${esc(x)}</p>`).join("\n")}${p.insta ? `
       <p><a class="link-arrow" href="${esc(p.insta)}" target="_blank" rel="noopener">${esc(tp.insta)} <span aria-hidden="true">→</span><span class="visually-hidden"> ${esc(t.newTab)}</span></a></p>` : ""}

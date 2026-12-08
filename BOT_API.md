@@ -5,8 +5,11 @@ Chaque modification est un commit sur `main` ; GitHub Actions valide le fichier,
 site et le publie (2 à 3 minutes). Si le fichier est invalide, rien n'est publié et le run
 « Publier le site » est en échec dans l'onglet Actions, avec le message d'erreur.
 
-Le bot ne touche **jamais** aux vidéos ni aux images : elles sont publiées depuis le PC
-(`scripts/publier_en_attente.py`).
+Le bot ne touche **jamais** aux vidéos hébergées : elles sont publiées depuis le PC
+(`scripts/publier_en_attente.py`). Seule exception (09/12) : l'**image de couverture**
+`assets/img/projets/<id>.webp` (1280 × 720, WebP, sans métadonnées), déposée depuis le desk après
+l'aperçu et le clic « Publier » de Matteo. Sans image, le site affiche une couverture de secours
+(fond sombre, coins orange, titre).
 
 ## Accès
 

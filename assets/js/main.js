@@ -379,7 +379,7 @@
   });
 
   /* ---------- Page Réalisations : filtres + tri (combinés, reflétés dans l'URL) ----------
-     Le HTML statique est trié « Par poste » ; le JS ne fait que réordonner les cartes existantes. */
+     Le HTML statique est trié du plus récent au plus ancien (09/12) ; le JS ne fait que réordonner les cartes. */
   var filterBar = doc.querySelector(".filters");
   var grid = doc.querySelector(".grid--all");
   if (filterBar && grid) {
@@ -392,15 +392,17 @@
     var coll = new Intl.Collator(lang, { sensitivity: "base", numeric: true });
     var SORTS = ["poste", "recent", "ancien", "az", "client"];
     var CATS = { ALL: "", PUB: "pub", WEB: "web", CLIP: "clip" };
-    var cur = { sort: "poste", cat: "ALL" };
+    var DEFAUT = "recent";
+    var cur = { sort: DEFAUT, cat: "ALL" };
     var d = function (c, k) { return c.dataset[k] || ""; };
-    var yr = function (c) { return parseInt(d(c, "year"), 10) || 0; };
+    // date de réalisation « 2026-09 » (sinon « 2026-00 ») → nombre comparable ; inconnue → 0
+    var yr = function (c) { var k = d(c, "date") || (d(c, "year") ? d(c, "year") + "-00" : ""); return parseInt(k.replace("-", ""), 10) || 0; };
     var byTitle = function (a, b) { return coll.compare(d(a, "title"), d(b, "title")); };
     var CMP = {
       poste: function (a, b) { return d(a, "rank") - d(b, "rank") || yr(b) - yr(a) || byTitle(a, b); },
       recent: function (a, b) { return yr(b) - yr(a) || byTitle(a, b); },
       // année inconnue : en fin de liste
-      ancien: function (a, b) { return (yr(a) || 9999) - (yr(b) || 9999) || byTitle(a, b); },
+      ancien: function (a, b) { return (yr(a) || 999999) - (yr(b) || 999999) || byTitle(a, b); },
       az: byTitle,
       client: function (a, b) { return coll.compare(d(a, "client"), d(b, "client")) || yr(b) - yr(a) || byTitle(a, b); }
     };
@@ -446,7 +448,7 @@
 
     var writeUrl = function () {
       var q = new URLSearchParams(location.search);
-      if (cur.sort === "poste") q.delete("tri"); else q.set("tri", cur.sort);
+      if (cur.sort === DEFAUT) q.delete("tri"); else q.set("tri", cur.sort);
       if (cur.cat === "ALL") q.delete("cat"); else q.set("cat", CATS[cur.cat]);
       var s = q.toString();
       history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash);
@@ -457,7 +459,7 @@
     if (SORTS.indexOf(q0.get("tri")) >= 0) cur.sort = q0.get("tri");
     var c0 = (q0.get("cat") || "").toLowerCase();
     Object.keys(CATS).forEach(function (k) { if (CATS[k] && CATS[k] === c0) cur.cat = k; });
-    if (cur.sort !== "poste" || cur.cat !== "ALL") apply(false);
+    if (cur.sort !== DEFAUT || cur.cat !== "ALL") apply(false);
 
     buttons.forEach(function (b) {
       b.addEventListener("click", function () { cur.cat = b.dataset.filter; apply(true); writeUrl(); });

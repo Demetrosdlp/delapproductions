@@ -683,6 +683,37 @@
         ],
         "photos": []
       }
+    },
+    {
+      "id": "point-p-elles-reussissent-dans-la-boite",
+      "status": "upcoming",
+      "cat": "PUB",
+      "title": {
+        "fr": "Elles réussissent dans la boîte",
+        "en": ""
+      },
+      "client": "Point P",
+      "agency": "",
+      "prod": "Unoeilsurtout",
+      "director": "",
+      "role": {
+        "fr": "Directeur de production",
+        "en": "Line Producer"
+      },
+      "year": 2026,
+      "releaseDate": "",
+      "featured": false,
+      "anonymous": false,
+      "anonLabel": {
+        "fr": "",
+        "en": ""
+      },
+      "insta": "",
+      "teaser": "",
+      "media": {
+        "videos": [],
+        "photos": []
+      }
     }
   ]
 }

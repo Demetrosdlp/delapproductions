@@ -714,6 +714,37 @@
         "videos": [],
         "photos": []
       }
+    },
+    {
+      "id": "capcom-monster-hunter-wilds-x-adeline-chetail",
+      "status": "upcoming",
+      "cat": "PUB",
+      "title": {
+        "fr": "Monster Hunter Wilds x Adeline Chetail",
+        "en": ""
+      },
+      "client": "Capcom",
+      "agency": "",
+      "prod": "",
+      "director": "",
+      "role": {
+        "fr": "Directeur de production",
+        "en": "Line Producer"
+      },
+      "year": 2026,
+      "releaseDate": "",
+      "featured": false,
+      "anonymous": false,
+      "anonLabel": {
+        "fr": "",
+        "en": ""
+      },
+      "insta": "",
+      "teaser": "",
+      "media": {
+        "videos": [],
+        "photos": []
+      }
     }
   ]
 }

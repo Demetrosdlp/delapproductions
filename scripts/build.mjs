@@ -468,6 +468,7 @@ function playerData(p, lang, m) {
     "data-poster": m.poster,
     "data-preview": m.preview,
     "data-video": m.video,
+    "data-embed": p.upcoming ? "" : p.embedSrc,      // lecteur YouTube / Vimeo (09/12)
     "data-videos": m.videos.map((v) => v.src).join("|"),
     "data-frames": m.videos.map((v) => v.frame).join("|"),
     "data-audios": m.videos.map((v) => (hasAudio(v.src) ? "1" : "0")).join("|"),

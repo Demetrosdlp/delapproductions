@@ -642,6 +642,14 @@
       showPhoto(start, false);
     } else if (state.videos.length) {
       showVideo(0, false);
+    } else if (data.embed && (data.embed.indexOf("https://www.youtube-nocookie.com/embed/") === 0 || data.embed.indexOf("https://player.vimeo.com/video/") === 0)) {
+      // clip hébergé sur YouTube / Vimeo : lecteur intégré, lancé au clic (09/12)
+      mMedia.className = "modal__media modal__media--embed";
+      mMedia.appendChild(el("iframe", {
+        src: data.embed + (data.embed.indexOf("?") < 0 ? "?" : "&") + "autoplay=1",
+        title: data.title || "", allow: "autoplay; fullscreen; picture-in-picture; encrypted-media",
+        allowfullscreen: "true", referrerpolicy: "strict-origin-when-cross-origin"
+      }));
     } else if (state.photos.length) {
       showPhoto(0, false);
     } else if (data.preview) {
@@ -730,7 +738,7 @@
     var d = node.dataset;
     return { title: d.title, client: d.client, agency: d.agency, director: d.director, prod: d.prod, role: d.role, year: d.year,
              release: d.release, insta: d.insta, start: d.start, audios: d.audios,
-             poster: d.poster, preview: d.preview, video: d.video,
+             poster: d.poster, preview: d.preview, video: d.video, embed: d.embed,
              videos: d.videos, frames: d.frames, photos: d.photos, thumbs: d.thumbs };
   }
 

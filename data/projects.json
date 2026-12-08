@@ -776,6 +776,37 @@
         "videos": [],
         "photos": []
       }
+    },
+    {
+      "id": "fnac-x-acer-fnac-x-acer-2",
+      "status": "upcoming",
+      "cat": "PUB",
+      "title": {
+        "fr": "Fnac x Acer",
+        "en": ""
+      },
+      "client": "Fnac x Acer",
+      "agency": "",
+      "prod": "Cinemode Production",
+      "director": "",
+      "role": {
+        "fr": "Coordinateur de production",
+        "en": "Production Coordinator"
+      },
+      "year": 2026,
+      "releaseDate": "",
+      "featured": false,
+      "anonymous": false,
+      "anonLabel": {
+        "fr": "",
+        "en": ""
+      },
+      "insta": "",
+      "teaser": "",
+      "media": {
+        "videos": [],
+        "photos": []
+      }
     }
   ]
 }

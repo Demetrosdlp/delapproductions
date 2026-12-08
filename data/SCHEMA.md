@@ -31,6 +31,8 @@ L'ordre des projets dans la liste n'a pas d'importance (le site trie lui-même).
 | `role` | objet | oui | `{ "fr": "…", "en": "…" }`, rôle FR parmi la liste ci-dessous (EN complété automatiquement si vide) |
 | `year` | nombre ou `null` | non | ex. `2026` ; `null` = non affiché |
 | `releaseDate` | texte | non | `"AAAA-MM-JJ"` ou `""` |
+| `month` | texte | non | mois de réalisation (1er jour de tournage), `"AAAA-MM"` ou `""` : affiché « Septembre 2026 » à la place de l'année, et sert au tri du plus récent au plus ancien |
+| `embed` | texte | non | lien YouTube ou Vimeo de la vidéo publiée : lecteur intégré sur la page du projet (si aucune vidéo hébergée sur le site) |
 | `featured` | booléen | non | `true` = mis en avant sur l'accueil (4 au plus) |
 | `anonymous` | booléen | non | `true` = projet confidentiel (voir plus bas) |
 | `anonLabel` | objet ou texte | si `anonymous` | `{ "fr": "Projet pub · Marque de luxe", "en": "Ad project · Luxury brand" }` |

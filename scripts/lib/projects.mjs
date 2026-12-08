@@ -30,6 +30,20 @@ export const ROLES = {
 };
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
+
+/* Lien YouTube ou Vimeo (champ « embed ») → adresse du lecteur intégré, ou "" si le lien n'est pas reconnu.
+   YouTube passe par youtube-nocookie.com (pas de cookie tant que la vidéo n'est pas lancée). */
+export function embedSrc(url) {
+  const u = String(url || "").trim();
+  let m = /^https:\/\/(?:www\.|m\.)?youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)([\w-]{11})/.exec(u) ||
+    /^https:\/\/youtu\.be\/([\w-]{11})/.exec(u);
+  if (m) return `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0`;
+  m = /^https:\/\/(?:www\.)?vimeo\.com\/(?:video\/)?(\d+)(?:\/([0-9a-f]+))?/.exec(u) ||
+    /^https:\/\/player\.vimeo\.com\/video\/(\d+)(?:\?h=([0-9a-f]+))?/.exec(u);
+  if (m) return `https://player.vimeo.com/video/${m[1]}${m[2] ? `?h=${m[2]}&` : "?"}dnt=1`;
+  return "";
+}
 
 export class ProjectsError extends Error {
   constructor(problems) {
@@ -80,9 +94,11 @@ export function validate(doc) {
     if (!CATS.includes(p.cat)) bad(`cat « ${p.cat} » invalide (valeurs : ${CATS.join(", ")})`);
     if (!isLang(p.title) || !p.title.fr.trim()) bad("title.fr obligatoire (title = { fr, en })");
     if (!isLang(p.role) || !ROLES[p.role.fr]) bad(`role.fr « ${p.role && p.role.fr} » invalide (valeurs : ${Object.keys(ROLES).join(", ")})`);
-    for (const k of ["client", "agency", "prod", "director", "insta", "teaser", "releaseDate"]) {
+    for (const k of ["client", "agency", "prod", "director", "insta", "teaser", "releaseDate", "month", "embed"]) {
       if (p[k] !== undefined && !isStr(p[k])) bad(`${k} doit être une chaîne (vide si inconnu)`);
     }
+    if (p.month && !MONTH.test(p.month)) bad(`month « ${p.month} » invalide (mois de réalisation, format AAAA-MM, ou vide)`);
+    if (p.embed && !embedSrc(p.embed)) bad(`embed « ${p.embed} » : lien YouTube ou Vimeo attendu`);
     if (p.year !== undefined && p.year !== null && !(Number.isInteger(p.year) && p.year >= 1990 && p.year <= 2100)) bad(`year « ${p.year} » invalide (nombre comme 2026, ou null)`);
     if (p.releaseDate) {
       const d = new Date(p.releaseDate + "T12:00:00Z");
@@ -109,7 +125,10 @@ export function validate(doc) {
 /* Projet prêt pour le build : champs par défaut, rang du poste, chemins des médias, anonymisation */
 export function normalize(p) {
   const q = JSON.parse(JSON.stringify(p));
-  for (const k of ["client", "agency", "prod", "director", "insta", "teaser", "releaseDate"]) q[k] = q[k] || "";
+  for (const k of ["client", "agency", "prod", "director", "insta", "teaser", "releaseDate", "month", "embed"]) q[k] = q[k] || "";
+  q.embedSrc = embedSrc(q.embed);
+  // clé de tri par date : mois de réalisation, sinon l'année seule (« 2025-00 »), sinon rien
+  q.dateKey = q.month || (q.year ? `${q.year}-00` : "");
   q.title = { fr: q.title.fr, en: q.title.en || q.title.fr };
   const [roleEn, rank] = ROLES[q.role.fr];
   q.role = { fr: q.role.fr, en: q.role.en || roleEn };
@@ -126,7 +145,7 @@ export function normalize(p) {
     // projet confidentiel : ni client, ni prod, ni image identifiable, ni lien
     const l = typeof q.anonLabel === "string" ? { fr: q.anonLabel, en: q.anonLabel } : q.anonLabel || {};
     q.title = { fr: l.fr, en: l.en || l.fr };
-    q.client = q.agency = q.prod = q.director = q.insta = q.teaser = "";
+    q.client = q.agency = q.prod = q.director = q.insta = q.teaser = q.embed = q.embedSrc = "";
     q.media = { videos: [], photos: [] };
     q.poster = q.preview = q.video = "";
   }

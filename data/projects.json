@@ -32,7 +32,8 @@
           "kurzawa-phoenix"
         ],
         "photos": []
-      }
+      },
+      "month": "2026-10"
     },
     {
       "id": "nike-nfl",
@@ -65,7 +66,8 @@
           "nike-nfl"
         ],
         "photos": []
-      }
+      },
+      "month": "2026-10"
     },
     {
       "id": "mcdonalds-grimace",
@@ -98,7 +100,8 @@
           "mcdonalds-grimace"
         ],
         "photos": []
-      }
+      },
+      "month": "2025-04"
     },
     {
       "id": "flamby-elian-leboncoin",
@@ -131,7 +134,8 @@
           "flamby-elian-leboncoin"
         ],
         "photos": []
-      }
+      },
+      "month": "2026-09"
     },
     {
       "id": "sleeq-jhag",
@@ -167,7 +171,8 @@
           "sleeq-jhag-4"
         ],
         "photos": []
-      }
+      },
+      "month": "2026-07"
     },
     {
       "id": "asics-zalando",
@@ -415,7 +420,8 @@
           "fc-versailles-kappa-10",
           "fc-versailles-kappa-11"
         ]
-      }
+      },
+      "month": "2026-08"
     },
     {
       "id": "david-lafarge-30-ans",
@@ -453,7 +459,8 @@
           "david-lafarge-30-ans-05",
           "david-lafarge-30-ans-06"
         ]
-      }
+      },
+      "month": "2026-11"
     },
     {
       "id": "domingo-popcorn",
@@ -519,7 +526,8 @@
           "vico-batzhair"
         ],
         "photos": []
-      }
+      },
+      "month": "2025-07"
     },
     {
       "id": "qui-est-avec-qui-charlie-haid",
@@ -537,7 +545,7 @@
         "fr": "Régisseur",
         "en": "Location Manager"
       },
-      "year": 2025,
+      "year": 2026,
       "releaseDate": "",
       "featured": false,
       "anonymous": false,
@@ -552,7 +560,8 @@
           "qui-est-avec-qui-charlie-haid-extrait"
         ],
         "photos": []
-      }
+      },
+      "month": "2026-01"
     },
     {
       "id": "kronomuzik",
@@ -583,7 +592,8 @@
       "media": {
         "videos": [],
         "photos": []
-      }
+      },
+      "month": "2026-09"
     },
     {
       "id": "crocs-louane",
@@ -713,7 +723,8 @@
       "media": {
         "videos": [],
         "photos": []
-      }
+      },
+      "month": "2026-06"
     },
     {
       "id": "capcom-monster-hunter-wilds-x-adeline-chetail",
@@ -744,7 +755,8 @@
       "media": {
         "videos": [],
         "photos": []
-      }
+      },
+      "month": "2026-11"
     },
     {
       "id": "fnac-x-acer-fnac-x-acer",
@@ -775,7 +787,8 @@
       "media": {
         "videos": [],
         "photos": []
-      }
+      },
+      "month": "2026-09"
     }
   ]
 }

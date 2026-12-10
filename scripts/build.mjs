@@ -407,7 +407,7 @@ function card(p, lang, H = "h3", eager = false) {
   const role = p.role[lang] || p.role.fr;
   const meta = metaLines(p, lang);
   const page = projectUrls(p)[lang];
-  const href = p.upcoming ? page : m.video || (m.photos[0] && m.photos[0].big) || m.preview || page;
+  const href = p.upcoming ? page : m.video || (m.photos[0] && m.photos[0].big) || (p.embed ? page : m.preview) || page;
   const action = p.upcoming ? t.card.upcoming : m.video || p.embedSrc ? t.card.watch : m.photos.length ? t.card.photos : m.preview ? t.card.watch : t.card.details;
   const release = upcomingLabels(p, lang);
   const data = p.upcoming ? {} : playerData(p, lang, m);

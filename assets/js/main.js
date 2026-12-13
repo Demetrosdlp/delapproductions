@@ -391,7 +391,7 @@
     var lang = html.lang === "en" ? "en" : "fr";
     var coll = new Intl.Collator(lang, { sensitivity: "base", numeric: true });
     var SORTS = ["poste", "recent", "ancien", "az", "client"];
-    var CATS = { ALL: "", PUB: "pub", WEB: "web", CLIP: "clip" };
+    var CATS = { ALL: "", PUB: "pub", WEB: "web", CLIP: "clip", TV: "tv" };
     var DEFAUT = "recent";
     var cur = { sort: DEFAUT, cat: "ALL" };
     var d = function (c, k) { return c.dataset[k] || ""; };

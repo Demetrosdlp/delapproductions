@@ -18,7 +18,7 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 export const DATA_FILE = path.join(ROOT, "data", "projects.json");
 
 export const STATUSES = ["published", "upcoming", "hidden"];
-export const CATS = ["PUB", "WEB", "CLIP"];
+export const CATS = ["PUB", "WEB", "CLIP", "TV"];
 // Rôles autorisés : libellé FR -> [libellé EN, rang pour le tri « Par poste »]
 export const ROLES = {
   "Directeur de production": ["Line Producer", 1],

@@ -58,8 +58,9 @@ const LOGOS = [
   // ["louboutin", "Louboutin"],                    // en attente d'un SVG
 ];
 
-// Filtres de la page Projets. Pour ajouter les clips plus tard : ajouter "CLIP" ici.
-const FILTERS = ["ALL", "PUB", "WEB", "CLIP"];
+// Filtres de la page Projets. Un filtre n'apparaît que si au moins un projet de cette catégorie est affiché
+// (13/12 : catégorie « TV » ajoutée, visible dès le premier projet TV).
+const FILTERS = ["ALL", "PUB", "WEB", "CLIP", "TV"];
 
 const PAGES = {
   home: { fr: "/", en: "/en/" },
@@ -104,7 +105,7 @@ const T = {
     menuClose: "Fermer le menu",
     homeLabel: "Matteo Delaportas, accueil",
     nav: { projects: "Projets", about: "À propos", contact: "Contact" },
-    cats: { PUB: "Pub", WEB: "Créateurs", CLIP: "Clip", ALL: "Tous" },
+    cats: { PUB: "Pub", WEB: "Créateurs", CLIP: "Clip", TV: "TV", ALL: "Tous" },
     filterLabels: { CLIP: "Clips" },
     sort: {
       label: "Trier par",
@@ -203,7 +204,7 @@ const T = {
     menuClose: "Close menu",
     homeLabel: "Matteo Delaportas, home",
     nav: { projects: "Projects", about: "About", contact: "Contact" },
-    cats: { PUB: "Ad", WEB: "Creators", CLIP: "Music video", ALL: "All" },
+    cats: { PUB: "Ad", WEB: "Creators", CLIP: "Music video", TV: "TV", ALL: "All" },
     filterLabels: { CLIP: "Music videos" },
     sort: {
       label: "Sort by",
@@ -886,7 +887,7 @@ function projectsPage(lang) {
     <p class="eyebrow">${esc(t.eyebrow)}</p>
     <h1>${esc(t.h1)}</h1>
     <div class="filters" role="group" aria-label="${esc(t.filtersLabel)}">
-      ${FILTERS.map((f) => `<button type="button" class="filter" data-filter="${f}" aria-pressed="${f === "ALL"}">${esc(T[lang].filterLabels[f] || cats[f])}</button>`).join("\n      ")}
+      ${FILTERS.filter((f) => f === "ALL" || PROJECTS.some((p) => p.cat === f)).map((f) => `<button type="button" class="filter" data-filter="${f}" aria-pressed="${f === "ALL"}">${esc(T[lang].filterLabels[f] || cats[f])}</button>`).join("\n      ")}
       <div class="sort">
         <label for="sort-select">${esc(s.label)}</label>
         <select id="sort-select" class="sort__select">
@@ -920,6 +921,7 @@ function projectText(p, lang, m) {
   else if (nPhotos && !nFilms) kind = fr ? ["Série photo", "e"] : ["Photo series"];
   else if (p.cat === "PUB") kind = fr ? ["Film publicitaire", ""] : ["Commercial"];
   else if (p.cat === "CLIP") kind = fr ? ["Clip", ""] : ["Music video"];
+  else if (p.cat === "TV") kind = fr ? ["Émission TV", "e"] : ["TV show"];
   else kind = fr ? ["Contenu vidéo", ""] : ["Video content"];
   const parts = [];
   let s1 = `${kind[0]} ${fr ? "pour" : "for"} ${p.client}`;

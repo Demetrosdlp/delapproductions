@@ -518,6 +518,7 @@ function header(lang, page, overlay, urls) {
     <nav id="nav" class="nav" aria-label="${esc(t.navLabel)}">
       <ul class="nav__list">
         <li><a class="nav__link" href="${PAGES.projects[lang]}"${page === "projects" ? ' aria-current="page"' : ""}>${esc(t.nav.projects)}</a></li>
+        <li><a class="nav__link" href="${PAGES.com[lang]}"${page === "com" ? ' aria-current="page"' : ""}>${esc(t.comPage.link)}</a></li>
         <li><a class="nav__link" href="${home}#apropos">${esc(t.nav.about)}</a></li>
         <li><a class="nav__link" href="${home}#contact">${esc(t.nav.contact)}</a></li>
       </ul>

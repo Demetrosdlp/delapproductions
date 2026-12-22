@@ -144,7 +144,7 @@ html.is-locked { overflow: hidden; }
 .nav__list { display: flex; align-items: center; gap: 4px; }
 .nav__link {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
-  color: var(--text); text-decoration: none; font-weight: 500; font-size: .9375rem;
+  color: var(--text); text-decoration: none; font-weight: 500; font-size: .9375rem; white-space: nowrap;
 }
 .nav__link:hover, .nav__link[aria-current="page"] { color: var(--accent); }
 

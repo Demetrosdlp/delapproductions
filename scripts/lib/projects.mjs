@@ -27,7 +27,7 @@ export const ROLES = {
   "Régisseur": ["Location Manager", 4],
   "Assistant de production": ["Production Assistant", 5],
   "Cadreur backstage": ["Behind-the-scenes Camera Operator", 6],
-  "Chargé de production 360°": ["360° Production Manager", 7]
+  "Chargé de production 360° et social media, selon les campagnes": ["360° Production and Social Media Manager, depending on the campaign", 7]
 };
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;

@@ -50,7 +50,7 @@ L'ordre des projets dans la liste n'a pas d'importance (le site trie lui-même).
 | Régisseur | Location Manager | 4 |
 | Assistant de production | Production Assistant | 5 |
 | Cadreur backstage | Behind-the-scenes Camera Operator | 6 |
-| Chargé de production 360° | 360° Production Manager | 7 |
+| Chargé de production 360° et social media, selon les campagnes | 360° Production and Social Media Manager, depending on the campaign | 7 |
 
 Le rang (`roleRank`) est **calculé** par le build à partir de `role.fr` : il n'est pas stocké.
 Ne jamais écrire « stagiaire » : le rôle est « Assistant de production ».

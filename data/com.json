@@ -1,0 +1,250 @@
+{
+  "groups": [
+    {
+      "id": "conceptory",
+      "title": {
+        "fr": "Agence Conceptory",
+        "en": "Conceptory agency"
+      },
+      "role": {
+        "fr": "Chargé de production 360°",
+        "en": "360° Production Manager"
+      },
+      "projects": [
+        {
+          "id": "goliath-dominos",
+          "title": {
+            "fr": "Goliath x Domino's",
+            "en": ""
+          },
+          "sub": {
+            "fr": "Triominos",
+            "en": ""
+          },
+          "photos": [],
+          "embed": "https://www.youtube.com/watch?v=bAM-zYrbI44"
+        },
+        {
+          "id": "upsa-nourished",
+          "title": {
+            "fr": "UPSA x Nourished",
+            "en": ""
+          },
+          "sub": {
+            "fr": "Le nouveau pouvoir des couleurs",
+            "en": ""
+          },
+          "photos": [],
+          "embed": ""
+        },
+        {
+          "id": "pileje",
+          "title": {
+            "fr": "PiLeJe",
+            "en": ""
+          },
+          "sub": {
+            "fr": "Ma santé passe par mes microbiotes",
+            "en": ""
+          },
+          "photos": [],
+          "embed": ""
+        },
+        {
+          "id": "nocciolata",
+          "title": {
+            "fr": "Nocciolata",
+            "en": ""
+          },
+          "sub": {
+            "fr": "",
+            "en": ""
+          },
+          "photos": [],
+          "embed": ""
+        },
+        {
+          "id": "arthur-martin",
+          "title": {
+            "fr": "Arthur Martin",
+            "en": ""
+          },
+          "sub": {
+            "fr": "Le safran",
+            "en": "Saffron"
+          },
+          "photos": [],
+          "embed": ""
+        }
+      ]
+    },
+    {
+      "id": "cross-the-ages-arise",
+      "title": {
+        "fr": "Cross The Ages / Arise",
+        "en": ""
+      },
+      "role": {
+        "fr": "Community manager",
+        "en": "Community manager"
+      },
+      "projects": [
+        {
+          "id": "cross-the-ages",
+          "title": {
+            "fr": "Cross The Ages / Arise",
+            "en": ""
+          },
+          "sub": {
+            "fr": "Univers fantastique et jeu vidéo",
+            "en": "Fantasy universe and video game"
+          },
+          "photos": [],
+          "embed": ""
+        }
+      ]
+    },
+    {
+      "id": "le-triangle-bercy",
+      "title": {
+        "fr": "Le Triangle Bercy",
+        "en": ""
+      },
+      "role": {
+        "fr": "Social media et community management",
+        "en": "Social media and community management"
+      },
+      "projects": [
+        {
+          "id": "le-triangle",
+          "title": {
+            "fr": "Le Triangle Bercy",
+            "en": ""
+          },
+          "sub": {
+            "fr": "Salle d'escalade",
+            "en": "Climbing gym"
+          },
+          "photos": [],
+          "embed": ""
+        }
+      ]
+    },
+    {
+      "id": "evenementiel",
+      "title": {
+        "fr": "Événementiel",
+        "en": "Events"
+      },
+      "role": {
+        "fr": "Staff événementiel",
+        "en": "Event staff"
+      },
+      "projects": [
+        {
+          "id": "livre-cross-the-ages",
+          "title": {
+            "fr": "Lancement du livre Cross The Ages",
+            "en": "Cross The Ages book launch"
+          },
+          "sub": {
+            "fr": "Gaîté Lyrique, Paris",
+            "en": ""
+          },
+          "photos": [],
+          "embed": "https://www.youtube.com/watch?v=pA2HvmKKrr4"
+        },
+        {
+          "id": "trust-wallet",
+          "title": {
+            "fr": "7 ans de Trust Wallet",
+            "en": "Trust Wallet's 7th birthday"
+          },
+          "sub": {
+            "fr": "",
+            "en": ""
+          },
+          "photos": [
+            "trust-wallet-1",
+            "trust-wallet-2"
+          ],
+          "embed": "https://www.youtube.com/watch?v=svW6CtnoE8o"
+        },
+        {
+          "id": "ripcurl-joeystarr",
+          "title": {
+            "fr": "RipCurl x JoeyStarr",
+            "en": ""
+          },
+          "sub": {
+            "fr": "Pop-up store + private event",
+            "en": ""
+          },
+          "photos": [],
+          "embed": ""
+        },
+        {
+          "id": "paris-blockchain-week",
+          "title": {
+            "fr": "Paris Blockchain Week",
+            "en": ""
+          },
+          "sub": {
+            "fr": "",
+            "en": ""
+          },
+          "photos": [
+            "paris-blockchain-week-1"
+          ],
+          "embed": ""
+        },
+        {
+          "id": "proof-of-talk",
+          "title": {
+            "fr": "Proof Of Talk",
+            "en": ""
+          },
+          "sub": {
+            "fr": "",
+            "en": ""
+          },
+          "photos": [
+            "proof-of-talk-1"
+          ],
+          "embed": "https://www.youtube.com/watch?v=INyjeYYLL6c"
+        },
+        {
+          "id": "shaka-biarritz",
+          "title": {
+            "fr": "Shaka Biarritz",
+            "en": ""
+          },
+          "sub": {
+            "fr": "",
+            "en": ""
+          },
+          "photos": [
+            "shaka-biarritz-1"
+          ],
+          "embed": "https://www.youtube.com/watch?v=V4GWXjYj-pE"
+        },
+        {
+          "id": "vivatech",
+          "title": {
+            "fr": "VivaTech",
+            "en": ""
+          },
+          "sub": {
+            "fr": "",
+            "en": ""
+          },
+          "photos": [
+            "vivatech-1",
+            "vivatech-2"
+          ],
+          "embed": "https://www.youtube.com/watch?v=bvFHPOHHXOs"
+        }
+      ]
+    }
+  ]
+}

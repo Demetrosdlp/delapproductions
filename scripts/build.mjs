@@ -14,7 +14,7 @@
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
-import { loadProjects, hiddenFileStems, ProjectsError } from "./lib/projects.mjs";
+import { loadProjects, hiddenFileStems, embedSrc, ProjectsError } from "./lib/projects.mjs";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -64,8 +64,11 @@ const FILTERS = ["ALL", "PUB", "WEB", "CLIP", "TV"];
 
 const PAGES = {
   home: { fr: "/", en: "/en/" },
-  projects: { fr: "/projets/", en: "/en/projects/" }
+  projects: { fr: "/projets/", en: "/en/projects/" },
+  com: { fr: "/com-evenementiel/", en: "/en/comms-events/" }
 };
+// Rubrique secondaire « Com & événementiel » (data/com.json) : un rôle par groupe, aucune date.
+const COM = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "com.json"), "utf8"));
 const projectUrls = (p) => ({ fr: `/projets/${p.id}/`, en: `/en/projects/${p.id}/` });
 
 // Ordre des réalisations (page Projets, précédent / suivant) :
@@ -190,6 +193,15 @@ const T = {
       openPhoto: "Agrandir la photo",
       poster: "Image du projet"
     },
+    comPage: {
+      link: "Com & événementiel",
+      title: "Com & événementiel · Matteo Delaportas, Paris",
+      desc: "Ghostwriting LinkedIn et X, content et community management, événementiel : les autres projets de Matteo Delaportas, à Paris.",
+      eyebrow: "À côté des tournages",
+      text: "Ghostwriting LinkedIn et X, content management et community management pour des marques, des lieux et des événements.",
+      photo: "Photo",
+      back: "Voir les projets de production"
+    },
     showreelTitle: "Showreel — Matteo Delaportas",
     footer: ["Matteo Delaportas · Directeur de production freelance · Paris", "Delap Productions"],
     jobTitle: "Directeur de production freelance",
@@ -288,6 +300,15 @@ const T = {
       photo: "Photo",
       openPhoto: "Enlarge photo",
       poster: "Project still"
+    },
+    comPage: {
+      link: "Comms & events",
+      title: "Comms & events · Matteo Delaportas, Paris",
+      desc: "LinkedIn and X ghostwriting, content and community management, events: other projects by Matteo Delaportas, based in Paris.",
+      eyebrow: "Beyond the shoots",
+      text: "LinkedIn and X ghostwriting, content management and community management for brands, venues and events.",
+      photo: "Photo",
+      back: "See production work"
     },
     showreelTitle: "Showreel — Matteo Delaportas",
     footer: ["Matteo Delaportas · Freelance line producer · Paris", "Delap Productions"],
@@ -511,6 +532,7 @@ function footer(lang) {
   return `<footer class="site-footer">
   <div class="container site-footer__inner">
     <p>${esc(t.footer[0])}</p>
+    <p><a class="site-footer__link" href="${PAGES.com[lang]}">${esc(t.comPage.link)}</a></p>
     <p>${esc(t.footer[1])}</p>
     <p>&copy; <span data-current-year>${YEAR}</span></p>
   </div>
@@ -865,6 +887,48 @@ ${t.about.p.map((x) => `      <p>${esc(x)}</p>`).join("\n")}
   return layout({ lang, page: "home", title: t.title, desc: t.desc, body, overlay: true, bodyClass: "home", ld: homeLd(lang), preload: ifExists("/assets/img/hero.webp") });
 }
 
+/* Rubrique secondaire : petites cartes (affiche 4:5, titre dessous), sans page de détail */
+function comPage(lang) {
+  const t = T[lang].comPage;
+  const tr = (o) => (o && (o[lang] || o.fr)) || "";
+  const mini = (p, group) => {
+    const img = `/assets/img/com/${p.id}.webp`;
+    if (!exists(img)) note(`${img}  (affiche ${p.id})`);
+    const s = webpSize(img) || { w: 720, h: 900 };
+    const title = tr(p.title);
+    const src = embedSrc(p.embed);
+    const poster = `<img src="${img}" alt="" width="${s.w}" height="${s.h}" loading="lazy" decoding="async">${corners()}`;
+    // vidéo : le lecteur YouTube s'ouvre dans la fenêtre du site, au clic seulement
+    const visual = src
+      ? `<a class="mini__media"${attrs({ href: p.embed, "data-player": true, "data-title": title, "data-role": tr(group.role), "data-poster": img, "data-embed": src })}>${poster}<span class="mini__play">${ICON_PLAY}</span><span class="visually-hidden">${esc(title)}, ${esc(T[lang].card.watch)}</span></a>`
+      : `<div class="mini__media">${poster}</div>`;
+    const photos = (p.photos || []).map((n, i) => `<li><a${attrs({ href: `/assets/img/com/${n}.webp`, "data-player": true, "data-title": title, "data-role": tr(group.role), "data-start": String(i), "data-photos": p.photos.map((x) => `/assets/img/com/${x}.webp`).join("|") })}><img src="/assets/img/com/${n}.webp" alt="${esc(`${title}, ${t.photo.toLowerCase()} ${i + 1}`)}" loading="lazy" decoding="async"></a></li>`).join("");
+    return `      <li class="mini">
+        ${visual}
+        <h3 class="mini__title">${esc(title)}</h3>${tr(p.sub) ? `
+        <p class="mini__sub">${esc(tr(p.sub))}</p>` : ""}${photos ? `
+        <ul class="mini__photos">${photos}</ul>` : ""}
+      </li>`;
+  };
+  const block = (g) => `  <section class="minis${g.projects.length === 1 ? " minis--solo" : ""}" aria-labelledby="g-${g.id}">
+    <h2 id="g-${g.id}" class="minis__title">${esc(tr(g.title))}</h2>
+    <p class="minis__role">${esc(tr(g.role))}</p>
+    <ul class="minis__grid">
+${g.projects.map((p) => mini(p, g)).join("\n")}
+    </ul>
+  </section>`;
+  const body = `<div class="container com-page">
+  <p class="eyebrow">${esc(t.eyebrow)}</p>
+  <h1 class="com-page__title">${esc(t.link)}</h1>
+  <p class="lead com-page__lead">${esc(t.text)}</p>
+<div class="minis-wrap">
+${COM.groups.map(block).join("\n")}
+</div>
+  <a class="link-arrow" href="${PAGES.projects[lang]}">${esc(t.back)} <span aria-hidden="true">→</span></a>
+</div>`;
+  return layout({ lang, page: "com", title: t.title, desc: t.desc, body });
+}
+
 function projectsPage(lang) {
   const t = T[lang].projects;
   const cats = T[lang].cats;
@@ -1205,6 +1269,8 @@ write("index.html", homePage("fr"));
 write("projets/index.html", projectsPage("fr"));
 write("en/index.html", homePage("en"));
 write("en/projects/index.html", projectsPage("en"));
+write("com-evenementiel/index.html", comPage("fr"));
+write("en/comms-events/index.html", comPage("en"));
 for (const p of ORDERED) {
   write(`projets/${p.id}/index.html`, projectPage(p, "fr"));
   write(`en/projects/${p.id}/index.html`, projectPage(p, "en"));

@@ -790,6 +790,34 @@
         "photos": []
       },
       "month": "2026-09"
+    },
+    {
+      "id": "dominos-brawks-pret-a-grailler",
+      "status": "published",
+      "cat": "PUB",
+      "title": {
+        "fr": "Domino's x Brawks · Prêt à Grailler",
+        "en": ""
+      },
+      "client": "Domino's Pizza",
+      "agency": "Conceptory",
+      "prod": "",
+      "director": "",
+      "role": {
+        "fr": "Chargé de production 360°",
+        "en": "360° Production Manager"
+      },
+      "year": null,
+      "releaseDate": "",
+      "month": "",
+      "featured": false,
+      "anonymous": false,
+      "insta": "",
+      "media": {
+        "videos": [],
+        "photos": []
+      },
+      "embed": "https://www.youtube.com/watch?v=vDqRvgxtTAo"
     }
   ]
 }
